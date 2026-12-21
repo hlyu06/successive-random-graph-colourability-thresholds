@@ -1,0 +1,177 @@
+\section{Successive losses}\label{app:joint}
+
+We now prove Theorems~\ref{thm:logistic} and~\ref{thm:gaps} and Corollary~\ref{thm:times}. In (B), we first establish the analogue of Lemma~\ref{lem:conditional-marked}. In (A), the common displacement cancels on taking differences.
+
+\subsection{Asymptotic independence in (B) and the gap laws}\label{sec:unmarked-joint}
+
+\begin{lemma}\label{lem:unmarked-joint}
+In \textup{(B)}, for each fixed integer $h \ge 0$, the ranks $\tau_{q+i}$ centred at $A_i$ and divided by $q$ converge jointly to independent standard Gumbels.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{H}_l$ be the edge history through rank $l$. Fix $i,x$ and take $r=\lfloor A_i+qx \rfloor$. Fix $K>|x|+1$, let $l=\lfloor A_i-Kq \rfloor$, and let $X$ be the size of the collection $\mathcal{X}$ of Proposition~\ref{prop:marginals} for $q+i$ colours at $l$. Then $X \dto \Poi (e^K)$ for fixed $K$. For any fixed choice of $j$ distinct partitions from the collection, write $F$ for the size of the union of their internal pairs. By the size restriction each partition has $(1+o(1))ns/2$ internal pairs, and each pairwise overlap is at most $n \cdot o(s)/2$. Thus $F=(j+o(1))ns/2$. All these pairs are still available. Given $\mathcal{H}_l$, the probability of avoiding them without replacement through rank $r$ is
+\[
+    \frac{(N-l-F)_{r-l}}{(N-l)_{r-l}}
+       =\prod_{a=l}^{r-1} \left(1-\frac{F}{N-a} \right)
+       =\exp(-j(K+x)+o(1))
+\]
+uniformly over the chosen partitions, since $A_i/N=o(1)$, $F/(N-a)=(j+o(1))/q$ and $r-l=(K+x)q+O(1)$.
+
+Let $B_{K,q}$ denote the probability, conditional on $\mathcal{H}_l$, that no member of $\mathcal{X}$ survives to $r$. Put $p_K=e^{-K-x}$. On $\{X\le L\}$ for fixed $L$, inclusion-exclusion gives
+\[
+    B_{K,q}=\sum_{j=0}^X (-1)^j \binom{X}{j} p_K^j+o(1)
+      =(1-p_K)^X+o(1).
+\]
+Taking $L$ large gives $B_{K,q}=(1-p_K)^X+o_{L^1}(1)$ by tightness. If $\tau_{q+i} \le r$, then no member survives. We only need this implication, since
+\[
+    \begin{aligned}
+    \E \left|B_{K,q}-\P(\tau_{q+i} \le r\mid \mathcal{H}_l)\right|
+        &=\E B_{K,q}-\P(\tau_{q+i} \le r)\\
+        &\longrightarrow \exp(-e^Kp_K)-G(x)=0
+    \end{aligned}
+\]
+by the Poisson limit for $X$ and Proposition~\ref{prop:marginals}. The same Poisson limit gives
+\[
+    \Var B_{K,q}\longrightarrow
+    \exp\{e^K((1-p_K)^2-1)\}-G(x)^2
+    =G(x)^2\big(\exp(e^{-K-2x})-1\big).
+\]
+Consequently, by Cauchy--Schwarz,
+\[
+    \limsup_{q\to \infty} \E \left|\P(\tau_{q+i} \le r \mid \mathcal{H}_l)-G(x) \right|
+       \le G(x) \sqrt{\exp(e^{-K-2x})-1}\to 0
+\]
+as $K\to \infty$. For fixed $x_0,\ldots,x_h$, put $E_j=\{\tau_{q+j} \le A_j+qx_j\}$. Take $x=x_i$. Since the centres are separated by $(1+o(1))qs \log q$, the events $E_j$ with $j<i$ are known at $l$ for all sufficiently large $q$. Thus
+\[
+    \left|\P \left(\bigcap_{j=0}^i E_j\right)-G(x_i) \P \left(\bigcap_{j<i} E_j\right)\right|
+       \le \E \left|\P(E_i\mid \mathcal{H}_l)-G(x_i)\right|.
+\]
+The left hand side is independent of $K$, so it tends to zero. Iterating from $i=h$ down to $0$ proves joint convergence using the marginal inputs at fixed offsets only.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaps}]
+In (A), take expectations in~\eqref{eq:cond}. Since $C_i=A_i+DV$, we have
+\[
+    \left(\frac{\tau_{q+i}-A_i}{D}-V\right)_{i=0}^h
+        \ \dto\ (G_i)_{i=0}^h .
+\]
+The same random variable $V$ occurs in every coordinate. Thus
+\[
+    \left(\frac{\tau_{q+i}-A_i}{D}-V\right)
+      -\left(\frac{\tau_{q+i-1}-A_{i-1}}{D}-V\right)
+      =\frac{\tau_{q+i}-\tau_{q+i-1}-\Delta_i}{D}.
+\]
+Since $D \sim q$, this proves~\eqref{eq:gap}. In (B), take differences in Lemma~\ref{lem:unmarked-joint}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:logistic}]
+Since $s\ge (\log q)^2$ and $n\le q^{11/5}$, we have $M_q\le (\log q)^{-1/2}$ and $n(\log q)^2/q^{7/3}\le q^{-2/15}(\log q)^2=o(1)$. Thus (B) holds. By Lemma~\ref{lem:unmarked-joint},
+\[
+    a_{q+i}=A_i+q G^{-1}(1/2)+o(q),\qquad i=0,1.
+\]
+Indeed, the limiting probabilities at $G^{-1}(1/2)\pm \eps$ lie strictly on either side of $1/2$ for each $\eps>0$. The common median correction cancels, so $a_{q+1}-a_q=A_1-A_0+o(q)=\Delta_1+o(q)$. The result follows from Proposition~\ref{prop:marginals} and Theorem~\ref{thm:gaps} with $h=1$. The same argument gives $a_{q+i}-a_{q+i-1}=\Delta_i+o(q)$ for each fixed $i\ge 1$ throughout \textup{(B)}.
+\end{proof}
+
+\subsection{Uniform spacings}\label{sec:clocks}
+
+Fix $h\ge 0$ under (A) or (B). The joint approximation for the spacings does not require a limit for $n(\log q)/q^2$.
+The order statistics of the uniform marks are independent of the edge order. For the representation of joint lifetimes by ranks for systems with common components, see Navarro, Samaniego and Balakrishnan~\cite[Theorem~2.1]{NSB} and Marichal et al.~\cite[Sections 2 and 3]{MMNP}.
+
+Put $R_i=\tau_{q+i}$, $R_{-1}=P_{-1}^*=0$, $k_i=R_i-R_{i-1}$ and $\Delta_0=A_0$. Here $\Delta_0 \sim qn \log q=o(N)$ and $\Delta_i \sim n \log q$ for $i\ge 1$. For $i\ge 1$, Theorem~\ref{thm:gaps} gives $k_i/\Delta_i=1+O_{\P}(q/\Delta_i)=1+o_{\P}(1)$. Also $R_0/A_0\to 1$ in probability. In (B), this follows from Lemma~\ref{lem:unmarked-joint}. In (A), $V=o_{\P}(t)$ and $Dt=o(A_0)$, so $R_0=A_0+DV+O_{\P}(D)=A_0+o_{\P}(A_0)$ by~\eqref{eq:cond}.
+
+Independently of the edge order, take $N+1$ independent exponentials of mean one. Write $T$ for their sum and $X_i$ for the sum of terms $R_{i-1}+1$ to $R_i$. The uniform spacings have the law of the exponentials divided by $T$, since both vectors have constant density on the simplex. Thus we may take $P_i^*-P_{i-1}^*=X_i/T$. Along any sequence of ranks with $k_i/\Delta_i\to 1$ for each $i$,
+\begin{equation}\label{eq:spacing}
+    \left(\frac{N(P_i^*-P_{i-1}^*)-k_i}{\sqrt{\Delta_i}}\right)_{i=0}^h
+    \ \dto\ (Z_i)_{i=0}^h
+\end{equation}
+by the central limit theorem for the disjoint sums, with $Z_0,\ldots,Z_h$ independent standard normals. Indeed,
+\[
+    \frac{NX_i/T-k_i}{\sqrt{\Delta_i}}
+       =\frac{X_i-k_i}{\sqrt{\Delta_i}}
+        +\left(\frac{N}{T}-1\right)\frac{X_i}{\sqrt{\Delta_i}},
+    \qquad
+    \left(\frac{N}{T}-1\right)\frac{X_i}{\sqrt{\Delta_i}}
+       =O_{\P}\left(\sqrt{\frac{\Delta_i}{N}}\right)=o_{\P}(1).
+\]
+
+\begin{proof}[Proof of Corollary~\ref{thm:times}]
+Write $Y$ and $\xi$ for the vectors on the left of~\eqref{eq:gap} and~\eqref{eq:spacing}. For fixed $v$, the conditional expectation of $e^{\mathrm{i}v\cdot \xi}$ given the edge order tends to $e^{-|v|^2/2}$ in probability, hence in $L^1$. Since the order determines $Y$, for fixed $u$ we have $\E e^{\mathrm{i}(u\cdot Y+v\cdot \xi)} =e^{-|v|^2/2} \E e^{\mathrm{i}u\cdot Y}+o(1)$. Thus the two vectors converge jointly to independent limits. Adding the two fluctuations gives
+\[
+    \frac{N(P_i^*-P_{i-1}^*)-\Delta_i}{\sqrt{q^2+\Delta_i}}
+        =\frac{qY_i+\sqrt{\Delta_i}\xi_i}{\sqrt{q^2+\Delta_i}},
+        \qquad 1\le i\le h.
+\]
+Since $\Delta_i/q^2\to\rho$, this proves~\eqref{eq:marked-gap}.
+\end{proof}
+
+\subsection{The joint distribution functions}\label{sec:joint-mark}
+
+We now describe the displacement which cancelled in the gaps. In (A), let $J=J_{\tau_q}$ count the independent $(k+1)$-sets at the first loss and put
+\[
+    D_{\mathrm{rank}}=D,\qquad P \sim \Poi(\nu_0),\qquad W=-a_0/2+w_0P+\sqrt{a_0}Z,
+\]
+where $Z$ is standard normal and independent of $P$. For the unmarked formula in (B), put $D_{\mathrm{rank}}=q$ and $J=P=W=0$. When both hypotheses hold, either convention applies. Use (A) for the joint law with the actual count $J_{\tau_q}$. Take $Z_0$ standard normal independent of the preceding variables.
+
+\begin{proposition}\label{thm:ranks}
+Suppose that \textup{(A)} or \textup{(B)} holds and $h \ge 0$ is fixed. Take $T_i=\tau_{q+i}$ and $\sigma=0$, or $T_i=NP_i^*$ and $\sigma=\sqrt{A_0}$. Then
+\begin{equation}\label{eq:law}
+    \E \left[\psi(J)\ind_{\{T_i\le r_i,\ 0 \le i \le h\}}\right]
+    =\E \left[\psi(P)\prod_{i=0}^h G \left(\frac{r_i-A_i-\sigma Z_0}{D_{\mathrm{rank}}}-W\right)\right]+o(1)
+\end{equation}
+uniformly over all real $r_0,\ldots,r_h$ and $\psi\colon \mathbb{Z}_{\ge 0}\to[-1,1]$.
+\end{proposition}
+
+\begin{proof}
+First consider the ranks. In (B), Lemma~\ref{lem:unmarked-joint} gives the result by continuity. In (A), write $y_i=(r_i-A_i)/D$ and put
+\[
+    F_{\mathcal{H}}(\boldsymbol{x})=\P \big(\tau_{q+i} \le C_i+D x_i,\ 0\le i\le h\mid \mathcal{H} \big),
+       \qquad F(\boldsymbol{x})=\prod_{i=0}^h G(x_i).
+\]
+Put $B=(-R,R]^{h+1}$ and take a finite grid $\mathcal{D}$ of mesh at most $\delta$ on $[-R,R]^{h+1}$, including both endpoints in each coordinate. By monotonicity and the bounded derivative of $G$,
+\[
+    \sup_{\boldsymbol{x}} |F_{\mathcal{H}}(\boldsymbol{x})-F(\boldsymbol{x})|
+      \le \max_{\boldsymbol{x} \in \mathcal{D}} |F_{\mathcal{H}}(\boldsymbol{x})-F(\boldsymbol{x})|
+         +O_h(\delta)+F_{\mathcal{H}}(B^c)+F(B^c),
+\]
+where the last two terms denote the probabilities outside $B$. For a fixed grid, the expected maximum tends to zero by~\eqref{eq:cond}. By inclusion-exclusion at the corners, $\E F_{\mathcal{H}}(B^c)\to F(B^c)$. Letting $\delta$ decrease to zero and $R$ tend to infinity gives $\E \sup_{\boldsymbol{x}} |F_{\mathcal{H}}(\boldsymbol{x})-F(\boldsymbol{x})|=o(1)$.
+
+Recall that $J_l,V$ are known given $\mathcal{H}$. Also $\tau_q\in[l,r_*]$ whp by~\eqref{eq:cond}. Moreover,
+\begin{equation}\label{eq:markkeep}
+    \E(J_l-J_{r_*}) \le \E J_l\frac{(r_*-l)\binom{A}{2}}{N-l}
+      \le q^{-1+\theta-c+o(1)}
+\end{equation}
+by counting pairs that hit an independent $A$-set and using $\E J_l\le \binom{n}{A}(1-l/N)^{\binom{A}{2}}$. Thus $J=J_l$ whp. Taking $x_i=y_i-V$ gives
+\[
+    \begin{aligned}
+    \E \left[\psi(J) \ind_{\{\tau_{q+i} \le r_i,\ 0\le i\le h\}}\right]
+      &=\E \left[\psi(J_l) F_{\mathcal{H}}\big((y_i-V)_{i=0}^h\big)\right]+o(1)\\
+      &=\E \left[\psi(J_l) \prod_{i=0}^h G(y_i-V)\right]+o(1).
+    \end{aligned}
+\]
+
+Condition on the entire family $\mathcal{F}_l$ of independent $A$-sets at $l$. By Section~\ref{sec:available}, whp it is disjoint and has size at most $\lceil (1+\nu_l) \log q\rceil$. Write $X_l=(K_l-\mu_l)/\sqrt{\mu_l}$. Then
+\[
+    V=-a_0/2+w_0J_l+u_0(\mu_l-\mu_0)+u_0 \sqrt{\mu_l}X_l.
+\]
+For each such disjoint family within the size bound, write $g(t)$ for $\prod_i G(y_i-V)$ with $X_l$ replaced by $t$. Since $g$ is decreasing with values in $[0,1]$,
+\[
+    \left|\E [g(X_l)\mid \mathcal{F}_l]-\E [g(Z)\mid \mathcal{F}_l]\right|
+       \le \sup_t \left|\P(X_l\le t\mid \mathcal{F}_l)-\P(Z\le t)\right|=o(1)
+\]
+with $Z$ independent of the family. The error is uniform over these families by the conditional limit in Section~\ref{sec:available} and continuity, even if $a_0$ tends to infinity. By Lemma~\ref{lem:markedshift},
+\[
+    u_0|\mu_l-\mu_0|+\big|u_0 \sqrt{\mu_l}-\sqrt{a_0} \big|+|\nu_l-\nu_0|
+       \le q^{-1+o(1)}(u_0 \mu_0+\sqrt{a_0}+\nu_0)=o(1),
+\]
+since $u_0 \mu_0=q^{1-c+o(1)}$ and $a_0,\nu_0 \le q^{o(1)}$. Since $G$ has bounded derivative, we may therefore use $-a_0/2+w_0J_l+\sqrt{a_0}Z$ for $V$ with error $o(1)$ in the expectation of the weighted product. Replacing $J_l$ by $P$ using the Poisson approximation in Section~\ref{sec:available} gives the rank version of~\eqref{eq:law}.
+
+For the times, condition on the edge order. Since $\Delta_i=o(A_0)$ for $i\ge 1$, the first spacing sum accounts for the fluctuation in every coordinate. With $\xi_j$ denoting the standardised spacing errors as in the proof of Corollary~\ref{thm:times},
+\[
+    \frac{NP_i^*-\tau_{q+i}}{\sqrt{A_0}}
+      = \xi_0+\sum_{j=1}^i \sqrt{\frac{\Delta_j}{A_0}} \xi_j
+      = \xi_0+o_{\P}(1).
+\]
+Thus along the same sequences of ranks the vector converges to $(Z_0,\ldots,Z_0)$ by~\eqref{eq:spacing}. The limiting distribution function is $\Phi_{\mathrm{N}}(\min_i x_i)$, where $\Phi_{\mathrm{N}}$ is the standard normal distribution function. By continuity, the grid argument above again gives expected uniform error $o(1)$. Thus we may replace the times $NP_i^*$ by $\tau_{q+i}+\sqrt{A_0}Z_0$ with $Z_0$ independent of the edge order. Condition on $Z_0$, apply the rank estimate at $r_i-\sqrt{A_0}Z_0$ and average. This argument also applies for $h=0$.
+\end{proof}
+
+The smaller fluctuations from the intervening spacings disappear on the scale $\sqrt{A_0}$ in~\eqref{eq:law}. For the gaps themselves we need the separate normal variables in~\eqref{eq:spacing}.

@@ -1,0 +1,99 @@
+\begin{abstract}
+We study the number of edges added between the last $q$-colourable graph and the last $(q+1)$-colourable graph in the random graph process. For $q \to \infty$ and $q(\log q)^2 \le n \le q^{11/5}$, we show that this gap, centred at the difference of the two median thresholds and divided by $q$, has a standard logistic limit. The difference of the medians is asymptotic to $n \log q$. We give a formula for it up to $o(q)$ edges. For smaller colour classes, fluctuations in the numbers of large independent sets can displace several successive thresholds by much more than $q$ edges. In the cases we treat, this displacement is common to the thresholds and cancels in the gaps. If we add the edges at independent uniform times in $[0,1]$, an additional normal fluctuation becomes visible in the gaps when $n \log q$ is of order $q^2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Add the $N=\binom{n}{2}$ edges of the complete graph on $[n]$ in a uniformly random order. Write $\cG_m$ for the graph after $m$ steps, so that $\cG_m$ has law $\cG(n,m)$. The \textbf{loss rank} for $q$ colours is
+\[
+    \tau_q=\min\{m:\chi(\cG_m)>q\}.
+\]
+The chromatic number is $q+1$ exactly when $\tau_q\le m<\tau_{q+1}$, for a total of $\tau_{q+1}-\tau_q$ graphs. Write $a_q$ for the lower median of $\tau_q$, namely the least $m$ for which $\P(\tau_q \le m) \ge 1/2$.
+
+\begin{theorem}\label{thm:logistic}
+Let $q \to \infty$ and $q(\log q)^2 \le n \le q^{11/5}$. Then $a_{q+1}-a_q \sim n \log q$ and, for each real $x$,
+\[
+    \P \big(\tau_{q+1}-\tau_q \le a_{q+1}-a_q+xq\big)
+       \longrightarrow \frac{1}{1+e^{-x}}.
+\]
+\end{theorem}
+
+An error of order $q$ in the centring can change the limit. We locate each threshold by counting groups of nearly identical colourings. For each palette we take the first integer in a prescribed band at which an estimate for the log count falls to zero or below. The difference of these crossings gives $a_{q+1}-a_q$ up to $o(q)$ edges.
+
+In the range of Theorem~\ref{thm:logistic}, at an offset of $xq$ edges from a crossing, the number of groups tends in law to $\Poi(e^{-x})$. Thus the probability that no group remains tends to $G(x)=\exp(-e^{-x})$. To see why the fluctuations at successive crossings are asymptotically independent, consider the graph $Kq$ edges before the later crossing. For large fixed $K$, there are typically about $e^K$ groups. A representative of each group survives a further $(K+x)q$ edges with probability about $e^{-K-x}$. Representatives of different groups have few common internal pairs. Their joint survival probabilities allow us to recover the same Gumbel law conditionally on the earlier history by letting $q$ tend to infinity first and then $K$. The difference of the two Gumbels gives the logistic law.
+
+For smaller classes, a single large independent set may occur in many colourings. Its presence can delay several successive losses. In the range we consider, the counts of large independent sets in an earlier graph give the same random displacement to all the centres. Thus the gaps can still have logistic fluctuations even when the distribution function of a single loss has several distinct steps. For instance, the first two steps can each have height $1/e$.
+
+\subsection{Successive gaps}
+
+Let $q$ be an integer tending to infinity with $n$ and put $s=n/q$. All logarithms are natural. We do not require $q$ to divide $n$. An event holds \textbf{with high probability} (\textbf{whp}) if its probability tends to one. We write $|y|\le q^{o(1)}$ to mean that $\log(1+|y|)=o(\log q)$.
+
+Write $\mathcal{L}(X)$ for the law of $X$ and $\dto$ for convergence in distribution. For deterministic $b_n>0$, $X_n=O_{\P}(b_n)$ means that $X_n/b_n$ is bounded in probability, and $X_n=o_{\P}(b_n)$ means that $X_n/b_n$ tends to zero in probability. We write $X_n=o_{L^1}(1)$ if $\E|X_n|\to 0$.
+
+For fixed $i \ge 0$, we use a deterministic centre $A_i$ for $q+i$ colours in two ranges.
+\begin{itemize}
+\item[(A)] In the \textbf{marked range}, for some integer $k=k(n)$ and finite $c$,
+\begin{equation}\label{eq:A}
+    \frac{s}{(\log q)^2} \to c \ge \frac{1}{2},\qquad
+    s+s/\log q-k \to \theta \in(c-1,c],\qquad \theta \ge 1-c .
+\end{equation}
+For $1/2\le c<1$, the possible limits are precisely $1-c\le \theta \le c$. The centres form an arithmetic progression determined by counting partitions with class sizes at most $k$, using the same $k$ for all palettes. The counts of independent $k$-sets and $(k+1)$-sets give a common displacement. The \textbf{mark} is the latter count at the loss of $q$-colourability.
+
+\item[(B)] In the \textbf{unmarked range},
+\begin{equation}\label{eq:B}
+    n(\log q)^2=o(q^{7/3}),\qquad M_q=\frac{q \exp(-s/\log q)}{\sqrt{\log q}}=o(1).
+\end{equation}
+This range includes that of Theorem~\ref{thm:logistic}. Here $A_i$ is the first crossing for $q+i$ colours, with no upper bound on the class sizes.
+\end{itemize}
+In both cases $A_0 \sim q^2s \log q$ and $\Delta_i=A_i-A_{i-1} \sim n \log q$ for each fixed $i \ge 1$. When both hypotheses hold, the two choices of $A_i$ differ by $o(q)$.
+
+\begin{theorem}\label{thm:gaps}
+Suppose that \textup{(A)} or \textup{(B)} holds and $h \ge 1$ is fixed. There are deterministic centres as above for which
+\begin{equation}\label{eq:gap}
+    \left(\frac{\tau_{q+i}-\tau_{q+i-1}-\Delta_i}{q} \right)_{i=1}^h
+       \ \dto\ (G_i-G_{i-1})_{i=1}^h ,
+\end{equation}
+where $G_0,\ldots,G_h$ are independent with distribution function $G$.
+\end{theorem}
+
+In (B), we may replace $\Delta_i$ by $a_{q+i}-a_{q+i-1}$. In (A), we use the common difference of the arithmetic progression. We do not need to locate the individual medians in this case.
+
+Each $G_i-G_{i-1}$ has the standard logistic law. Since $e^{-G_{i-1}}$ is exponential with mean one,
+\[
+    \P(G_i-G_{i-1} \le x)=\int_0^\infty e^{-u e^{-x}}e^{-u} du
+                          =\frac{1}{1+e^{-x}}.
+\]
+Successive differences share one Gumbel, with opposite signs.
+
+\subsection{Independent edge marks}
+
+Assign independent uniform $[0,1]$ marks to the edges and add them in increasing order of their marks. At time $p$ the graph has law $\cG(n,p)$. The ordered marks $U_{(m)}$ are independent of the edge order. Put $P_i^*=U_{(\tau_{q+i})}$. Given the ranks, $P_i^*-P_{i-1}^*$ is the sum of $\tau_{q+i}-\tau_{q+i-1}$ consecutive uniform spacings for $i \ge 1$.
+
+\begin{corollary}\label{thm:times}
+Under the assumptions of Theorem~\ref{thm:gaps}, suppose $n(\log q)/q^2 \to \rho \in[0,\infty]$. Then
+\begin{equation}\label{eq:marked-gap}
+    \left(\frac{N(P_i^*-P_{i-1}^*)-\Delta_i}{\sqrt{q^2+\Delta_i}} \right)_{i=1}^h
+       \ \dto\
+    \left(\frac{G_i-G_{i-1}+\sqrt{\rho} Z_i}{\sqrt{1+\rho}} \right)_{i=1}^h ,
+\end{equation}
+where $Z_1,\ldots,Z_h$ are independent standard normals independent of the Gumbels. For $\rho=\infty$, the limit is $(Z_i)_{i=1}^h$.
+\end{corollary}
+
+In (A), $\rho=0$. In (B), the limiting marginal can be logistic, a rescaled convolution of logistic and normal laws, or normal. The number of intervening edges fluctuates on the scale $q$, the spacings on the scale $\sqrt{n \log q}$ after multiplication by $N$.
+
+\subsection{Related work and outline}
+
+For growing $q$, the result of Coja-Oghlan, Isaev, Kang and Zakharov~\cite[Theorem~1.1]{CIKZ} already gives the first-order spacing $n \log q$ when $q \log q=o(\sqrt{n})$. Indeed, their two bounds are $O(n)$ edges apart, and increasing $q$ by one increases $n(2q-1) \log q/2$ by $n \log q+n(2q+1) \log(1+1/q)/2 \sim n \log q$. We need the finer scale $q=o(n)$ in~\eqref{eq:gap}. For fixed $q$, see Aronow and Lopatto~\cite{AL}, Carenini~\cite{Car} and Liu~\cite{Liu} on the loss of colourability and the pairs whose endpoints agree in every proper colouring. These frozen pairs were studied by Culberson and Gent~\cite{CG}. We use them to estimate the conditional probability that the next edge causes failure. For independent Gumbel limits and logistic spacings in the extended coupon collector's problem, see Ilienko~\cite[Theorem 3 and Corollary 1]{Il}.
+
+To count partitions up to changes of a few vertices, we pair classes with large intersections, as in Heckel and Panagiotou~\cite[Section 6]{HP} and Coja-Oghlan et al.~\cite[Section 2]{CIKZ}. For earlier work grouping colourings this way and excluding intermediate intersections, see Coja-Oghlan and Vilenchik~\cite[(2.14)--(2.15)]{CV}. Here even one extra local optimum near a typical one can affect the count. In (B), at any fixed $m=A_0+O(q)$, whp each group has one local optimum, separated from those in other groups. In (A), a single large independent set can multiply the count by a diverging factor. We therefore weight the count by the numbers of independent sets of the two largest relevant sizes.
+
+To study the last few colourings, we count those surviving from an earlier graph. For the symmetric perceptron, Sah and Sawhney~\cite[Proposition~II.1 and Lemma~II.7]{SS} estimate the number of solutions at an earlier time and count survivors in the proof of their Theorem~I.3, which approximates the distribution function of a single threshold by that of a Gumbel variable plus an independent normal variable, evaluated on a lattice. For Hamilton cycles in random hypergraphs, see Chin~\cite[Section 5]{Chin}. Abbe, Li and Sly~\cite[Lemma~III.1]{ALS} use a weight to compensate for fluctuations in the number of solutions. In (A), the earlier graph determines the random centres for all palettes. We must account for local minima outside the chosen collection even at a rank determined by this graph.
+
+In Sections~\ref{sec:unmarked} and~\ref{sec:marked}, we define the centres in (B) and (A), respectively, and state the estimates for a single palette, deferring their proofs. Section~\ref{app:neighbours} separates the common displacement in (A) from the remaining fluctuations. We deduce the gap laws for ranks and times in Section~\ref{app:joint}.
+
+In (B), Section~\ref{app:optimal} estimates the probability of local optimality. We count isolated optima in Section~\ref{app:below} for $s/q$ bounded away from zero and in Section~\ref{app:small} for $s/q \to 0$. Section~\ref{sec:groups} relates optima to groups and estimates the probability of loss at the next edge. In (A), we estimate the weighted first moment for local minima in Section~\ref{app:jump} and the second in Section~\ref{app:pairs}.
+
+In Section~\ref{sec:individual}, we obtain failure probabilities and quantiles for both graph models in (A). Section~\ref{app:comparison} shows that the two centres differ by $o(q)$ where (A) and (B) overlap. In Section~\ref{sec:discussions}, we discuss sums of consecutive gaps and differences of medians.
+
+\tableofcontents

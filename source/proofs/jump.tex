@@ -1,0 +1,457 @@
+\section{Large independent sets and local minima}\label{app:jump}
+
+\subsection{The parameters for the two graph models}\label{sec:01-Colourability-threshold-15-jumps-law}
+
+We return to the notation of (A) and the size law truncated at $k$ in Section~\ref{sec:marked}. The root of $S=0$ gives $A_0$, and the numbers of independent $k$-sets and $(k+1)$-sets determine the common displacement. We estimate these quantities and bound the mean of the weighted count $MY$ of local minima from Section~\ref{sec:available}.
+
+Write $\beta=-\log(1-p)$ and $d=(n-1)p$, where $p=m/N$ for the uniform graph. We use the same parameters for $\cG(n,p)$. We assume
+\begin{equation}
+    \begin{gathered}
+    c_q=s/(\log q)^2 \to c \in[1/2,\infty),\qquad k \in \mathbb{Z},\qquad
+    \theta_q=s+s/\log q-k \to \theta,\qquad A=k+1,\\
+    c-1<\theta \le c,\qquad 1-c \le \theta,\qquad
+    \beta s=2 \log q+O((\log \log q)/s).
+    \end{gathered} \label{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}
+\end{equation}
+Here $c$ is finite and the implied constant in the last estimate can be any fixed number. Even for $c \ge 1$, we keep the same integer $k$ throughout local perturbations. Recall the law of $B$ in Section~\ref{sec:marked} with $Q=q$. For $1 \le i \le k$, write $P_i=\P(B=i)=x^i e^{-\beta \binom{i}{2}}/(i! f(x))$. Use the same formula and normaliser at $i=A$ to define the extrapolated weight $P_A$, since $B \le k$. In the moment calculations, $K,J$ count independent sets of sizes $k,A$, respectively, at the rank under consideration. Thus $K=K_m$ and $J=J_m$ for fixed $m$. Put
+\[
+    R=\tfrac{1}{2}n(q-1) \E e^{-\beta B},\qquad
+    \kappa=\frac{U}{(n-1)(1-p)}.
+\]
+Thus $R$ is the last term subtracted in $S$. Recall from Section~\ref{sec:03-Colourability-windows-16-neighbour-statement} that $U=q \E \binom{B}{2}$, $H=\log(n!/q!)+q \log f(x)-n \log x$ and
+\[
+    S=H-\frac{pU^2}{2(1-p)N}-\tfrac{1}{2} \log(2 \pi qv)-R.
+\]
+We use $b_m$ for the uniform graph and $b_p$ for the binomial graph.
+\begin{equation}
+    \begin{gathered}
+    \mu(i)=\binom{n}{i} e^{-\beta \binom{i}{2}},\quad \mu=\mu(k),\quad \nu=\mu(A),
+    \quad r=qP_k,\quad u=r/\mu,\quad a=r^2/\mu,\\
+    \zeta=q(x/n)^A/f(x),\qquad w=\log(1+\zeta),\qquad
+    b_m=0,\qquad b_p=U \sqrt{p/((1-p)N)} .
+    \end{gathered} \label{sec:01-Colourability-threshold-15-jumps-law:eq4-J.2}
+\end{equation}
+We use the binomial means $\mu(i)$ in both graph models. We also keep $w=\log(1+\zeta)$ even when $\zeta$ is small, since the count includes colourings omitting some of the available $A$-sets.
+
+\subsection{Independent sets and the weighted count of minima}\label{sec:01-Colourability-threshold-15-jumps-questions}
+
+Work in $\cG(n,m)$ under~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Independently of the graph, give the $N$ pairs independent standard normal costs. Use the same cost for a given pair in every partition.
+
+Recall that $Y$ counts the unordered proper partitions into $q$ nonempty classes of size at most $A$ which locally minimise the sum of the internal pair costs. We test single moves preserving properness and nonemptiness even if they would exceed the cap $A$. Let $Y_*$ be the largest number of these minima such that each profile $(a_i)$ satisfies $\bigl|\sum_i \binom{a_i}{2}-U\bigr|\le q^{2/3}$ and any two minima share at most $q^{1/4}$ internal pairs. As in Section~\ref{sec:available}, put
+\[
+    M=(1-u)^K \exp(-wJ),\qquad \mathcal{B}=\exp(S-u \mu-a).
+\]
+Here $u \mu=r$. Write $\mathcal{F}$ for the family of all independent $A$-sets.
+
+\begin{lemma}\label{lem:J2}
+We have $d_{\mathrm{TV}}(\mathcal{L}(J),\Poi(\nu))=o(1)$. With probability $1-o(1)$, the members of $\mathcal{F}$ are pairwise disjoint and the graph has no independent $(A+1)$-set. Fix a deterministic cutoff $1 \le j_{\max} \le q^{o(1)}$. Conditional on $\mathcal{F}$ being exactly a specified disjoint family of size $j \le j_{\max}$, $(K-\mu)/\sqrt{\mu}$ converges in law to a standard normal. The convergence is uniform over these families along every sequence satisfying~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}.
+\end{lemma}
+
+\begin{lemma}\label{lem:J3}
+We have $\E (MY) \le(1+o(1)) \mathcal{B}$ throughout~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}.
+\end{lemma}
+
+\begin{lemma}\label{lem:J4}
+Whenever $S/(1+a) \to+\infty$ and $|S|\le q^{o(1)}$, we have $\E |MY_*/\mathcal{B}-1|=o(1)$. There is a measurable choice of such a subcollection for which the same estimate holds with its size in place of $Y_*$.
+\end{lemma}
+
+The third lemma requires estimates for pairs of minima.
+
+\subsection{The size law, the root and regular profiles}\label{sec:01-Colourability-threshold-15-jumps-inputs}
+
+All powers with $o(1)$ in the exponent are along the sequences in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Write $\lambda=1+\theta-c \in(0,1]$, $\rho=(1-c)_+$. Then $\theta>0$ and $2 \rho \le \lambda$. The constants in $(\log q)^{O(1)}$ may depend on the limits and the implied constant in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. We use the finite sums themselves to locate the root of $S$.
+
+\begin{lemma}\label{lem:marked-sizes}
+With $k$ fixed during local perturbations, we have
+\begin{equation}
+    \begin{gathered}
+    v \sim s/(2 \log q),\quad R \sim s/2,\quad \kappa \sim s/2,\quad b_p^2 \sim s \log q,\\
+    \P(B \ge k-6)=q^{-c+o(1)},\quad
+    \P(B<s-3s/\log q) \le q^{-9c+o(1)},\quad r=q^{1-c+o(1)},\\
+    \mu=q^{\lambda+o(1)},\quad \nu=q^{\lambda-1+o(1)},\quad
+    u=q^{-\theta+o(1)},\quad a=q^{1-c-\theta+o(1)},\quad
+    \zeta=q^{1-\theta+o(1)} .
+    \end{gathered} \label{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}
+\end{equation}
+In particular, $a,\nu \le q^{o(1)}$. The real zero $d_0=2m_0/n$ of $S$ exists uniquely in $|\beta s-2(\log q)|\le 4 (\log \log q)/s$. Put $b_0'=s/\log q$. The estimate for $S/q$ holds throughout~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. The remaining estimates are for the parameters with subscript zero, evaluated at the root.
+\begin{equation}
+    \begin{aligned}
+    S/q&=(s-1)(\log q-\beta s/2)+1-\tfrac{1}{2} \log(1+2 \log q)+o(1),\\
+    r_0&\sim q \exp(-b_0'+2 \theta_q-c_q/2)/\sqrt{\pi b_0'},\\
+    \mu_0&\sim q^{\theta_q}r_0,\qquad \nu_0 \sim e^{-2} \mu_0/q,\qquad
+    \zeta_0 \sim q^{1-\theta_q},\\
+    a_0&\sim q^{1-\theta_q-c_q} \exp(2 \theta_q-c_q/2)/\sqrt{\pi b_0'} .
+    \end{aligned} \label{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}
+\end{equation}
+For $|d'-d|\le q^{o(1)}$ in the local range, write primes for the new parameters. Then
+\begin{equation}
+    \begin{gathered}
+    S'=S-\kappa(d'-d)+o(1),\qquad |U'-U|\le q^{o(1)},\\
+    |\log(y'/y)|\le q^{-1+o(1)}
+    \quad (y=r,\mu,\nu,u,a,\zeta,\kappa,b_p).
+    \end{gathered} \label{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}
+\end{equation}
+The error in the estimate for $S'$ is $O((\log q)^{O(1)}(|d'-d|+(d'-d)^2)/q)$.
+\end{lemma}
+
+\begin{proof}
+The mean of $B$ is strictly increasing in $\log x$ since its derivative is the variance. The extremes of the support straddle $s$. At $\log x=\log s+\beta(s-1/2)+t$, the weights, up to a common factor, are $e^{ty-\beta y^2/2} \Gamma(s+1)s^y/i!$ with $y=i-s$. The successive ratios and Stirling's formula at the mode bound the factorial ratio by a constant. For $|y|\le s/2$, its logarithm is $-y^2/(2s)+O((1+|y|)/s+|y|^3/s^2)$. Write $\E_t,\Var_t$ for expectation and variance with these weights. For $|t|\le 1/\sqrt{b_0'}$, Riemann summation with the Gaussian majorant centred at $t/\beta$ gives $\Var_t B \sim 1/\beta \sim b_0'/2$.
+
+At $t=0$, replacing the factorial ratio by one changes the normalised first moment about $s$ by $O((b_0')^{3/2}/s)$. The contribution of both omitted ends is exponentially small in $b_0'$. By linear interpolation on the whole translated lattice,
+\[
+    \left|\sum_{y \in \mathbb{Z}-s} y e^{-\beta y^2/2}
+          -\int_{\mathbb{R}} y e^{-\beta y^2/2} dy\right|
+    \le C \int_{\mathbb{R}} \left|(y e^{-\beta y^2/2})''\right|dy=O(1).
+\]
+The integral on the left vanishes and the normaliser is asymptotic to $\sqrt{\pi b_0'}$. Thus at the solution, $\int_0^t \Var_h B dh=s-\E_0 B=O(1/\sqrt{b_0'}+(b_0')^{3/2}/s)=o(1)$, so $t=o(1/b_0')$. This holds with any fixed bounded offset of the cap.
+
+For $i=s+b_0'+z$ with $z$ bounded, extrapolating if necessary, we get
+\[
+    P_i \sim \frac{\exp\{-\beta(b_0'+z)^2/2-(b_0'+z)^2/(2s)\}}{\sqrt{\pi b_0'}}
+    \sim \frac{\exp(-b_0'-2z-c_q/2)}{\sqrt{\pi b_0'}}.
+\]
+Bounding the Gaussian tail below $s-3b_0'$ by a geometric sum gives
+\[
+    \P(B<s-3b_0') \le \frac{C}{\sqrt{b_0'}}
+    \sum_{j \ge 0} e^{|t|(3b_0'+j)-\beta(3b_0'+j)^2/2}
+    \le q^{-9c+o(1)},
+\]
+as claimed in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}. The same majorant gives $\E e^{-\beta B}=e^{-\beta s} \E e^{-\beta(B-s)} \sim q^{-2}$. Also $\E \binom{B}{2}=(s^2-s+v)/2 \sim s^2/2$.
+
+For $y=i-s=b_0'+O(1)$, Stirling gives
+\[
+    \log \mu(i)=s-y \log q+\log q-(y^2-y)/b_0'-y^2/(2s)
+    -\tfrac{1}{2} \log(2 \pi s)-\tfrac{1}{2}(s-1)(\beta s-2 \log q)+o(1).
+\]
+Here $|y|^3/s^2=o(1)$ and $i^2/n=o(1)$. Since $i(i-1)/s-(s-1)=2y+(y^2-y)/s=O(\log q)$ and $|\beta s-2 \log q|=O((\log \log q)/s)$, replacing $i(i-1)/s$ by $s-1$ in the coefficient of $\beta s-2 \log q$ gives an error $O((\log \log q)/\log q)$. We retain the term in $(s-1)(\beta s-2 \log q)$ to evaluate the means at the root.
+
+Since $S-H,R=O((\log q)^{O(1)})$, we have $S/q=q^{-1} \log(n!/q!)+\log(f(x)/x^s)+o(1)$. Substituting the normaliser gives
+\[
+    \begin{aligned}
+    S/q&=\frac{1}{q} \log \frac{n!}{q!}-\log \Gamma(s+1)-\beta \binom{s}{2}
+         +\tfrac{1}{2} \log(\pi b_0')+o(1)\\
+       &=(s-1)(\log q-\beta s/2)+1-\tfrac{1}{2} \log(1+2 \log q)+o(1).
+    \end{aligned}
+\]
+At a zero, $(s-1)(\beta s-2 \log q)=2-\log(1+2 \log q)+o(1)$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}. Thus for $y=b_0'-\theta_q$,
+\[
+    \log \mu_0=\theta_q \log q+\log q-b_0'+2 \theta_q-c_q/2
+    -\tfrac{1}{2} \log(\pi b_0')+o(1)=\theta_q \log q+\log r_0+o(1).
+\]
+Together with $\nu/\mu=(n-k)e^{-\beta k}/(k+1) \sim e^{-2}/q$, the extrapolated mass $qP_A=\zeta \nu n^A/(n)_A$ and $a=r^2/\mu$, this gives~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}--\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}.
+
+With $k$ fixed, differentiate $\E B=s$. The derivatives of $\log x$ with respect to $s,p$ are $1/v$ and $\Cov(B,\binom{B}{2})/((1-p)v)$ respectively. Derivatives of fixed moments, $\log P_k,\log \zeta$ and the logarithms of the two binomial means in $p$ are $(\log q)^{O(1)}$. For $\E e^{-\beta B}$, each derivative has absolute value at most $q^{-2}(\log q)^{O(1)}$, by the same majorant. At fixed $n,q$,
+\[
+    \begin{aligned}
+    H_d&=(q \E B-n)(\log x)_d-\frac{U}{(n-1)(1-p)}=-\kappa,\\
+    S_d&=-\kappa+O((\log q)^{O(1)}/q),\qquad |\kappa_d|\le (\log q)^{O(1)}/q.
+    \end{aligned}
+\]
+Thus $S'-S+\kappa(d'-d)=\int_d^{d'}(S_d(h)+\kappa)dh$, with $\kappa$ evaluated at $d$. The bound on $|\kappa_d|$ now gives~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. The zero is unique since $S_d<0$ and the signs at the ends are opposite by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}.
+\end{proof}
+
+Put $I=[s-3s/\log q,k]$, $I^+=[s-3s/\log q,A]$. Fix $0<\eps<\min(\theta,\lambda,1)/100$ and a deterministic $j_{\max} \ge 1$ with $j_{\max}=q^{o(1)}$. After prescribing $t \le j_{\max}$ disjoint classes of size $A$, there remain $x_t=n-tA$ vertices and $Q_t=q-t$ classes. We call a residual profile $(a_1,\ldots,a_{Q_t})$ \textbf{regular} if the sizes sum to $x_t$, lie in $I$ and satisfy
+\begin{equation}
+    \begin{aligned}[t]
+    &\sum_i(a_i-s)^2 \le 2n/\sqrt{\log q},\quad
+    \#\{i:|a_i-s|>s/(4 \log q)\} \le q/(\log q)^4,\\
+    &\#\{i:a_i \ge k-6\} \le q^{\rho+\eps},\quad
+    |T-U|\le q^{2/3}/2,\quad
+    |R_k-r|\le q^{\rho/2+\eps},
+    \\
+    &T=\sum_i \binom{a_i}{2},\quad R_k=\#\{i:a_i=k\}.
+    \end{aligned} \label{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}
+\end{equation}
+Even when $r$ tends to zero, $u|R_k-r|\le q^{-\theta+\rho/2+\eps+o(1)}=o(1)$. For any two such profiles,
+\[
+    \frac{R_kR_k'}{\mu}-a
+    =u(R_k-r+R_k'-r)+\frac{(R_k-r)(R_k'-r)}{\mu}
+    =o(1)+O(q^{\rho+2 \eps-\lambda+o(1)})=o(1).
+\]
+These conditions concern the residual classes. The local minimality test also involves the restored classes.
+
+\begin{lemma}\label{lem:residual-sizes}
+For $Q_t$ independent copies of $B$, the probability that their sum is $x_t$ is $(1+o(1))/\sqrt{2 \pi qv}$. Given this total, the residual profile is regular with probability $1-o(1)$. Both estimates hold uniformly in $t \le j_{\max}$.
+\end{lemma}
+
+\begin{proof}
+Let $B_1,\ldots,B_{Q_t}$ be the copies of $B$ and put $\phi(t')=\E e^{\mathrm{i}t'(B-s)}$. The displacement $x_t-Q_t s=t(s-A)$ is $O(j_{\max} \log q)=q^{o(1)}$. Since $\E |B-s|^3=O(v^{3/2})$, we have $\phi(t')=1-vt'^2/2+O(v^{3/2}|t'|^3)$. Thus $|\phi(t')|\le e^{-Cvt'^2}$ for $|t'|\le C'/\sqrt{v}$ with $C'>0$ small. A fixed part of the law is uniform on the $h$ consecutive integers within $\sqrt{v}$ of $s$. For $C'/\sqrt{v} \le |t'|\le \pi$, the modulus $|\sin(ht'/2)/(h \sin(t'/2))|$ of its characteristic function is bounded away from one, first on compact ranges of $\sqrt{v}|t'|$ away from zero and then for large values. So is $|\phi(t')|$. By Fourier inversion on the lattice of span one with $t'=y/\sqrt{Q_t v}$ and the Gaussian majorant,
+\[
+    \begin{aligned}
+    \sqrt{Q_t v} \P \left(\sum_{i=1}^{Q_t} B_i=x_t\right)
+    &=\frac{\sqrt{Q_t v}}{2 \pi} \int_{-\pi}^{\pi}
+      \phi(t')^{Q_t} e^{-\mathrm{i}t'(x_t-Q_t s)} dt'\\
+    &\longrightarrow \frac{1}{2 \pi} \int_{\mathbb{R}} e^{-y^2/2} dy
+      =\frac{1}{\sqrt{2 \pi}}.
+    \end{aligned}
+\]
+
+The same absolute bound on the integral gives a maximum atom $O((qv)^{-1/2})$ for one fewer summand. Dividing by the probability of the total, we get $\E[g(B_1) \mid \sum_i B_i=x_t]=O(\E g(B_1))$ for $g \ge 0$. By Markov, the probability of violating the size or frequency restrictions other than those on $T,R_k$ is at most a constant times
+\[
+    q \P(B<s-3s/\log q)+\frac{qv \sqrt{\log q}}{2n}
+    +(\log q)^4 \P(|B-s|>s/(4 \log q))+q^{1-\rho-\eps} \P(B \ge k-6)=o(1)
+\]
+by the Gaussian bound at $s/(4 \log q)$ and~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}. Before conditioning, $|\E T-U|+|\E R_k-r|=t(U+r)/q\le q^{o(1)}$. By bounded differences for $T$ and the binomial Chernoff bound for $R_k$,
+\[
+    \begin{aligned}
+    \P(|T-U|>q^{2/3}/2)&\le \exp \left(-\Omega \left(\frac{q^{4/3}}{qk^4} \right)\right),\\
+    \P(|R_k-r|>q^{\rho/2+\eps})&\le \exp \left(-\Omega \left(\frac{q^{\rho+2 \eps}}{r+q^{\rho/2+\eps}} \right)\right).
+    \end{aligned}
+\]
+Both errors are exponentially small in a positive power of $q$, even after division by the probability of the total.
+\end{proof}
+
+\subsection{Forced independent sets and hits}
+
+Prescribe a disjoint family $\mathcal{F}$ of $j \le j_{\max}$ sets of size $A$ and force all pairs within each member to be absent. We may also choose $t$ members as classes and prescribe a partition of the remaining vertices with regular profile. In this case, require each residual class to meet the union of $\mathcal{F}$ in at most one vertex and force all pairs within each residual class to be absent. We call either choice, including the family alone, a \textbf{single prescription}. For upper bounds, we may force the pairs from two such partitions together, or any $O(ns)$ pairs, listing the forced independent sets we wish to count.
+
+Each \textbf{hit} in a list $E$ requires an edge in a \textbf{hit block} of free pairs from one vertex to a target set with all internal pairs forced absent. Each block has length between $s-Cs/\log q$ and $A$ for fixed $C$. Each free pair occurs in a bounded number of blocks. Blocks at distinct indices meet in $O(s/\log q)$ pairs. Take $m$ edges uniformly among the free pairs, keeping $p=m/N$. Write $\ind_E$ for the indicator that all the hits occur and $\eta_E$ for the sum of $(1-p)^l$ over the block lengths $l$.
+In the application to moves, a hit blocks a cost-decreasing move by an edge into its destination. For an upper bound we may list only some of the forced independent sets. For a relative estimate we include all $Aj$ subsets of size $k$ in the prescribed $A$-sets as well as the $R_k$ residual classes of size $k$.
+\begin{lemma}\label{lem:prescribed-hits}
+Suppose we list $D_k$ distinct forced independent $k$-sets and $j_0$ distinct forced independent $A$-sets. For $0 \le y \le 2u+C'/\sqrt{\mu}$ with fixed $C'$ and $0 \le z' \le 1$, we have
+\begin{equation}
+    \E [\ind_E(1-y)^K z'^{J-j_0}]
+    \le(1-y)^{D_k} \exp\{-y \mu-(1-z') \nu-\eta_E+o(1)\} . \label{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}
+\end{equation}
+The upper bound uses only the listed forced sets. For a single prescription, take $j_0=j$ and $D_k=Aj+R_k$ (use $R_k=0$ with the family alone). Then equality holds up to a factor $1+o(1)$. Take $0^0=1$. Thus for $j_0=j$ the choice $z'=0$ excludes every additional independent $A$-set. Taking $z'=(1+\zeta)^{-1}$ instead retains the others with weight $e^{-w}$ each.
+\end{lemma}
+
+\begin{proof}
+We first work with independent free pairs at $p'=p+O(q^{-2/3})$ to prove~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. Independently mark each $k$-set with probability $y$, each $A$-set with probability $1-z'$. Require all the listed $k$-sets to be unmarked, giving the factor $(1-y)^{D_k}$. Ignore the marks on the $j_0$ listed $A$-sets, which are excluded from the exponent $J-j_0$. Forbid every unlisted marked independent set of either size. Before forcing any pairs, the expected number of marked independent sets of either size at $p$ is $y \mu+(1-z') \nu \le 2r+C' \sqrt{\mu}+\nu \le q^{1/2+o(1)}$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}. For the upper bound, discard all tests on sets containing a forced pair after extracting the listed factors. Changing the rate and discarding these tests give relative errors $O(q^{-2/3}A^2)$ and $O(ns(A/n)^2)$ respectively, hence absolute errors $o(1)$.
+
+For distinct tests of sizes $d_1 \le d_2$ overlapping in $i \in[2,d_2/2]$ vertices, the sum of joint probabilities is at most the product of the two unforced means at $p'$ times $\binom{d_1}{i}(d_2/n)^i(1-p')^{-\binom{i}{2}}$. This factor is at most $q^{-i+o(1)}$ for $i=2,3,4$ and $(q^{-1/2+o(1)})^i$ for $i \ge 5$. For $i>d_2/2$, write $l=d_2-i \ge 1$. Given that the first set is marked and independent, the sum of conditional probabilities that the second set is independent, even ignoring its mark, is at most $(An(1-p')^{d_2-(l+1)/2})^l$. Use $q^{-l+o(1)}$ for $l=1,2$ and $(q^{-1/2+o(1)})^l$ thereafter. Thus the two ranges of overlap contribute at most
+\[
+    q^{1+o(1)} \left(q^{-2+o(1)}+\sum_{i \ge 5}(q^{-1/2+o(1)})^i\right)
+    +q^{1/2+o(1)} \left(q^{-1+o(1)}+\sum_{l \ge 3}(q^{-1/2+o(1)})^l\right)=o(1).
+\]
+
+A set containing no forced pair meets a hit block in at most one pair, since all pairs within the target are forced. Each such set affects $O(A^2)$ hit blocks, each vacant with probability $O(q^{-2})$ given that the set is independent. Two overlapping blocks have joint vacancy probability $O(q^{-4})$, and there are $O(N)$ such pairs of blocks. Thus the remaining joint errors sum to at most $q^{1/2+o(1)}O(A^2 q^{-2})+O(Nq^{-4})=o(1)$. Changing the rate changes $\eta_E$ by $O(q^{-2/3}A \eta_E)=o(1)$.
+
+Represent each testing mark by a zero in its own independent coordinate. List the events to be excluded as $G_1,G_2,\ldots$, each requiring specified zeros, either a vacant hit block or a marked independent set. Write $j \sim i$ if the two events use a common coordinate. The exclusions with $j<i$, $j \nsim i$ are jointly independent of $G_i$. Given the zeros of $G_i$, the remaining coordinates are independent, so by positive association these exclusions cannot increase the probability of a previous bad event. By the union bound,
+\[
+    \P \left(G_i \mid \bigcap_{j<i} G_j^c\right)
+    \ge \P(G_i)-\sum_{j<i, j \sim i} \P(G_i \cap G_j).
+\]
+Multiplying complements and using $1-x \le e^{-x}$ gives
+\[
+    \P \left(\bigcap_i G_i^c\right)
+    \le \exp \left\{-\sum_i \P(G_i)+\sum_i \sum_{j<i, j \sim i} \P(G_i \cap G_j)\right\}
+    =\exp\{-y \mu-(1-z') \nu-\eta_E+o(1)\}.
+\]
+This proves the upper bound with the forced mark factors taken out first. Positive association for increasing events in independent coordinates follows by induction using the one-coordinate covariance identity.
+
+For the lower bound, take a single prescription and form the graph of forced absent pairs. Call the members of $\mathcal{F}$ and the prescribed residual classes the \textbf{blocks} of this graph. Each such block is a clique of forced absent pairs. Each component is a clique or a central clique with disjoint attached cliques meeting it in a single vertex each. Its order is $O(A^2)$. Every clique of order $k$ or $A$ lies in one block, since there are no cross edges between branches and a vertex off a block has at most one forced neighbour in it. We now include all unlisted sets among the tests.
+
+For a uniform sample without replacement of at most $d$ vertices, $d=k,A$, write $D'$ for the number sampled minus the number of occupied components. Choosing the repeat positions and exposing the sample gives $\P(D' \ge i)\le \binom{d}{i}(O(dA^2)/(n-d))^i\le ((\log q)^{O(1)}/q)^i$, also if we exclude one fixed block. Write $h_b$ for the occupancy of block $b$. By the tree structure, $\sum_{b:h_b>0}(h_b-1)\le D'$. If $h_b\le d/2$ for every $b$, the number $f_*=\sum_b \binom{h_b}{2}$ of forced pairs in the sample is at most $dD'/4$ and at most $\binom{D'+1}{2}$. Using the second bound for one and two repeats and the first thereafter,
+\[
+    \E \left[(1-p')^{-f_*} \ind_{\{\forall b, h_b \le d/2\}} \right]
+    \le 1+\sum_{i=1}^2 (1-p')^{-\binom{i+1}{2}} \P(D' \ge i)
+        +\sum_{i \ge 3}(q^{-1/2+o(1)})^i
+    \le 1+\frac{(\log q)^{O(1)}}{q}.
+\]
+Thus the increase in the marked means is $o(1)$.
+
+If a block holds $d-l>d/2$ points and the set is unlisted, $l \ge 1$. Each outside point has at least $d-l-1$ free pairs into the block. Apply the preceding estimate to the outside sample. The expected number per block, before marking, is at most
+\[
+    (1+o(1)) \binom{A}{d-l} \binom{n}{l}(1-p')^{l(d-(l+1)/2-1)}.
+\]
+For $l=1,2$, this bound is $q^{-l+o(1)}$. For $l \ge 3$, it is at most $q^{o(1)}(q^{-1/2+o(1)})^l$. There are $O(q)$ blocks. For $l=1$ and $d=k$, the marking probability $y$ is polynomially small. For $l=1$ and $d=A$, we need a block of size at least $k$, so there are at most $j+q^{\rho+\eps}$ choices by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Thus the contribution to the marked means is at most
+\[
+    q^{-1+o(1)} \left(O(q)y+j+q^{\rho+\eps} \right)
+    +q^{1+o(1)} \left(q^{-2}+\sum_{l \ge 3}(q^{-1/2+o(1)})^l\right)=o(1).
+\]
+Each unlisted set has at least $d-2$ free pairs, by the same two occupancy cases. Including the hits, we get $\sum_i \P(G_i)^2 \le (1-p')^{k-2}q^{1/2+o(1)}+O(Nq^{-4})=o(1)$. Thus by positive association,
+\[
+    \log \P \left(\bigcap_i G_i^c\right)
+    \ge \sum_i \log(1-\P(G_i))=-\sum_i \P(G_i)+o(1)
+    \ge -y \mu-(1-z') \nu-\eta_E+o(1).
+\]
+
+With $M_f=N-O(ns)$ free pairs, compare now with product rates $p_\pm=(m \pm q^{4/3})/M_f=p+O(q^{-2/3})$. Use a uniform ordering independent of the binomial totals. By Chernoff, the total at $p_-$ lies below $m$ and that at $p_+$ above $m$, except with probability $\delta \le \exp(-q^{2/3}/(\log q)^{O(1)})$. After extracting the forced factors, the remaining weight $W=\ind_E(1-y)^{K-D_k} z'^{J-j_0}$ is increasing in the graph edges and lies in $[0,1]$. Thus $\E_{p_-} W-\delta \le \E_m W \le \E_{p_+} W/(1-\delta)$. The desired lower bound is at least $\exp(-q^{1/2+o(1)})$, so the transfer preserves relative accuracy. Properness of the prescribed partitions has already been conditioned on.
+\end{proof}
+
+\begin{corollary}\label{cor:separation}
+For one regular partition and its prescribed family, we can require in addition the following increasing event of \textbf{separation} without changing the relative estimate in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. Every independent set of size in $I^+$ meets each residual class in at most $40s/\log q$ or at least $s-40s/\log q$ points.
+\end{corollary}
+
+\begin{proof}
+As in the lower bound in Lemma~\ref{lem:prescribed-hits}, work in the product model at $p'=p_-$ and use positive association. For each $d \in I^+$, the mean number of independent $d$-sets before forcing any pairs is at most $\exp((4+o(1))s)$ by Stirling. If every block occupancy is at most $d/2$, a violation forces at least $40s/\log q-1$ repetitions, giving an additional factor $\exp(-(20-o(1))s)$ by the same sample estimate. Otherwise the largest occupancy is $d-l>d/2$. A violation requires $l \ge 36s/\log q$ for large $q$, since the blocks meet in at most one point. There are $O(q)2^A$ choices for the block and its points. Since $n^l(1-p')^{l(d-(l+1)/2-1)} \le (q^{-1/2+o(1)})^l$, the outside-sample bound gives a total probability of violation at most
+\[
+    \sum_{d \in I^+} \left(e^{(4+o(1))s-(20-o(1))s}
+    +O(q)2^A \sum_{36s/\log q \le l<d/2}(q^{-1/2+o(1)})^l\right)=o(1).
+    \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:J2}]
+In the original uniform graph, the probability that $h$ specified pairs are absent is $(N-m)_h/(N)_h\le (1-p)^h$ by sampling without replacement. Apply this to the union of the pairs in two $A$-sets. By the two-set estimates in the proof of Lemma~\ref{lem:prescribed-hits} with $y=z'=0$, including the extra contribution $O(\nu^2 A^2/n)=o(1)$ from pairs meeting in one vertex, whp the independent $A$-sets are disjoint. There is whp no larger independent set since $\mu(A+1)=\nu(n-A)e^{-\beta A}/(A+1)=\nu q^{-1+o(1)}=o(1)$.
+
+For a prescribed disjoint family of $j \le j_{\max}$ sets, the probability that all of them are independent is $(1+o(1))(1-p)^{j \binom{A}{2}}$ by the falling-factorial formula. Given this event, the probability of no further such sets is $e^{-\nu+o(1)}$ by taking no hits and $y=z'=0$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. Summing over the families,
+\[
+    \begin{aligned}
+    \P(J=j, \mathcal{F} \text{ disjoint})
+    &=\frac{(n)_{jA}}{(A!)^j j!}(1-p)^{j \binom{A}{2}}e^{-\nu+o(1)}\\
+    &=\frac{(n)_{jA}}{(n)_A^j} \frac{\nu^j}{j!}e^{-\nu+o(1)}
+     =(1+o(1))e^{-\nu}\frac{\nu^j}{j!}.
+    \end{aligned}
+\]
+Take $j_{\max}=\lceil (1+\nu) \log q \rceil$. Both tails beyond this cutoff are $o(1)$ by Markov. This proves total variation convergence.
+
+Now allow any cutoff $j_{\max}=q^{o(1)}$. For each fixed $t>0$, put $z'=0$ and $y=1-e^{-t/\sqrt{\mu}}$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. Since $(1-y)^{Aj}=1+o(1)$, conditioning on the exact family gives
+\[
+    \begin{aligned}
+    \E [\exp\{-t(K-\mu)/\sqrt{\mu}\} \mid \mathcal{F}]
+    &=e^{t \sqrt{\mu}} \frac{(1-y)^{Aj} e^{-y \mu-\nu+o(1)}}{e^{-\nu+o(1)}}\\
+    &=\exp(t \sqrt{\mu}-\mu(1-e^{-t/\sqrt{\mu}})+o(1)) \longrightarrow e^{t^2/2}.
+    \end{aligned}
+\]
+For the one-sided transform argument, write $X=(K-\mu)/\sqrt{\mu}$ and take $\P,\E$ under the conditional law. Tilt by $e^{-X}/\E e^{-X}$. For $h$ near zero, the tilted moment generating function $\widetilde{\E} e^{hX}=\E e^{-(1-h)X}/\E e^{-X}$ tends to $e^{(1-h)^2/2-1/2}=e^{-h+h^2/2}$. Tightness follows from the two exponential tails there, and the inner transforms are uniformly integrable by using a slightly larger argument of each sign. Uniqueness follows from analytic continuation to the imaginary axis and characteristic-function uniqueness. Thus the tilted law converges to $\mathcal{N}(-1,1)$. For any bounded interval $D$ with endpoints at continuity points,
+\[
+    \P(X \in D)=\E e^{-X} \cdot \widetilde{\E}[e^X \ind_{\{X \in D\}}]
+    \longrightarrow \int_D e^{1/2+x} \frac{e^{-(x+1)^2/2}}{\sqrt{2 \pi}} dx
+    =\int_D \frac{e^{-x^2/2}}{\sqrt{2 \pi}} dx.
+\]
+The limit has total mass one, giving tightness and convergence of the original laws. This applies to every sequence of families, proving uniformity.
+\end{proof}
+
+\subsection{The weighted first moment and the conditional mean}\label{sec:01-Colourability-threshold-15-jumps-means}
+
+Write $Z_{\alpha \gamma}$ for the cost of the pair $\{\alpha,\gamma\}$. Summing the same pair costs over the internal pairs of each partition lets us test local minimality without ordering the classes.
+
+For classes $V_i,V_j$ with $i \ne j$, $|V_i|\ge 2$ and $\alpha \in V_i$, moving $\alpha$ to $V_j$ decreases the cost if and only if $\sum_{\gamma \in V_j} Z_{\alpha \gamma}<\sum_{\gamma \in V_i \setminus \{\alpha\}} Z_{\alpha \gamma}$. The difference of these sums is a continuous symmetric normal variable, so ties have probability zero and a decrease has probability $1/2$. The comparisons need not be independent. To prevent a cost-decreasing move, we require a hit from $\alpha$ into $V_j$.
+
+For a full profile $\mathbf{d}=(d_i)$, let $C_*$ sum $e^{-\beta d_j}$ over the cost-decreasing moves with both sizes in $I^+$. Thus
+\[
+    \E_{\mathrm{cost}} C_*=C(\mathbf{d})=\tfrac{1}{2} \sum_{i \ne j}d_i e^{-\beta d_j}
+    \ind_{\{d_i,d_j \in I^+\}}.
+\]
+
+\begin{lemma}\label{lem:cost-average}
+Uniformly over partitions with sizes at most $A$,
+\begin{equation}
+    \E_{\mathrm{cost}} e^{-C_*}=\exp(-C(\mathbf{d})+o(1)). \label{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}
+\end{equation}
+The same estimate holds with $C_*$ and $C(\mathbf{d})$ each summed over two fixed partitions with common pair costs. For independent residual sizes of law $B$ conditional on their total $x_t$, with probability $1-o(1)$ the profile is regular and, after restoring the $t$ prescribed classes, satisfies $|C(\mathbf{d})-R|\le 2/\log q$.
+\end{lemma}
+
+\begin{proof}
+Let $c_e$ bound the change in $C_*$ on changing the cost of pair $e$. All retained vacancies are $O(q^{-2})$. For an internal pair, we can take $c_e=O(1/q)$, since it can affect two sources each with at most $q$ targets. For an external pair, we can take $c_e=O(1/q^2)$. With at most $O(ns)$ internal pairs, $\sum_e c_e^2=O(ns/q^2+N/q^4)=O(s^2/q)=o(1)$. Revealing the independent costs and applying the bounded-interval exponential inequality to the centred increments gives
+\[
+    1 \le \E_{\mathrm{cost}} \exp(C(\mathbf{d})-C_*)
+    \le \exp \left(\tfrac{1}{8} \sum_e c_e^2\right)=1+o(1),
+\]
+which proves~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}. For two fixed partitions with bounds $c_e,c'_e$, use $\sum_e(c_e+c'_e)^2 \le 2 \sum_e(c_e^2+(c'_e)^2)=o(1)$. In both cases, we average over the costs without conditioning on them.
+
+For $q$ independent sizes of law $B$, the untruncated sum defining $C(\mathbf{d})$ has mean $q(q-1)s \E e^{-\beta B}/2=R$, since $\E B=s$. The truncation changes the mean by at most $O(q^2s)\P(B<s-3s/\log q)\le q^{2-9c+o(1)}=o(1/\log q)$ since $c\ge 1/2$, using~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}. Each size affects the truncated sum by $O(s/q)$, so the probability of an absolute deviation from the mean exceeding $1/\log q$ is at most $\exp(-\Omega(q/(s^2(\log q)^2)))$. Even after conditioning on the total, this probability is negligible relative to the product of the fixed-edge correction $\exp(-O(s \log q))$ and the factor $\exp(-O(s))$ for the required hits. The same concentration estimate holds on replacing $t \le j_{\max}$ independent inputs by fixed classes of size $A$, or using independent size laws at total variation distance at most $q^{-1+o(1)}$ per input. Indeed, we can couple the new sizes with the old so that the expected number of unequal coordinates is at most $t+q \cdot q^{-1+o(1)}$. Multiplying by $O(s/q)$ bounds the change in the mean of $C(\mathbf{d})$ by $q^{-1+o(1)}$. Thus requiring also $|C(\mathbf{d})-R|\le 2/\log q$ after restoring the $t$ classes retains conditional probability $1-o(1)$ for the profiles in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}.
+\end{proof}
+
+Set $z=e^{-w}=(1+\zeta)^{-1}$ and $M=(1-u)^K z^J$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:J3}]
+Take any partition with all sizes at most $A$ and let $R_k,t$ count its classes of sizes $k,A$. Retain only the hits used for $C_*$. Within one partition, two such hit blocks share at most one pair, and each pair occurs at most twice. In the upper bound of Lemma~\ref{lem:prescribed-hits}, use $y=u$, $z'=z$, $D_k=R_k$, $j_0=t$, ignoring the additional forced $k$-subsets. We get
+\[
+    \E [M \ind_{\{\text{local minimum}\}} \mid \text{proper}]
+    \le (1-u)^{R_k} z^t \exp\{-u \mu-(1-z) \nu-C(\mathbf{d})+o(1)\}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}. This includes partitions with singleton classes.
+
+Write $T_f=\sum_i \binom{d_i}{2}$. In the uniform graph with $m$ edges, the properness probability has logarithm
+\begin{equation}
+    \log \frac{(N-m)_{T_f}}{(N)_{T_f}}=
+    -\beta T_f-\frac{p T_f(T_f-1)}{2(1-p)N}
+    + O(T_f^3/N^2) . \label{sec:01-Colourability-threshold-15-jumps-means:eq4-J.9}
+\end{equation}
+Here $T_f=O(ns)$ and $T_f^3/N^2=o(1)$. Take a vector of independent sizes $\widetilde{\mathbf{B}}=(\widetilde{B}_1,\ldots,\widetilde{B}_q)$ with weights $P_i$ multiplied by $1-u$ at $k$, augmented by $zP_A$ at $A$ and normalised by
+\begin{equation}
+    C_0=1-uP_k+zP_A,\qquad q \log C_0=-a+(1-z) \nu+o(1). \label{sec:01-Colourability-threshold-15-jumps-means:eq5-J.10}
+\end{equation}
+Indeed, $quP_k=a$, $qzP_A=(1-z) \nu n^A/(n)_A$ and $q(C_0-1)^2=o(1)$. Counting labelled assignments and dividing by $q!$, we get for $\sum_i d_i=n$,
+\[
+    \frac{n!}{q! \prod_i d_i!} e^{-\beta T_f}(1-u)^{R_k} z^t
+    =\frac{n! f(x)^q}{q! x^n} C_0^q \prod_{i=1}^q \P(\widetilde{B}_i=d_i)
+    =e^H C_0^q \P(\widetilde{\mathbf{B}}=\mathbf{d}).
+\]
+With the factor from the conditional bound,
+\[
+    C_0^q e^{-u \mu-(1-z) \nu}
+    =\exp\{-a+(1-z) \nu-u \mu-(1-z) \nu+o(1)\}=e^{-u \mu-a+o(1)}.
+\]
+This cancellation requires summing over subsets of the available $A$-sets even for bounded error in the logarithm.
+
+This size law differs from $B$ by $q^{-1+o(1)}$ in total variation. Its mean changes by $q^{-1+o(1)}$ and its variance is asymptotic to $v$. The consecutive uniform component and absolute moment bound in the proof of Lemma~\ref{lem:residual-sizes} still apply. Thus $\P(\sum_i \widetilde{B}_i=n) \sim 1/\sqrt{2 \pi qv}$. The probability of $|T_f-U|>q^{2/3}$ is exponentially small in a power of $q$ by bounded differences. On the complement, we may substitute $-pU^2/(2(1-p)N)$ with error $O(pUq^{2/3}/N)=o(1)$ for the second term in~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq4-J.9}. On the exceptional event, we can drop the nonpositive correction and the requirement of hits, using also the concentration estimate in the proof of Lemma~\ref{lem:cost-average} for atypical $C(\mathbf{d})$. Thus, for $\mathbf{d}=\widetilde{\mathbf{B}}$,
+\[
+    \E \left[\ind_{\{\sum_i d_i=n\}}
+      \exp \left\{-\frac{pT_f(T_f-1)}{2(1-p)N}-C(\mathbf{d})\right\} \right]
+    \le \frac{\exp\{-pU^2/(2(1-p)N)-R+o(1)\}}{\sqrt{2 \pi qv}}.
+\]
+Multiplying by $e^H C_0^q e^{-u \mu-(1-z) \nu+o(1)}$, we get
+\begin{equation}
+    \E [MY] \le
+    \exp\{S+q \log C_0-u \mu-(1-z) \nu+o(1)\}
+    =(1+o(1))\mathcal{B} . \qedhere \label{sec:01-Colourability-threshold-15-jumps-means:eq6-J3}
+\end{equation}
+\end{proof}
+
+For Lemma~\ref{lem:J4}, we need a relative estimate conditional on the entire family of independent $A$-sets.
+
+Fix a disjoint family $\mathcal{F}$ of $j \le j_{\max}$ sets of size $A$ and condition on it being the \emph{exact} family of all independent $A$-sets. Denote this expectation by $\E_{\mathcal{F}}$. For each subset $F \subseteq \mathcal{F}$, let $t=|F|$. The members of $F$ will be classes. Take a partition of the remaining $x_t$ vertices with regular profile as in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Each residual class must meet the union of $\mathcal{F}$ in at most one vertex, and $|C(\mathbf{d})-R|\le 2/\log q$ must hold after restoring $F$. Require properness, local minimality and separation as in Corollary~\ref{cor:separation}. Let $X_F$ count these unlabelled partitions with $F$ restored. Put $X=\sum_F X_F \le Y$. We use $X_F$ and $X$ also for the corresponding collections.
+
+For the pair calculation, put $N'=N-j \binom{A}{2}$. Consider an ordered residual profile $\mathbf{a}$ satisfying both the restored bound on $C(\mathbf{d})$ and~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Give it mass
+\[
+    \pi_F(\mathbf{a})=
+       \frac{x_t!}{Q_t!\prod_i a_i!}
+       \frac{(N'-T)_m}{(N')_m}
+       \frac{e^{-R}}{e^S \zeta^t}.
+\]
+The factorials count assignments with the divisor for removing labels. The falling-factorial ratio is the properness factor on assignments satisfying the union restriction, given that every member of $\mathcal{F}$ is an independent set. Before imposing that restriction, hits or separation, we average uniformly over all assignments of the profile.
+
+\begin{lemma}\label{lem:family-mean}
+With $\mathcal{B}_F=\mathcal{B} \zeta^t$, we have uniformly in $F$
+\begin{equation}
+    \E_{\mathcal{F}}[(1-u)^K X_F]=(1+o(1))\mathcal{B}_F,\qquad
+    \E_{\mathcal{F}}[MX]=(1+o(1))\mathcal{B} . \label{sec:01-Colourability-threshold-15-jumps-means:eq9-J.11}
+\end{equation}
+For each $F$, the masses $\pi_F(\mathbf{a})$ sum to $1+o(1)$ over the residual profiles.
+\end{lemma}
+
+\begin{proof}
+For given residual sizes, a uniform assignment violates the restriction on the union with probability at most $\binom{jA}{2} \sum_i a_i(a_i-1)/(x_t(x_t-1))=O((jA)^2 k/x_t)=o(1)$ by a union bound on pairs. For a permitted assignment, condition first only on all members of $\mathcal{F}$ being independent. The residual forbidden pairs are disjoint from those of $\mathcal{F}$. Thus the properness factor is $(N'-T)_m/(N')_m=(N'-m)_T/(N')_T$. Replacing $N'$ by $N$ changes its logarithm by $O(TjA^2/N)=o(1)$ for $T$ as in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Thus we can use $T$ in place of $T_f$ in~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq4-J.9}.
+
+Given these absences, each required hit loses at most one eligible pair, by the condition on the union, and the only losses occur when the source is in the family union. The total change in vacancy sum is $O(jAq/q^2)=o(1)$. In particular, a hit into an already chosen member of $F$ cannot lose edges to an outside source on account of $\mathcal{F}$. The occurrence of all hits is exactly the local condition on these profiles.
+
+Take $z'=0$, $y=u$ and $D_k=Aj+R_k$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. Impose separation by Corollary~\ref{cor:separation}. On dividing by the probability of no further $A$-sets after prescribing $\mathcal{F}$, the joint factor beyond residual properness is
+\[
+    \frac{(1-u)^{Aj+R_k} \exp\{-u \mu-\nu-R+o(1)\}}{e^{-\nu+o(1)}}
+    =\exp\{-R-u \mu-a+o(1)\}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6} and~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}. Here we used $uAj=o(1)$, $uR_k=a+o(1)$ and $u^2R_k=o(1)$. For $y=0$, the analogous factor is $\exp(-R+o(1))$.
+
+For the residual class sum, use the properness estimate in~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq4-J.9}. With the same tilt $x$ and total $x_t$ for the $Q_t$ sizes, the log prefactor is
+\[
+    \begin{aligned}
+    \log(x_t!/Q_t!)+Q_t \log f(x)-x_t \log x
+    &=H+\log \frac{(q)_t x^{tA}}{(n)_{tA} f(x)^t}\\
+    &=H+t \log \zeta+O(t^2 A^2/n+t^2/q).
+    \end{aligned}
+\]
+The error is $o(1)$. All estimates are uniform in $F$. By Lemmas~\ref{lem:residual-sizes} and~\ref{lem:cost-average} for the total and the restrictions on the profile,
+\[
+    \begin{aligned}
+    \sum_{\mathbf{a}} \pi_F(\mathbf{a})
+    &=\frac{e^{H+t \log \zeta+o(1)}}{\sqrt{2 \pi qv}}
+      \exp \left\{-\frac{pU^2}{2(1-p)N} \right\} \frac{e^{-R}}{e^S \zeta^t}=1+o(1),\\
+    \E_{\mathcal{F}}[(1-u)^K X_F]
+    &=e^{S-u \mu-a+o(1)} \zeta^t \sum_{\mathbf{a}} \pi_F(\mathbf{a})
+      =(1+o(1))\mathcal{B}_F.
+    \end{aligned}
+\]
+
+Summing over $F$ and restoring the factor $z^j$ in $M$ gives
+\[
+    \E_{\mathcal{F}}[MX]
+    =(1+o(1))\mathcal{B} z^j \sum_{F \subseteq \mathcal{F}} \zeta^{|F|}
+    =(1+o(1))\mathcal{B} z^j (1+\zeta)^j
+    =(1+o(1))\mathcal{B}.
+\]
+This proves the second estimate in~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq9-J.11}.
+\end{proof}

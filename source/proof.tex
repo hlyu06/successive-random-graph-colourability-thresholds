@@ -1,0 +1,78 @@
+\section{The centre for a single palette in (B)}\label{sec:unmarked}
+
+Assume (B) and fix an integer $h \ge 0$. We choose $A_0$ so that $(\tau_q-A_0)/q$ has a standard Gumbel limit. For $A_i$, keep $n$ fixed and replace $q$ by $q+i$ and $s$ by $n/(q+i)$ throughout.
+
+Put $p=m/N$, $\beta=-\log(1-p)$ and $(v)_m=v(v-1)\cdots(v-m+1)$. We use gamma interpolation for real arguments. Let
+\[
+    A_*=\frac{n(n-s)}{2},\qquad
+    \lambda=\left.\frac{d}{dv} \log(v)_m \right|_{v=A_*},\qquad
+    b_*=(\lambda+1/s)^{-1/2}.
+\]
+In the class-size calculations, we often abbreviate $b_*$ to $b$. Let $B$ be a positive integer-valued random variable with
+\[
+   \P(B=j)=\frac{\exp\{z(j-s)-\lambda(j-s)^2/2-H\}}{j!},\qquad
+   \E B=s.
+\]
+The mean increases strictly from one to infinity with $z$, so this determines $z$ and the log normalising constant $H$. Put
+\begin{equation}\label{eq:phi}
+   \Phi=\log \frac{n!}{q!}+\log \frac{(A_*)_m}{(N)_m}+qH,\qquad
+   \Lambda=\frac{n(q-1)}{2} \E e^{-\beta B}.
+\end{equation}
+We look for the crossing in the band
+\begin{equation}\label{eq:band}
+                  \log q \le \beta s \le 4 \log q,\qquad s/4 \le \Phi \le 3s/4 .
+\end{equation}
+
+We define $A_0$ to be the first integer $m$ in this band for which
+\begin{equation}\label{eq:psi}
+     \Psi_3=\Phi-\log(b_* \sqrt{2 \pi q})-\Lambda
+                     +\frac{3s \log q}{4q}+\frac{s}{24q} \le 0 .
+\end{equation}
+To see the origin of the terms, take an ordered list of $q$ nonempty classes of sizes $a_1,\ldots,a_q$ summing to $n$. There are $N'=N-\sum_i \binom{a_i}{2}=A_*-\tfrac{1}{2} \sum_i(a_i-s)^2$ pairs between classes. In the expected count, replace $\log(N')_m$ by its tangent approximation $\log(A_*)_m+\lambda(N'-A_*)$. Removing the class labels gives, for independent copies $B_1,\ldots,B_q$ of $B$,
+\[
+    \frac{n!}{q!} \frac{(A_*)_m}{(N)_m}
+      \sum_{\substack{a_1+\cdots+a_q=n\\ a_i\ge 1}}
+      \prod_{i=1}^q \frac{e^{-\lambda(a_i-s)^2/2}}{a_i!}
+    =e^\Phi \P \left(\sum_{i=1}^q B_i=n\right),
+\]
+since $\sum_i z(a_i-s)=0$. The local limit estimate $1/(b_* \sqrt{2 \pi q})$ for this probability gives the first two terms in~\eqref{eq:psi}. The same form of size distribution, with a cap, occurs in the profile optimisation of Heckel and Riordan~\cite[Lemma~32]{HR} and Heckel and Panagiotou~\cite[Lemma~7.1]{HP}.
+
+To avoid counting nearly identical partitions, we order all unlabelled partitions using the same random marks on pairs of vertices. A move is \textbf{legal} if it leaves a proper partition into $q$ nonempty classes. We impose no profile restrictions on the resulting partition.
+
+For $s \le q^{1/4}$, we maximise the sum of independent standard normal marks on internal pairs and test moves of one vertex. For $s>q^{1/4}$, give each pair an independent uniform priority and an independent fair sign. Compare the signed indicators of internal pairs in decreasing order of priority, preferring the larger value at the first difference. We test both \textbf{singles}, which move one vertex, and \textbf{doubles}, which move two vertices simultaneously. For a double we test legality after both moves. In either case, we count the proper partitions for which no legal move tested improves the partition. A best proper partition passes all the tests.
+
+A partition with $N'<m$ cannot be proper in $\cG_m$. If $N'\ge m$, then given properness the edges form a uniform $m$-subset of the pairs between classes. We first use an auxiliary graph in which each of these $N'$ pairs is present independently with probability $m/N'$. Near the crossing, a move of one vertex from a class of size at least two to a typical class of size $j$ is legal with probability $(1-m/N')^j$, about $e^{-\beta j}$, and improves with probability $1/2$ over the marks. For the profiles $a=(a_1,\ldots,a_q)$ used in the count, the expected number of improving legal singles is asymptotic to
+\[
+    D(a)=\tfrac{1}{2} \sum_{i \ne j}a_i e^{-\beta a_j}=\Lambda+O(1/\log q).
+\]
+To obtain $-\Lambda$ in the log probability of avoiding these moves, fix the marks. Forcing all the pairs from the moving vertex to the target class to be absent affects earlier tests only on shared pairs. We bound the total error, average over the marks and return to $m$ edges by a likelihood ratio. We treat $s/q$ bounded away from zero and $s=o(q)$ separately.
+
+For these profiles with both singles and doubles tested, changing $m/N$ to $m/N'$ subtracts $s(\log q)/q$ from the mean for singles and chains contribute $s(\log q)/(4q)$, up to $o(1)$. In a \textbf{chain}, adjacent vertices move $i \to j$ and $j \to l$ for distinct classes. The joint move is legal and improves. The edge between the movers blocks the first move alone, and the second alone does not improve. The other doubles contributing to the mean, up to $o(1)$, use three distinct classes. Both singles are legal, neither improves alone and the joint move is legal and improves. They contribute $s/(32q)$. Averaging over the shared marks adds $7s/(96q)$ to the log probability. Thus, up to $o(1)$, the contribution to the log count is
+\[
+    -\left(\Lambda-\frac{s \log q}{q}\right)-\frac{s \log q}{4q}
+       -\frac{s}{32q}+\frac{7s}{96q}
+       =-\Lambda+\frac{3s \log q}{4q}+\frac{s}{24q}.
+\]
+
+Two proper partitions into $q$ classes are \textbf{fully matched} if their classes can be paired so that each corresponding intersection has size greater than $.8s$. At $m=A_0+O(q)$ this gives an equivalence relation on the proper partitions with high probability. We call the equivalence classes \textbf{groups}.
+
+A limit law for $\tau_q$ alone would leave open the dependence between successive ranks. At rank $m$, consider collections of proper partitions of $\cG_m$ into $q$ classes with each size in $[s-s/\log q,s+s/\log q]$. Require any two classes from distinct partitions to meet in at most $s/\sqrt{\log q}$ vertices. Let $\mathcal{X}$ be a largest such collection, possibly empty, breaking ties by a fixed order.
+
+\begin{proposition}\label{prop:marginals}
+Suppose \textup{(B)} holds. The crossings exist and
+\[
+     A_0 \sim q^2s \log q,\qquad -s \log(1-A_0/N) \sim 2 \log q,\qquad
+     A_i-A_{i-1} \sim n \log q \quad(1 \le i \le h).
+\]
+For fixed $x \in \mathbb{R}$ and integer $m=A_0+xq+o(q)$,
+\[
+    \P(\tau_q \le m)=\P(\chi(\cG_m)=q+1)+o(1) \longrightarrow G(x),
+    \qquad \P(\chi(\cG_m) \in\{q,q+1\}) \longrightarrow1.
+\]
+With high probability $\mathcal{X}$ contains exactly one partition from each group. Its size converges in law to $\Poi(e^{-x})$.
+\end{proposition}
+
+The intersection bound lets us estimate the probability that no representative survives the next $O(q)$ edges. Another member of a group may outlive its representative. It suffices that the probability of losing all the representatives and the probability of losing colourability have the same limit.
+
+\input{proofs/neighbours}
+\input{proofs/joint}

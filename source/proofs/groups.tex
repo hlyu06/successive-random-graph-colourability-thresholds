@@ -1,0 +1,133 @@
+\section{The number of groups and the next edge}\label{sec:groups}
+
+\subsection{One representative per group}\label{sec:representatives}
+
+To complete the proof of Proposition~\ref{prop:marginals}, we show that at $m=A_0+O(q)$, whp each group contains exactly one local optimum and classes from distinct optima meet in at most $s/\sqrt{\log q}$ vertices. We then estimate the conditional probability that the next edge destroys $q$-colourability.
+
+By (B),
+\[
+    \frac{s/q}{q^{1/3}/(\log q)^2}=\frac{n(\log q)^2}{q^{7/3}}=o(1).
+\]
+From any subsequence we may pass to one on which $s/q$ is bounded away from zero or tends to zero. In the first case we use Section~\ref{app:below}, and in the second we use Section~\ref{app:small}. In the second case $\Psi_3-\Psi_2=s/(24q)=o(1)$, so the two crossings differ by $o(q)$.
+
+Call a proper partition into $q$ classes \textbf{broad} if all sizes are within $.01s$ of $s$ and no independent set of any such size meets any class in $[s/5,4s/5]$ vertices. We use the estimates
+\[
+    s \ge (1-o(1))(\log q)^2,\qquad \beta s=2 \log q+O((\log q)/s+(\log q)/q),\qquad \Phi=s/2+o(s)
+\]
+at $m=A_0+O(q)$. Indeed, $\log M_q=\log q-s/\log q-(\log \log q)/2\to-\infty$ gives the first estimate. The other two follow from the crossing estimates in Lemmas~\ref{lem:crossing} and~\ref{lem:small-crossing}. For grouping partitions we return to full matching, which requires only that the paired intersections exceed $.8s$.
+
+\begin{lemma}\label{lem:broad}
+At any deterministic rank $m=A_0+O(q)$, with high probability every proper partition into $q$ classes is broad. The probability that some such partition has a class of size $b$ with $|b-s|>.01s$ is $o(1/q)$. Full matching is an equivalence relation on broad partitions.
+\end{lemma}
+
+\begin{proof}
+By the tangent bound, the expected number of proper surjections with any given profile divided by $q!$ is at most $e^\Phi$ times the probability of that profile under independent copies of $B$. By the union bound and the estimate $\E e^{c(B-s)^2(\log q)/s}=O(1)$ for some $c>0$, the expected number of unlabelled proper partitions having a class of size $b$ with $|b-s|>.01s$ is at most $q e^\Phi \P(|B-s|>.01s)=q e^\Phi e^{-\Omega(s \log q)}=o(1/q)$.
+
+Fix a partition with class sizes $a_i$ satisfying $|a_i-s|\le .01s$ for all $i$. For a candidate independent set of size $as$ with $|a-1|\le .01$, write $x_i s$ for its intersection with class $i$. Call the intersections with $x_i \ge .01$ \textbf{large} and the rest \textbf{small}. Choosing the large intersections gives $O(s+\log q)$ in the logarithm. The remaining choices add at most $\log \binom{n}{s\sum_{\mathrm{small}}x_i}\le s(\log q)\sum_{\mathrm{small}}x_i+O(s)$. Given properness, the probability of avoiding the additional pairs is at most $\exp\{-\beta s^2(a^2-\sum_i x_i^2)/2\}$ by sampling without replacement. This bound holds also with independent external pairs at the same mean. Thus the count times the probability has logarithm at most
+\[
+    \begin{aligned}
+    &s(\log q) \sum_{\mathrm{small}} x_i
+    -\frac{\beta s^2}{2} \left(a^2-\sum_i x_i^2\right)+O(s+\log q)\\
+    &\qquad =-s(\log q) \left(a^2-a+\sum_{\mathrm{large}}x_i(1-x_i)-\sum_{\mathrm{small}}x_i^2\right)+O(s+\log q).
+    \end{aligned}
+\]
+If some $x_i \in [1/5,4/5]$, the expression in parentheses is at least $-.011+.16-.011-.011>0$, using $x_i \le 1.01$, $\sum_i x_i \le 1.01$ also for the possible negative large term. Thus the conditional probability of a forbidden intersection is at most $e^{-\Omega(s \log q)}$, even after summing over the sizes. Since $e^\Phi e^{-\Omega(s \log q)}=o(1)$, whp every proper partition into $q$ classes is broad.
+
+Full matches are unique and compose. Indeed, if $A$ matches $B$ and $B$ matches $C$, then $|A\cap C|>(.8+.8-1.01)s>.2s$, so $|A\cap C|>.8s$ by broadness. This gives an equivalence relation and consistent identifications within each group.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:marginals}]
+The crossings exist by Lemmas~\ref{lem:crossing} and~\ref{lem:small-crossing}. Since $\beta s \sim 2 \log q$ and $\log q=o(s)$ at the crossing, we have $A_0=N(1-e^{-\beta})\sim N\beta \sim q^2s\log q$. For bounded $i$, the hypotheses persist at $q+i$ by Section~\ref{sec:adjacent}. Write $\Phi_{q+i}$ for the score with $q+i$ colours. We use the derivative with respect to the number of colours at $m=A_{i-1}$. Both crossing levels of $\Phi$ are $s/2+o(s)$ and $\partial_m \Phi \sim -1/q$ throughout $\log q \le \beta s \le 4 \log q$. Hence
+\[
+  \begin{aligned}
+    (1+o(1))\frac{A_i-A_{i-1}}{q}
+      &=\Phi_{q+i}(A_{i-1})-\Phi_{q+i}(A_i)\\
+      &=\Phi_{q+i}(A_{i-1})-\Phi_{q+i-1}(A_{i-1})+o(s)\\
+      &=(1+o(1))s \log q+o(s).
+  \end{aligned}
+\]
+Thus $A_i-A_{i-1}\sim n \log q$.
+
+Fix $m=A_0+xq+o(q)$. With high probability all proper partitions are broad by Lemma~\ref{lem:broad}. Thus the collection $\mathcal{X}$ of Section~\ref{sec:unmarked} contains at most one member of each group. We show that the isolated optima give a collection of the required size.
+
+If $s/q$ is bounded away from zero, take the isolated optima counted by $I$ in Lemma~\ref{lem:B3}. The width $\sqrt{s} q^{1/3}/(\log q)^2$ is $o(s/\log q)$ and the cell cutoff $\lceil(q^{1/3}/(\log q)^2)^2 \rceil$ is $o(s/\sqrt{\log q})$. If $s/q \to 0$, take the isolated optima of Proposition~\ref{prop:D1}. The width is at most $s/\log q$, with cell cutoff $4$ or $\lceil \log q \rceil$ and $\Psi_2-\Psi_3=o(1)$. Both isolated counts have the stated Poisson law.
+
+A best member of each group in the common order is an optimum, since any legal change of one or two vertices stays in the group. Thus on the event of broadness, with $X$ the total number of optima and $I$ the number of isolated optima,
+\[
+    I\le |\mathcal{X}|\le \#\{\text{groups}\}\le X.
+\]
+By Lemma~\ref{lem:B3} or Proposition~\ref{prop:D1}, $\E (X-I)=o(1)$ in the corresponding range. Hence $X=I$ whp, and the isolated optima represent every group exactly once. Since $\mathcal{X}$ has maximum size, it too represents each group once. This gives the Poisson limit and $\P(\tau_q \le m)=\P(\mathcal{X}=\varnothing)+o(1) \to G(x)$, since we can split classes to use all $q$ colours. The centres for $q-1,q,q+1$ are separated by $(1+o(1))n \log q \gg q$. By the same limit at the adjacent palettes, for every fixed $y>0$,
+\[
+    \limsup_{q \to \infty} \P(\tau_{q-1}>m \text{ or } \tau_{q+1} \le m)
+    \le 1-G(y)+G(-y).
+\]
+Letting $y \to \infty$ gives $\tau_{q-1} \le m<\tau_{q+1}$ whp.
+\end{proof}
+
+\subsection{The conditional probability of loss at the next edge}\label{sec:03-Colourability-windows-16-local}
+
+Suppose that (B) holds. A pair is \textbf{frozen} if its endpoints have the same colour in every proper $q$-colouring. When the graph is $q$-colourable, the next edge causes failure precisely when the pair is frozen. See Culberson and Gent~\cite[Sections 2.1 and 3.3]{CG}. We show that the conditional probability of failure, multiplied by $q$, is close to the indicator that just one group remains.
+
+\begin{proposition}\label{prop:next-edge}
+For fixed real $x$ and integer $k=A_0+xq+o(q)$, put $m=k-1$ and $\mu=e^{-x}$. Let $\mathcal{H}_m$ be the edge history through rank $m$. Then
+\[
+    q \P(\tau_q=k \mid \mathcal{H}_m)
+       \ \dto\ \mathrm{Bernoulli}(\mu e^{-\mu}).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\beta=-\log(1-m/N)$. By Lemma~\ref{lem:broad}, whp every proper partition into $q$ classes is broad.
+
+Align the classes of two fully matched partitions by their matching. Call the set of vertices that change classes the \textbf{support} of the change. To count the pairs internal in every proper partition when there is just one group, we claim that whp, for \emph{every} proper partition with class sizes $a_i$ satisfying $|a_i-s|\le s/\log q$ for all $i$, the union of the supports of all changes to fully matched proper partitions has size $O(s)$. We do not condition on any optimality test.
+
+Fix such a partition $V_1,\ldots,V_q$ and condition on its properness. Call a set $R$ of $r$ vertices \textbf{admissible} here if for every $v \in R$ there is some other class $V_j$ with no edge from $v$ to $V_j \setminus R$. Any union of supports as above is admissible. For each $v$ in the union, choose a partition in which $v$ moves and take its destination class. Write $r_i=|R \cap V_i|$. For fixed destinations, all required absences are distinct external pairs. Given properness, $d$ specified external pairs are absent with probability at most $(1-m/N')^d \le e^{-\beta d}$, where $N'$ counts all external pairs. Including the old class in each sum over destinations gives
+\[
+    \P(R \text{ admissible} \mid V_1,\ldots,V_q \text{ proper})
+    \le \prod_{v \in R} \sum_i e^{-\beta(|V_i|-r_i)}=b_R^r,\qquad
+    b_R=\sum_i e^{-\beta(|V_i|-r_i)}.
+\]
+
+If $\max_i r_i \le s/3$, convexity on $[0,s/3]$ gives
+\[
+    b_R \le e^{-\beta(s-s/\log q)}
+    \sum_i \left(1+\frac{3r_i}{s}(e^{\beta s/3}-1)\right)
+    \le C_0 q^{-2}(q+q^{2/3}r/s).
+\]
+Summing over $R$ with $|R|\ge As$ gives, for fixed large $A$,
+\[
+    \sum_{\substack{R: |R| \ge As\\ \max_i r_i \le s/3}} b_R^{|R|}
+    \le \sum_{r \ge As} \binom{n}{r} \left(C_0 q^{-2}(q+q^{2/3}r/s)\right)^r
+    \le \sum_{r \ge As} [C_1(s/r+q^{-1/3})]^r \le e^{-3s}.
+\]
+If $\max_i r_i \le s/3$ and $r<As$, then $b_R \le C_2/q$ for sufficiently large $q$. The total bound with some $r_i \ge s/10$ is at most
+\[
+    \begin{aligned}
+    &\sum_i \sum_{j \ge s/10} \binom{|V_i|}{j} (C_2/q)^j (1+C_2/q)^{n-|V_i|}\\
+    &\qquad \le q 2^{1.01s}(C_2/q)^{s/10}(1+C_2/q)^n=e^{-\Omega(s \log q)}.
+    \end{aligned}
+\]
+The expected number of proper partitions is at most $e^\Phi$, and $e^\Phi(e^{-3s}+e^{-\Omega(s \log q)})=o(1)$. Add supports successively until the union first has size at least $As$ or intersects one class in at least $s/10$ vertices. Each support adds at most $(1.01-.8)s=.21s$ in any one class by full matching. Since $.1s+.21s<s/3$, the union at that step would be one of the exceptional admissible sets just counted. This proves the simultaneous assertion, including partners which are not themselves optima.
+
+By Proposition~\ref{prop:marginals} and its proof, whp $\mathcal{X}$ at $m$ represents every group once, and
+\begin{equation}
+    \P(|\mathcal{X}|=1) \to \mu e^{-\mu}. \label{sec:03-Colourability-windows-16-local:eq7-G5.2}
+\end{equation}
+
+Let $H$ count pairs internal in every proper partition into $q$ nonempty classes, taking $H=0$ if there is no such partition. Any proper colouring with fewer colours can be split to use $q$. Thus exactly $H$ remaining pairs cause first failure at the next edge. Since the next pair is uniform among the $N-m$ remaining pairs, $q \P(\tau_q=m+1 \mid \mathcal{H}_m)=qH/(N-m)$. Suppose now that every proper partition is broad, $\mathcal{X}$ represents each group once and the bound on the union of supports holds. If $\mathcal{X}$ is empty, then $H=0$. If it has two or more members, write $c_{ij}$ for the intersection sizes of two of them. Then
+\[
+    H \le \sum_{i,j} \binom{c_{ij}}{2}
+    \le \frac{s}{2 \sqrt{\log q}} \sum_{i,j} c_{ij}
+    =\frac{ns}{2 \sqrt{\log q}}=o(ns).
+\]
+If $\mathcal{X}$ has exactly one member, all proper partitions match that member. Outside a set of $O(s)$ vertices, they agree on its classes. Writing $a_i$ for its sizes and $r_i$ for the numbers in that exceptional set, we have
+\[
+    \sum_i \binom{a_i-r_i}{2} \le H \le \sum_i \binom{a_i}{2}=(1+o(1))ns/2,
+\]
+where the two bounds differ by at most $\sum_i a_i r_i=O(s^2)=o(ns)$. Hence $qH/(N-m)\sim qns/n^2=1$ in this case. Combining the three cases gives
+\[
+    q \P(\tau_q=m+1 \mid \mathcal{H}_m)
+        =\ind_{\{|\mathcal{X}|=1\}}+o_{\P}(1).
+\]
+The Bernoulli limit follows from~\eqref{sec:03-Colourability-windows-16-local:eq7-G5.2}.
+\end{proof}

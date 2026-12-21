@@ -1,0 +1,152 @@
+\subsection{Short intersections and the probability of properness}\label{app:short}\label{sec:03-Colourability-windows-16-overlaps}
+
+We retain the assumptions in~\eqref{sec:03-Colourability-windows-16-window:eq1-B.1}. Put $J=s \log q$, $D_*=\lceil P^2 \rceil$ and $\omega=\sqrt{s} P$. We give uniform estimates for fixed $k$ and fixed constants in the degree bounds. To compare the probability that two partitions are proper with the product of the two probabilities, we need the exponential moment of the number $C$ of common internal pairs. Large intersections can dominate this moment, so we restrict the degrees within the new classes. The leading term of the log moment cancels the constant term in the log probability ratio. Thus we need an additive error $o(1)$ in the exponent.
+
+\begin{lemma}\label{lem:C1}
+Take $n/3 \le v \le n$ and a graph $F$ on $v$ vertices of maximum degree at most $Ks$, with $f$ edges. Divide $v$ positions into classes of sizes $l_j=s+O(\omega)$ and assign the vertices to the positions by a uniform bijection. Write $C$ for the number of edges within classes, $b'=\sum_j \binom{l_j}{2}$, $E_0=fb'/\binom{v}{2}$. For $0 \le z \le K''(\log q)/s$ and any event $\Omega$ implying that the graph of internal edges has maximum degree at most $K's/\log q$,
+\begin{equation}
+    \E [e^{zC} \ind _\Omega] \le \exp((e^z-1)E_0+o(1)).
+    \label{sec:03-Colourability-windows-16-overlaps:eq1-C.4}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $u=e^z-1$. For the uniform bijection $\sigma$, expand
+\[
+    e^{zC}=\prod_{ij \in E(F)} \big(1+u \ind_{\{\sigma(i),\sigma(j) \text{ in the same class}\}}\big).
+\]
+Each selected edge has weight $u$. A connected component of the selected edges on $r \ge 2$ vertices together with an injection into positions of one class is an \textbf{object} $\gamma$ of weight $a_\gamma=u^{e_\gamma}/v^r$, where $e_\gamma$ counts selected edges. Keep only objects for which the subgraph of $F$ induced by these $r$ vertices has maximum degree at most $K's/\log q$, as required on $\Omega$. The total weight $H_r$ of objects of order $r$ satisfies
+\[
+    H_r \le \frac{r^{r-2}}{r!} v(Ks u)^{r-1}
+    e^{u K'rs/(2 \log q)} \frac{v(2s)^{r-1}}{v^r}
+    \le v(C_1 J/v)^{r-1}.
+\]
+This counts an embedded spanning tree and all possible extra edges under the cap. For $d_i$ the degrees in $F$, set $S=2f/v$, $T=2b'/v$, $S_2=\sum_i(d_i)_2/v$, $T_2=\sum_j(l_j)_3/v$. Then
+\[
+    H_2=uST/2=uE_0+O(J/v),\quad
+    H_3=u^2 S_2T_2/(2v)+O((\log q)^3/q),\quad
+    \sum_{r \ge 4}H_r=O(J^3/v^2).
+\]
+Indeed there are $vS_2/2$ paths with $vT_2$ injections each. The possible triangles add $O(u^3s^4/v)$.
+
+Different components may use disjoint positions of the same class. Consider a collection $\mathcal{D}$ of objects with disjoint domains and disjoint images, using $d$ vertices in all. The prescribed images have probability $1/(v)_d$, so before imposing $\Omega$ the contribution is $(v^d/(v)_d)\prod_{\gamma \in \mathcal{D}}a_\gamma$. Take independent Poisson counts of means $a_\gamma$. The probability of obtaining exactly $\mathcal{D}$ is $e^{-\sum_r H_r} \prod_{\gamma \in \mathcal{D}} a_\gamma$. Let $A$ be the event that the objects present have pairwise disjoint domains and pairwise disjoint images, excluding repeats. Write $R'$ for the sum of their orders with multiplicity. With $f_v(r)=v^r/(v)_r$ up to $v$ and constant afterwards, the expansion gives $\E [e^{zC} \ind_\Omega]$ as
+\[
+    e^{\sum H_r} \E \big[\ind _A f_v(R') \P(\Omega \mid \text{prescribed images}) \big].
+\]
+The probability inside is for the uniform completion of each specified map.
+
+First restrict to objects of orders two and three, which we call \textbf{pairs} and \textbf{triples}. Write $A_{\le 3}$ for the event $A$ in this restricted model. Two objects \textbf{conflict} when they share a vertex or image, including equality. Their total weights through a prescribed vertex or position are $O(J/v)$ for pairs, $O(J^2/v^2)$ for triples, by rooting the count there. Write $b_\gamma$ for the total weight conflicting with $\gamma$. For $0 \le x \le 1$, give each disjoint collection $\mathcal{D}$ probability proportional to $\prod_{\gamma \in \mathcal{D}}(x a_\gamma)$. Write $\P_x$ for this law. Then
+\[
+    \frac{d}{dx} \log \sum_{\mathcal{D}} \prod_{\gamma \in \mathcal{D}}(x a_\gamma)
+    =\sum_\gamma a_\gamma \P_x(\text{no conflict with } \gamma).
+\]
+Removing an object and using the union bound gives $xa_\gamma(1-xb_\gamma)\le \P_x(\gamma \in \mathcal{D})\le xa_\gamma$. For distinct objects, $\P_x(\gamma,\gamma' \in \mathcal{D})\le x^2 a_\gamma a_{\gamma'}$. Thus the no-conflict probability is $1-xb_\gamma+O((J/v)^2)$ by the first two Bonferroni bounds. Let $D_2$ be the sum of $a_\gamma a_{\gamma'}$ over ordered conflicting pairs of objects of order two. Integrating and removing the Poisson normalisation gives
+\[
+    \begin{aligned}
+    \log \P(A_{\le 3})
+    &=-H_2-H_3+\int_0^1 \sum_\gamma a_\gamma
+       \left(1-xb_\gamma+O((J/v)^2)\right) dx\\
+    &=-\frac{1}{2} \sum_\gamma a_\gamma b_\gamma+O(J^3/v^2)
+     =-D_2/2+O(J^3/v^2).
+    \end{aligned}
+\]
+Indeed conflicts involving triples contribute $O(H_3J/v)$. For all orders, the same estimate follows by sandwiching between the restricted probability and that probability times $\exp(-\sum_{r \ge 4}H_r)$.
+
+Summing the squares of the total pair weights through each vertex $i$ and each position in class $j$, we obtain
+\[
+    \begin{aligned}
+    D_2&=\sum_i \left(\frac{u d_i T}{v} \right)^2+
+    \sum_j l_j \left(\frac{u(l_j-1)S}{v} \right)^2+O((\log q)^2/q)\\
+    &=\frac{u^2}{v}(S_2T^2+T_2S^2)+O((\log q)^2/q).
+    \end{aligned}
+\]
+Replacing squared degrees by falling factorials gives an error $O(u^2s^3/v)$. Objects meeting a given pair in at least two places have weight $O(us/v+us^2/v^2)$ by fixing two elements on one side or one on each, so the error from overcounting is $O((\log q)^2/q)$.
+
+For the factor $f_v(R')$ we use
+\[
+    \begin{gathered}
+    J^2/v=O(a_0(\log q)^2)=o(P^2),\qquad J^3/v^2=O(a_0(\log q)^3/q)=o(1),\\
+    J^{3/2}P/v=O(P \sqrt{a_0/q} (\log q)^{3/2})=o(1).
+    \end{gathered}
+\]
+Since $\E R'=2H_2+O(J^2/v)$ and $\sum_r r^2 e^{2r}H_r=O(J)$, for $t=\pm cP/\sqrt{J}$ we have
+\[
+    \log \E e^{t(R'-2H_2)}
+    =t(\E R'-2H_2)+\sum_r (e^{tr}-1-tr)H_r
+    =o(1)+O(t^2 J).
+\]
+For small $c$, exponential Markov bounds the tail outside $|R'-2H_2|\le \sqrt{J}P$ by $2e^{-\Omega(P^2)}$. On that interval, Taylor expansion gives $\log f_v(R')=R'(R'-1)/(2v)+O(J^3/v^2)=2H_2^2/v+o(1)$. For $R' \le K_0J$, we have $f_v(R') \le \exp(O(J^2/v))$. Above that, $f_v(R') \le e^{R'}$, so for large $K_0$,
+\[
+    \E[\ind_{\{R'>K_0J\}} f_v(R')]
+    \le e^{-K_0J} \E e^{2R'}
+    \le \exp \left(-K_0J+\sum_r e^{2r}H_r\right) \le e^{-J}.
+\]
+These tails are still $\exp(-\Omega(P^2))$ relative to $\P(A)$.
+
+Drop the completion probability for an upper bound. Combining the masses of pairs and triples with the corrections for conflicts and for sampling without replacement, we obtain the log bound
+\[
+    \begin{aligned}
+    &H_2+H_3-\tfrac{1}{2}D_2+2H_2^2/v+o(1)\\
+    &=uE_0+\frac{u^2}{2v}(S_2-S^2)(T_2-T^2)+o(1)=uE_0+o(1).
+    \end{aligned}
+\]
+Indeed $S_2-S^2=O(s^2)$ and $T_2-T^2=O(sP^2)$ by considering $l_j-1$ at a uniform position. The residual is $O(P^2(\log q)^2/q)=o(1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:C2}
+Use the notation of Lemma~\ref{lem:C1} with $u=e^z-1$. For $v=n$, take $F$ to be the union of the internal pairs of the fixed parents of Section~\ref{app:optimal}. When $\Omega$ is compatibility of the new partition with the parents, even if we also require $C \le J^2$, equality holds up to a factor $1+o(1)$ in~\eqref{sec:03-Colourability-windows-16-overlaps:eq1-C.4}. When $\Omega$ is the event that every intersection has size at most $10s/\log q$ but some have size greater than $D_*$, the upper bound improves to $\exp(uE_0-\Omega_k(P \log q))$.
+\end{lemma}
+
+\begin{proof}
+For the latter event, use cap $10ks/\log q$. As in the proof of Lemma~\ref{lem:C1}, first consider independent Poisson counts of objects with means $a_\gamma$, with $A$ the event of disjoint domains and images. Conditional on $A$, increasing events of the independent object counts have probability at most their original probability, by the product correlation inequality (condition successively in each coordinate). In particular, the probability of any object of order greater than $\ell=\lceil P \rceil$ is at most $\sum_{r>\ell}H_r=\exp(-\Omega(P \log q))$.
+
+For a fixed intersection cell, root the tree at a vertex of the specified parent class and require injection into the specified fresh class. This replaces two factors $v$ by $O(s)$ each and gives at most an extra factor $r$ for the root. Thus the expected number of objects prescribing an image there is at most
+\[
+    O_k \left(\frac{s^2}{v^2} \right)
+    \sum_{r \ge 2} r v(C_1 J/v)^{r-1}
+    =O_k(J/q^2).
+\]
+The probability that some cell is touched by at least $\lfloor D_* /(2 \ell) \rfloor$ objects is at most $kq^2(O_k(J/q^2))^{\lfloor D_* /(2 \ell) \rfloor}=\exp(-\Omega_k(P \log q))$. If neither event occurs, at most $D_*/2$ images per cell are prescribed. For $R' \le K_0J$, the free matching adds at least $\lceil D_*/2 \rceil$ images to some cell with probability at most $kq^2(C_k a_0/D_*)^{\lceil D_*/2 \rceil}$ by the hypergeometric factorial moment divided by the factorial. These bounds apply on $|R'-2H_2|\le \sqrt{J}P$, where the permutation factor is constant up to $1+o(1)$. Its exceptional part is negligible even on this scale since $P^2 \gg P \log q$.
+
+For the lower bound on the moment restricted to compatibility, use just orders two and three and the same calculation. At most $O_k(Js)=o(J^2)$ edges touch prescribed vertices and the expected number of free internal edges is $O_k(s^2)$. Markov therefore allows $C \le J^2$ with probability $1-o(1)$.
+\end{proof}
+
+We now fix the number of edges and use the setting of Lemma~\ref{lem:C2}.
+
+As in Section~\ref{app:optimal}, we take $\beta=-\log(1-m/N)$ and $\beta s=2 \log q+O((\log q)/s+(\log q)/q)$, with $\alpha=m/N$ and $N=\binom{n}{2}$. Write $g(x)=\log(x)_m$.
+
+Put $W_0=(N-f)(N-b')/N$, $z=g'(W_0)=\beta+O_k(\alpha/q)$ and $u=e^z-1$. Here $f$ counts the pairs forbidden by at least one of the earlier parents. Counting the $C$ pairs also forbidden by the new partition leaves $N-f-b'+C$ eligible pairs, as in Heckel~\cite[(5.4)--(5.5)]{He} for equitable colourings.
+
+\begin{lemma}\label{lem:C3}\label{par:conditioning-total}
+Fix the new partition. In $\cG_m$, the probability that it is proper given that the parents are proper, divided by the unconditional probability that it is proper, is
+\[
+    \mathcal{R}(C)=\frac{(N-f-b'+C)_m(N)_m}{(N-f)_m(N-b')_m}
+    \le \exp(zC-uE_0+o(1))
+\]
+with equality to relative $1+o(1)$ for $C \le J^2$. For a uniform new partition with the prescribed sizes, the mean of $\mathcal{R}(C)$ times the compatibility indicator is $1+o(1)$. With the indicator of the second event in Lemma~\ref{lem:C2}, the mean is at most $\exp(-\Omega_k(P \log q))$.
+\end{lemma}
+
+\begin{proof}
+Use the tangent to $g$ at $W_0=N-f-b'+E_0$. At $C=E_0$, we have
+\[
+    \log \mathcal{R}(E_0)=\sum_{i=0}^{m-1} \log \left(1-\frac{i E_0}{(N-f-i)(N-b'-i)} \right)
+    =-E_0(e^z-1-z)+o(1).
+\]
+The squared fractions sum to $O_k(E_0^2 \alpha^3/N)$. In the linear sum,
+\[
+    \begin{aligned}
+    \sum_{i=0}^{m-1} \frac{i E_0}{(N-f-i)(N-b'-i)}
+       &=E_0 \sum_{i=0}^{m-1} \frac{i}{(N-i)^2}+O_k(E_0 \alpha^2/q),\\
+    \sum_{i=0}^{m-1} \frac{i}{(N-i)^2}
+       &=\int_0^m \frac{x}{(N-x)^2} dx+O(\alpha/N)
+       =e^\beta-1-\beta+O(\alpha/N).
+    \end{aligned}
+\]
+Replacing $\beta$ by $z$ in the exponent gives a further error $O_k(E_0 \alpha^2/q)$. All these errors vanish since $E_0=O_k(s^2)$. Thus $\log \mathcal{R}(C) \le \log \mathcal{R}(E_0)+z(C-E_0)=zC-uE_0+o(1)$. For $C \le J^2$, the tangent error is $O_k(mJ^4/n^4)=O_k(s(\log q)^5/q^2)=o(1)$. For the compatibility event $\Omega$, Lemma~\ref{lem:C2} gives
+\[
+    \E [\mathcal{R}(C) \ind_\Omega]
+    =(1+o(1))e^{-uE_0} \E [e^{zC} \ind_\Omega]
+    =(1+o(1))e^{-uE_0} e^{uE_0}=1+o(1),
+\]
+using $C \le J^2$ for the lower bound. For the second event in that lemma the same cancellation leaves the upper bound $\exp(-\Omega_k(P \log q))$.
+\end{proof}

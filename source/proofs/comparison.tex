@@ -1,0 +1,181 @@
+\section{Comparison of the two centres}\label{app:comparison}\label{sec:03-Colourability-windows-16-centres}
+
+Suppose $s=n/q \sim c(\log q)^2$, where $1 \le c<\infty$. We compare the untruncated score of Section~\ref{app:small} with the capped score of Section~\ref{sec:marked}. The difference $\Psi-S$, up to $o(1)$, is the expected number of classes above the cap in the untruncated size law. The unmarked law in (B) assumes $M_q=o(1)$, in which case the difference tends to zero. At $c=1$ it can diverge. For $M_q=o((\log q)^{3/2})$, we can still use (A) to obtain the failure probability at the untruncated crossing.
+
+\subsection{The contribution above the cap}
+
+Take a subsequence with $\theta_q=s+s/\log q-k \to \theta \in(c-1,c]$ for integer $k$. Use this choice of integer translate even when the fractional part tends to zero or one, and keep $k$ fixed during local perturbations. Write $c_q=s/(\log q)^2$ as in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Here $\theta$ denotes the limiting offset of the cap, whereas in Section~\ref{app:small} it denoted $s(\log q)/q$.
+
+Use $p=m/N$, $N=\binom{n}{2}$, $\beta=-\log(1-p)$, $A_*=n(n-s)/2$, $F=N-A_*=n(s-1)/2$, $g(v)=\log(v)_m$, $\lambda=g'(A_*)$. In the local band $|\beta s-2(\log q)|=O((\log \log q)/s)$, choose $z$ to give mean $s$ to the variable $B_{t,r}$ with weights $\exp\{z(j-s)-t(j-s)^2/2\}/j!$ for $1 \le j \le r$. Write $H_{t,r}$ for the log of the sum of the weights. We use $r=k,\infty$, $t=\beta,\lambda$. Put
+\[
+    T=q \P(B_{\beta,\infty}>k),\qquad M_q=q \exp(-s/\log q)/\sqrt{\log q}.
+\]
+
+In the local band, $p \log n \to 2/c$ since $\log n=\log q+O(\log \log q)$. The boundary $c=1$ gives $2$, whereas $c=1/2$, outside the overlap, gives $4$.
+
+Recall $S$ from Section~\ref{sec:03-Colourability-windows-16-neighbour-statement} with $Q=q$ and $\Psi=\Phi-\log(b_* \sqrt{2 \pi q})-\Lambda$ from Section~\ref{sec:small-D1}, with $\Phi,\Lambda$ as in~\eqref{eq:phi}.
+
+\begin{lemma}\label{lem:above-cap}
+In the local band,
+\begin{equation}
+    \boxed{S=\Psi-T+o(1)},\qquad
+    T \sim M_q \frac{e^{2 \theta-c/2}}{(e^2-1) \sqrt{\pi c}}. \label{sec:03-Colourability-windows-16-centres:eq3-F.1}
+\end{equation}
+The first comparison uses the exact tail. The equivalent on the right need not have additive precision when $T$ diverges. Since $s(\log q)/q=o(1)$, we may replace $\Psi$ by $\Psi_2$ or $\Delta$ of Section~\ref{sec:small-D1}, or by $\Psi_3$ of~\eqref{eq:psi}.
+\end{lemma}
+
+\begin{proof}
+Putting $z=\log x-\beta(s-1/2)$ in the weights gives $q \log f(x)-n \log x=qH_{\beta,k}-\beta F$ since $j(j-1)=s(s-1)+(2s-1)(j-s)+(j-s)^2$. Write $v_\infty=\Var B_{\beta,\infty}$, $v=\Var B_{\beta,k}$, $U=F+qv/2$. Integral comparison and Taylor expansion, with $\gamma=p/((1-p)N)$, give
+\[
+    g(A_*)-g(N)=-\beta F-\gamma F^2/2+o(1),\qquad
+    \lambda-\beta=\gamma F+O(\beta/q^2+\beta/N).
+\]
+The sum-integral error in the first derivative at $N$ is $O(\beta/N)$, the second derivative error $O(\beta/N^2)$, and the cubic term is $O(\beta F^3/N^2)=o(1)$. For $B=B_{t,r}$, $r=k,\infty$, differentiate the mean constraint to get
+\[
+    0=\Var(B)\frac{dz}{dt}-\tfrac{1}{2} \E(B-s)^3,
+    \qquad \frac{dz}{dt}=\frac{\E(B-s)^3}{2\Var B}=O(\sqrt{\log q}).
+\]
+For $B=B_{t,\infty}$, the fourth moment gives $d\Var B/dt=O((\log q)^2)$. Since $\E(B-s)=0$, we have $dH_{t,\infty}/dt=-\tfrac{1}{2} \Var B$. Hence
+\[
+    qH_{\lambda,\infty}=qH_{\beta,\infty}-\gamma Fqv_\infty/2+o(1).
+\]
+This cross term is generally of constant order. The saddle estimates give $v,v_\infty \sim s/(2 \log q) \sim b_*^2$ with $b_*=(\lambda+1/s)^{-1/2}$. Thus $\gamma Fq(v-v_\infty)=o(1)$ and $\gamma q^2v^2=o(1)$, so
+\[
+    -\frac{\gamma F^2}{2}-\frac{\gamma Fqv_\infty}{2}
+    =-\frac{\gamma}{2} \big(F+qv/2\big)^2+o(1)
+    =-\frac{\gamma U^2}{2}+o(1).
+\]
+The log local normalisations differ by $\tfrac{1}{2} \log(v/b_*^2)=o(1)$.
+
+For the upper tail, omit the cap in the proof of Lemma~\ref{lem:marked-sizes}. The expansion there for $|j-s|\le s/2$ shows that at $z=\log s$, replacing the bounded factor $\Gamma(s+1)s^{j-s}/j!$ by one changes the mean by $O((\log q)^{3/2}/s)$. On the lattice $\mathbb{Z}-s$, the sum of $y e^{-\beta y^2/2}$ differs from its integral by $O(1)$, by linear interpolation and the $L^1$ bound on the second derivative. Dividing by $(1+o(1))\sqrt{\pi s/\log q}$ gives a mean error of $o(1)$. Thus $z=\log s+o(1/\log q)$ at mean $s$ by the variance estimate. Since $k-s=s/\log q-\theta_q$, we have
+\[
+    \P(B_{\beta,\infty}=k)
+    \sim \frac{\exp\{-(\beta+1/s)(k-s)^2/2\}}{\sqrt{\pi s/\log q}}
+    \sim \frac{\exp(-s/\log q+2\theta-c/2)}{\sqrt{\pi s/\log q}}.
+\]
+For fixed $i \ge 0$ and $j=k+i$, the ratio of successive masses at $j+1$ and $j$ is $\exp\{z-\beta(j-s+1/2)\}/(j+1) \to e^{-2}$. The ratios decrease in $j$, so
+\[
+    \frac{T}{q\P(B_{\beta,\infty}=k)}
+    =\sum_{i\ge1} \frac{\P(B_{\beta,\infty}=k+i)}{\P(B_{\beta,\infty}=k)}
+    \longrightarrow \sum_{i\ge1}e^{-2i}=\frac{1}{e^2-1}.
+\]
+This gives the estimate for $T$ in~\eqref{sec:03-Colourability-windows-16-centres:eq3-F.1}.
+
+For $B=B_{\beta,\infty}$, truncation at $k$ lowers the mean by $\E[(B-s)\ind_{\{B>k\}}]/(1-T/q)=O(T(\log q)/q)$ by the geometric bound. Restoring the mean changes $z$ by $O(T/q)$ as the variance remains of order $\log q$ in this neighbourhood. Since $T=q^{o(1)}$ or smaller,
+\[
+    q(H_{\beta,k}-H_{\beta,\infty})
+    =q \log(1-T/q)+O(T^2(\log q)/q)=-T+o(1).
+\]
+It remains to compare the last term subtracted in $S$ with $\Lambda$. In
+\[
+    R=\tfrac{1}{2}n(q-1) \E e^{-\beta B_{\beta,k}},\qquad
+    \Lambda=\tfrac{1}{2}n(q-1) \E e^{-\beta B_{\lambda,\infty}},
+\]
+factor out $e^{-\beta s}$. At fixed tilt and rate $\beta$, deleting the upper tail changes the remaining exponential moment by $O(T/q)$, since the deleted mass is $T/q$ and $e^{-\beta(B-s)}\le 1$ on the tail.
+
+Completing the square in the Gaussian envelope gives $\E[|B-s|^j e^{-\beta(B-s)}]=O((\log q)^{j/2})$ for each fixed $j$ throughout the interpolation. At fixed $t$, the derivative of the exponential moment in $z$ is $\Cov(e^{-\beta(B-s)},B-s)$. Varying $t$ at fixed mean and keeping $\beta$ fixed, we have
+\[
+    \frac{d}{dt} \E e^{-\beta(B-s)}
+    =\Cov \left(e^{-\beta(B-s)},\frac{dz}{dt}(B-s)-\tfrac{1}{2}(B-s)^2\right).
+\]
+The two changes in the moment are together at most $(\log q)^{O(1)}(|\lambda-\beta|+T/q)$. Since $n(q-1)e^{-\beta s}=O(s)$, we obtain
+\[
+   |R-\Lambda|\le s(\log q)^{O(1)}\big(|\lambda-\beta|+T/q\big)=o(1).
+\]
+This completes the comparison in~\eqref{sec:03-Colourability-windows-16-centres:eq3-F.1}.
+\end{proof}
+
+\subsection{Crossings and the lattice}
+
+Let $m_S=nd_0/2$ be the edge count corresponding to the real root $d_0$ in Proposition~\ref{prop:J6}, denoted by $m_0$ in Section~\ref{sec:marked}. Write $T_0$ for $T$ at $p_0=m_S/N$ and recall that $\kappa_0=U_0/((n-1)(1-p_0))$. For $M_q=o((\log q)^{3/2})$, recall from Section~\ref{app:small} that $m_{\mathrm{unc}}$ and $m_*$ are the first integer crossings of $\Psi_2$ and $\Delta$, respectively, in~\eqref{eq:band}.
+
+\begin{lemma}\label{lem:centre-comparison}
+For $M_q=o((\log q)^{3/2})$, we have
+\begin{equation}
+    \frac{2 \kappa_0}{n}(m_{\mathrm{unc}}-m_S)=T_0+o(1),
+    \qquad \frac{n}{2 \kappa_0} \sim q . \label{sec:03-Colourability-windows-16-centres:eq8-F.2}
+\end{equation}
+The crossing $m_*$ of $\Delta$ in Section~\ref{app:small} and the crossing of $\Psi_3$ have the same comparison.
+\end{lemma}
+
+\begin{proof}
+At the root, $\beta s=2 \log q+(2-\log(1+2 \log q)+o(1))/(s-1)$ by the first line of~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}. The uncapped estimate alone does not give the narrower band in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Displacements of up to $q^{1+o(1)}$ edges keep us in this band, so we can still use~\eqref{sec:03-Colourability-windows-16-centres:eq3-F.1}. At fixed mean, $B=B_{\beta,\infty}$ gives
+\[
+    \partial_\beta T=q\Cov \left(\ind_{\{B>k\}},
+      \frac{dz}{d\beta}(B-s)-\tfrac{1}{2}(B-s)^2\right)
+    =O(T(\log q)^2)
+\]
+by the geometric bound and the estimate for $dz/d\beta$. With $\beta_0=-\log(1-p_0)$, we have $|T-T_0|\le |\beta-\beta_0|q^{o(1)}\le q^{1+o(1)}/((1-p_0)N)=o(1)$. For such integers $m$, $S=-(2 \kappa_0/n)(m-m_S)+o(1)$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. For $M_q=o((\log q)^{3/2})$, these tests around the root with score of order $1+T_0$ lie in the smaller band of Lemma~\ref{lem:small-crossing} since $T_0=o(s)$.
+
+For fixed $\eps>0$, round $m_S+(T_0\pm \eps)n/(2\kappa_0)$ to the nearest integer $m_\pm$. Then
+\[
+    \Psi_2(m_\pm)
+    =-\frac{2\kappa_0}{n}(m_\pm-m_S)+T_0+o(1)
+    =-(T_0\pm \eps)+T_0+o(1)=\mp \eps+o(1).
+\]
+By Lemma~\ref{lem:small-crossing}, these two tests bracket the first crossing. Now let $\eps$ decrease to zero. Replacing $n/(2 \kappa_0)$ by $q$ in a diverging displacement need not have additive precision $o(q)$. Here $\Delta-\Psi_2=O(s(\log q)/q)$ and $\Psi_3-\Psi_2=s/(24q)$, both $o(1)$. One edge has score mesh $2 \kappa_0/n \sim 1/q$.
+\end{proof}
+
+Put $h_q=q^{\theta_q-1}$ and $\alpha_*=1-e^{-2}$.
+
+\begin{proposition}\label{prop:boundary-laws}
+Suppose that $M_q=o((\log q)^{3/2})$. At $m=m_{\mathrm{unc}}+x n/(2 \kappa_0)$ rounded to an integer, with $|x|\le q^{o(1)}$, the failure probability in the fixed-edge graph is
+\begin{equation}
+    \P(\chi(\cG_m)>q)=\E \exp\{-\exp(-x-T_0+w_0P_{\nu_0})\}+o(1),
+    \qquad P_{\nu_0} \sim \Poi (\nu_0). \label{sec:03-Colourability-windows-16-centres:eq10-F.3}
+\end{equation}
+When $M_q=o(1)$, the centres of the two rank laws agree to within $o(q)$ for each fixed palette shift. In the binomial graph, for $M_q=o((\log q)^{3/2})$, the failure probability at $Np=m_*+(x+o(1)) \sqrt{m_*}$ is $\Phi_{\mathrm{N}}(x)$ up to $o(1)$ for bounded $x$. In this binomial window and in the fixed-edge window $|x|=o(s \log q)$, we have $\chi \in \{q,q+1\}$ with high probability.
+\end{proposition}
+
+\begin{proof}
+We have $a_0=o(1)$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}--\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}. Since $r_0=q\P(B_{\beta_0,k}=k)$, the same estimates and Lemma~\ref{lem:above-cap} give
+\[
+    \begin{aligned}
+    \nu_0&\sim e^{-2}q^{\theta_q-1}r_0
+    \sim e^{-2}h_q(e^2-1)T_0=\alpha_*h_qT_0,\\
+    \zeta_0&\sim h_q^{-1},\qquad
+    w_0\nu_0=\nu_0 \log(1+\zeta_0)\le \nu_0 \zeta_0 \sim \alpha_*T_0.
+    \end{aligned}
+\]
+By Lemma~\ref{lem:centre-comparison}, $y=(2\kappa_0/n)(m-m_S)=x+T_0+o(1)$. Substitute this in~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}. The Gumbel density is bounded, so dropping the $o(1)$ shifts and $\sqrt{a_0}Z$ changes the probability by $o(1)$. Since $\nu_0$ may diverge, we retain $w_0$ and $\nu_0$ in~\eqref{sec:03-Colourability-windows-16-centres:eq10-F.3}.
+
+If $M_q=o(1)$, then $T_0=o(1)$ and $\P(w_0P_{\nu_0}>\eps)\le w_0\nu_0/\eps=o(1)$ for every fixed $\eps>0$. For $q+i$ with fixed $i$, the same comparison applies. The corresponding capped root lies at $m_S+iDH_*+o(D)$ by~\eqref{eq:markedshift}. Hence the two choices of $A_i$ differ by $o(q)$. This gives the standard Gumbel law of Proposition~\ref{prop:D1} in every phase. For $c>1$, the condition is automatic.
+
+In the binomial graph, $b_p=(2 \kappa/n) \sqrt{Np(1-p)} \sim \sqrt{s \log q}$. For $M_q=o((\log q)^{3/2})$, we have $T_0+w_0\nu_0=o(b_{p,0})$. Hence at $Np=m_*+(x+o(1))\sqrt{m_*}$ for bounded $x$,
+\[
+    \frac{y}{b_{p,0}}=\frac{Np-m_*+m_*-m_S}{\sqrt{m_S(1-p_0)}}=x+o(1),
+    \qquad
+    \frac{T_{b,0}}{b_{p,0}}=Z+o_{\P}(1).
+\]
+The failure probability is therefore $\Phi_{\mathrm{N}}(x)+o(1)$ by~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}.
+
+Take bounded $x$ in the binomial window and $|x|=o(s \log q)$ in~\eqref{sec:03-Colourability-windows-16-centres:eq10-F.3}. Proposition~\ref{prop:J5} approximates the law of $\chi$ by that of
+\[
+    q+\left \lceil \frac{-S-T_b}{\log f(x_{\mathrm{saddle}})-\log q} \right \rceil,
+\]
+where $x_{\mathrm{saddle}}$ denotes the argument of $f$ giving mean $s$. The numerator is $o_{\P}(s \log q)$ and the denominator is asymptotic to $s \log q$, so whp only $q,q+1$ remain, with $q+1$ on failure.
+\end{proof}
+
+The conclusion $\chi \in \{q,q+1\}$ whp need not hold throughout the range of~\eqref{sec:03-Colourability-windows-16-centres:eq10-F.3}. For example, $x=3s(\log q)/2$ gives $q+2$ with high probability by the same ceiling formula. The rounding here is in colours, and we round the edge count separately.
+
+If $M_q \to M \in(0,\infty)$, then $c=1$ and $T_0 \to t>0$ by~\eqref{sec:03-Colourability-windows-16-centres:eq3-F.1}. Along any further subsequence on which $h_q \to h \in[0,\infty]$, the limit for fixed $x$ is
+\[
+    \begin{cases}
+    G(x+t), & h=0,\\[2pt]
+    \E G(x+t-\log(1+1/h)P),\quad P \sim \Poi (\alpha_*ht),
+    &0<h<\infty,\\[2pt]
+    G(x+e^{-2}t),&h=\infty .
+    \end{cases}
+\]
+Indeed, for $h=0$, we have $\P(P_{\nu_0}>0)\le \nu_0=o(1)$. For $h=\infty$, $w_0 \sim h_q^{-1}$, so $\E(w_0P_{\nu_0})=w_0 \nu_0 \to \alpha_*t$ and $\Var(w_0P_{\nu_0})=w_0^2 \nu_0 \sim \alpha_*t/h_q \to 0$. When $\theta<1$, only the first case occurs. At $\theta=1$, the limit can depend on how $\theta_q$ approaches one. These formulae explain the limitation of the width cutoff in Section~\ref{app:small}. They follow from Theorem~\ref{thm:observation} without any assertion of Poisson convergence for the full number of uncapped optima.
+
+If $M_q \to \infty$ but $M_q=o((\log q)^{3/2})$, the fixed-edge failure probability tends to one for bounded $x$. Indeed, apply $1-e^{-y}\le y$ in~\eqref{sec:03-Colourability-windows-16-centres:eq10-F.3}. Since $e^{w_0}-1=\zeta_0$,
+\[
+    \begin{aligned}
+    \P(\chi(\cG_m)\le q)
+    &\le e^{-x-T_0}\E e^{w_0P_{\nu_0}}+o(1)
+     =\exp(-x-T_0+\nu_0 \zeta_0)+o(1)\\
+    &=\exp\{-x-(e^{-2}+o(1))T_0\}+o(1)=o(1).
+    \end{aligned}
+\]
+Proposition~\ref{prop:J6} brackets the quantile even when the absolute error precludes inversion.

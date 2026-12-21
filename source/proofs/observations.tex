@@ -1,0 +1,302 @@
+\section{Failure at a prescribed rank or density}\label{sec:individual}
+
+\subsection{The mark at observation}\label{sec:01-Colourability-threshold-15-jumps-process}
+
+In (A), we estimate the probability of losing $q$-colourability by rank $m$ or time $p$ and deduce bounds on the failure quantiles in both models. Let $R_{\mathrm{obs}}$ be the number of edges, either $m$ or the number of uniform edge marks at most $p$. Throughout this section, $J=J_{R_{\mathrm{obs}}}$ counts the independent $A$-sets at observation, whereas in Proposition~\ref{thm:ranks} the mark is $J_{\tau_q}$. We take $b=b_m=0$ in the fixed-edge graph and $b=b_p$ in the binomial graph, as in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq4-J.2}.
+
+\begin{theorem}\label{thm:observation}
+Assume~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Use the parameters of~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq4-J.2}. With $P \sim \Poi(\nu)$ and $Z \sim \mathcal{N}(0,1)$ independent, we have uniformly over $\psi \colon \mathbb{Z}_{\ge 0} \to[-1,1]$
+\begin{equation}
+    \E[\psi(J) \ind_{\{\chi>q\}}]=
+    \E \left[\psi(P) \exp\{-\exp(S-a/2+wP+\sqrt{a+b^2} Z)\} \right]+o(1).
+    \label{sec:01-Colourability-threshold-15-jumps-law:eq5-J1}
+\end{equation}
+The error is absolute. No limit or lower bound is imposed on $a,\nu$.
+\end{theorem}
+
+\begin{proof}
+We apply Proposition~\ref{thm:ranks} with $h=0$ and $D_{\mathrm{rank}}=D$. The parameter $b$ measures the extra Gaussian fluctuation in units of $D$ edges. Write $d=(n-1)p$ and $d_0=(n-1)p_0$. Recall that $D=(N-m_0)/U_0=n/(2 \kappa_0)$.
+
+Put $y=(Np-m_0)/D=\kappa_0(d-d_0)$. Take $t=q^{o(1)}$ large enough that $1+a+w \nu+b_p+\sqrt{Np} (\log q)/D=o(t)$ both at the point in question and at the root by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq1-J.3}. The variance bound gives $\P(|R_{\mathrm{obs}}-Np|>Dt)\le Np/(D^2t^2)=o(1)$, and $|\tau_q-m_0|\le Dt$ whp by Proposition~\ref{thm:ranks}.
+
+First suppose $|y|\le 3t$. Then $S=-y+o(1)$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. Both ranks lie whp between $l=\lfloor m_0-5Dt\rfloor$ and $r=\lceil m_0+5Dt\rceil$. We count pairs hitting an independent $A$-set as in~\eqref{eq:markkeep}. This gives
+\[
+    \P(J_{R_{\mathrm{obs}}}\ne J_{\tau_q})
+    \le o(1)+\E(J_l-J_r)
+    \le o(1)+\E J_l\frac{(r-l)\binom{A}{2}}{N-l}=o(1).
+\]
+
+In the fixed-edge graph, $\chi>q$ if and only if $\tau_q \le m$. In the binomial graph, $\chi>q$ if and only if $P_0^* \le p$. In the time formula the two normal distribution functions with scales $\sqrt{m_0}$ and $\sqrt{m_0(1-p_0)}$ differ uniformly by $o(1)$, since $p_0=o(1)$. We may therefore use the latter scale in~\eqref{eq:law}. In units of $D$ edges this scale is $\sqrt{m_0(1-p_0)}/D=U_0 \sqrt{p_0/((1-p_0)N)}=b_{p,0}$. Combining the independent normal terms gives, in both cases,
+\[
+ \E[\psi(J_{R_{\mathrm{obs}}}) \ind_{\{\chi>q\}}]
+   =\E \left[\psi(P_{\nu_0}) \ind_{\{G_0-a_0/2+w_0P_{\nu_0}+
+                             \sqrt{a_0+b_0^2}Z \le y\}} \right]+o(1),
+\]
+where $P_{\nu_0},G_0,Z$ are independent, $P_{\nu_0} \sim \Poi(\nu_0)$ and $b_0$ is the value of $b$ at the root. Couple $P_{\nu_0}$ and $P$ by adding an independent Poisson increment of mean $|\nu-\nu_0|$ to the variable with the smaller mean. Then $\P(P\ne P_{\nu_0})=1-e^{-|\nu-\nu_0|}=o(1)$. With $P$ in both shifts, their mean absolute difference is at most
+\[
+    \tfrac{1}{2}|a-a_0|+\nu|\log(\zeta/\zeta_0)|
+    +\big(|\sqrt a-\sqrt{a_0}|+|b-b_0|\big)\E|Z|=o(1).
+\]
+Indeed, $w$ is $1$-Lipschitz in $\log \zeta$ and $a,\nu,b\le q^{o(1)}$, so we can use~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. Since $G$ has bounded derivative and $S=-y+o(1)$, averaging over $G_0$ gives~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq5-J1}.
+
+If $y<-3t$, then $R_{\mathrm{obs}}<\tau_q$ whp. The proof of Lemma~\ref{lem:marked-sizes} gives monotonicity of $S$ in the range~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Thus $S \ge 3t+o(1)$ by applying the estimate at $-3t$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. This also gives convergence to zero on the right of~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq5-J1}.
+
+If $y>3t$, we have $R_{\mathrm{obs}} \ge \tau_q$ whp and $S \le-3t+o(1)$. Given $R_{\mathrm{obs}}=r$, the graph is uniform. For $|r-Np|\le Dt$, the constant increases by at most one in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Write $\nu_r$ for the mean parameter at $r$ edges. Uniformly over these ranks, $|\nu_r-\nu|=o(1)$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. Hence by Lemma~\ref{lem:J2},
+\[
+    \begin{aligned}
+    d_{\mathrm{TV}}(\mathcal{L}(J),\Poi(\nu))
+    &\le \P(|R_{\mathrm{obs}}-Np|>Dt)\\
+    &\quad+\sup_{|r-Np|\le Dt}
+       \big\{d_{\mathrm{TV}}(\mathcal{L}(J_r),\Poi(\nu_r))+|\nu_r-\nu|\big\}=o(1).
+    \end{aligned}
+\]
+This proves uniformity over the stated tests in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq5-J1}.
+\end{proof}
+
+The two independent Gaussian terms come from the number of independent $k$-sets and the number of edges. Inside a step, even a bounded error in $S$ could change the answer in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq5-J1}.
+
+\subsection{The colour lattice}\label{sec:04-Zigzag-15-jumps}
+
+Continue to assume~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. Take $P$ and $Z$ as in Theorem~\ref{thm:observation} and a standard Gumbel $G_0$ independent of both. Put
+\[
+    T_b=-a/2+wP+\sqrt{a+b^2} Z+G_0.
+\]
+When $|S|\le q^{o(1)}$, increasing the number of colours by one changes $S$ by $\log f(x)-\log q+o(1)$, where $\log f(x)-\log q \sim s \log q$. This determines how to round the random shift in colours.
+
+\begin{proposition}\label{prop:J5}
+Suppose $|S|\le q^{o(1)}$ and put
+\[
+    Q_b=q+\left \lceil \frac{-S-T_b}{\log f(x)-\log q} \right \rceil .
+\]
+Then
+\begin{equation}
+    \sup_{j \in \mathbb{Z},\ |\psi|\le 1}
+    \left|\E [\psi(J) \ind_{\{\chi>q+j\}}]
+    -\E [\psi(P) \ind_{\{Q_b>q+j\}}] \right|=o(1). \label{sec:04-Zigzag-15-jumps:eq3-J5}
+\end{equation}
+Here $\psi$ is any deterministic function of one integer. Thus each integer mass has absolute error $o(1)$, uniformly in the integer.
+\end{proposition}
+
+\begin{proof}
+Choose a deterministic $H_0=q^{o(1)}$ increasing so fast that $|S|+a+w \nu+b+1=o(H_0)$. For $|j|\le H_0$, use Theorem~\ref{thm:observation} with $q+j$, holding $n,p,k$ fixed. Even at the phase boundaries, the hypotheses still hold with the same limits as in~\eqref{sec:01-Colourability-threshold-15-jumps-law:eq1-J.1}. In particular, $(n/(q+j)) \beta-2 \log(q+j)$ changes by $O(H_0 (\log q)/q)$. The set counts and their binomial means do not change. Writing a superscript $(j)$ for the parameters at $q+j$ colours, we have uniformly in this range
+\[
+    \begin{gathered}
+    S^{(j)}=S+j(\log f(x)-\log q)+o(1),\\
+    |\log(a^{(j)}/a)|+|\log(\zeta^{(j)}/\zeta)|+
+    |\log(b_p^{(j)}/b_p)|\le q^{-1+o(1)}.
+    \end{gathered}
+\]
+This follows from the calculation at fixed $n,p,k$ in Section~\ref{sec:marked-slope}. Indeed, compare with the two points at distance $D(1+|S|) \log q$ from the root. Then $|S|\le q^{o(1)}$ implies $|Np-m_0|\le Dq^{o(1)}$ by the monotonicity of $S$ in the proof of Lemma~\ref{lem:marked-sizes} and~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. Thus we can also use $\log f(x)-\log q=H_*+O(q^{-1+o(1)})$ when subtracting the two estimates in~\eqref{eq:markedshift}.
+
+We compare one tail of $\chi$ at a time, so we may use the same $P,Z,G_0$ for all $j$. As in the proof of Theorem~\ref{thm:observation}, $\sup_{|j|\le H_0} \E|T_b^{(j)}-T_b| \le q^{-1+o(1)}(a+\nu+\sqrt a+b)=o(1)$. By that theorem and the boundedness of the Gumbel density,
+\[
+    \E [\psi(J) \ind_{\{\chi>q+j\}}]
+      =\E [\psi(P) \ind_{\{T_b \le -S-j(\log f(x)-\log q)\}}]+o(1).
+\]
+Since $\log f(x)-\log q>0$, we have $Q_b>q+j$ if and only if $T_b<-S-j(\log f(x)-\log q)$ for integer $j$. The boundary has probability zero. This gives the uniform estimate for $|j|\le H_0$, since the estimates hold along every such sequence.
+
+Put $h=\lfloor H_0\rfloor$. By Markov's inequality,
+\[
+    \P(Q_b>q+h)+\P(Q_b\le q-h)\le
+    \frac{|S|+\E|T_b|}{h(\log f(x)-\log q)}=o(1).
+\]
+Taking $\psi=1$ at $j=\pm h$ gives $\P(\chi>q+h)+\P(\chi \le q-h)=o(1)$. For $j>h$, both expectations are $o(1)$. For $j<-h$, their difference is at most $2d_{\mathrm{TV}}(\mathcal{L}(J),\Poi(\nu))+o(1)$ in absolute value, by taking complements. This is $o(1)$ by Lemma~\ref{lem:J2}, conditioning on the edge count in the binomial graph as above. Differencing the tails at $j-1$ and $j$ gives the individual probabilities.
+\end{proof}
+
+\subsection{Steps and failure quantiles}\label{sec:failure-quantiles}
+
+Assume \textup{(A)}. Write $\P_d$ for probability in the chosen graph model at $d=(n-1)p$, with $p=m/N$ in the uniform graph. By the \textbf{first failure quantile} at level $\alpha$, we mean the least available $d$ for which $\P_d(\chi>q) \ge \alpha$.
+
+\begin{proposition}\label{prop:J6}
+Let a subscript zero denote evaluation at the real root $d_0$ of $S(d)=0$ at fixed $n,q,k$. In particular, $T_{b,0}$ has the law of $T_b$ from Section~\ref{sec:04-Zigzag-15-jumps} with all parameters evaluated at $d_0$. Set $d=d_0+y/\kappa_0$ with $|y|\le q^{o(1)}$. Round to the nearest available average degree in the uniform graph. Then
+\begin{equation}
+    \P_d(\chi>q)=\P(T_{b,0} \le y)+o(1). \label{sec:04-Zigzag-15-jumps:eq5-J6}
+\end{equation}
+For fixed $0<\alpha<1$, let $t_\alpha$ denote the $\alpha$-quantile of $T_{b,0}$. For every fixed $0<\delta<\min(\alpha,1-\alpha)$, the first failure quantile at level $\alpha$ eventually lies between
+\[
+    d_0+t_{\alpha-\delta}/\kappa_0 \qquad \text{and} \qquad d_0+t_{\alpha+\delta}/\kappa_0,
+\]
+up to one mesh of $2/n$ in the uniform graph.
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:observation} with $\psi=1$, coupling the Poisson variables as in its proof. The edge mesh $2/n$ is $o(1/\kappa_0)$. We have $S=-y+o(1)$ and may use the other parameters at the root by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq3-J.5}. Since $\E|T_{b,0}|\le q^{o(1)}$, the two quantiles satisfy $|t_{\alpha \pm \delta}|\le q^{o(1)}$. At $d_\pm=d_0+t_{\alpha \pm \delta}/\kappa_0$, rounded in the uniform graph, we obtain
+\[
+    \P_{d_\pm}(\chi>q)=\P(T_{b,0}\le t_{\alpha \pm \delta})+o(1)=\alpha \pm \delta+o(1).
+\]
+Monotonicity gives the bracket without inverting an additive error across a flat limit.
+\end{proof}
+
+\begin{corollary}\label{cor:fixed-step}
+Take $1/2<c<1$, $\theta=c$ and $\nu_0 \to \lambda \in(0,\infty)$. For a fixed integer $j \ge 0$ and fixed $t$, choose $y=w_0 j+t$. With $P_\lambda \sim \Poi(\lambda)$, the failure probability in the uniform graph tends to
+\[
+    \P(P_\lambda<j)+\P(P_\lambda=j) \exp(-e^{-t}).
+\]
+If $\alpha$ is strictly inside this step, put $\rho=(\alpha-\P(P_\lambda<j))/\P(P_\lambda=j)$. The quantile is
+\[
+    d_0+\{w_0 j-\log(-\log \rho)+o(1)\}/\kappa_0 .
+\]
+For the binomial graph, $b_{p,0} \sim \sqrt{s \log q} \gg w_0$ and the quantile is $d_0+(b_{p,0}/\kappa_0)(\Phi_{\mathrm{N}}^{-1}(\alpha)+o(1))$. At the indicated uniform step, the probabilities of $\chi=q$ and $\chi=q+1$ tend to one minus the displayed failure limit and to that limit, respectively.
+\end{corollary}
+
+\begin{proof}
+We have $w_0\sim(1-c)\log q\to \infty$ and $a_0=o(1)$. In the uniform graph, condition on $P_{\nu_0}$ in~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}. For each fixed $i\ge 0$,
+\[
+    \P(T_{b,0}\le w_0j+t\mid P_{\nu_0}=i)
+    =\E G\big(w_0(j-i)+t+a_0/2-\sqrt{a_0}Z\big)
+    \longrightarrow
+    \begin{cases}
+        1,&i<j,\\
+        G(t),&i=j,\\
+        0,&i>j.
+    \end{cases}
+\]
+Since $P_{\nu_0} \dto P_\lambda$, this gives the step. The limit is strictly increasing in $t$, with $G(t)=\rho$ at $t=-\log(-\log \rho)$. In the binomial graph, $T_{b,0}/b_{p,0}=Z+o_{\P}(1)$ since $w_0P_{\nu_0}=O_{\P}(w_0)=o_{\P}(b_{p,0})$. This gives the normal quantile. At the uniform step, $|S|+|T_b|=O_{\P}(w_0)=o_{\P}(s\log q)$, so the two masses follow from~\eqref{sec:04-Zigzag-15-jumps:eq3-J5}.
+\end{proof}
+
+For example, let $\theta=c$ with $1/2<c<1$ and $\nu_0 \to 1$. Then $w_0\sim(1-c) \log q$. At the second step, Corollary~\ref{cor:fixed-step} with $j=1$ gives
+\begin{equation}\label{eq:second}
+    \P \big(\tau_q \le m_0+D(w_0+t) \big)
+              \longrightarrow \frac{1+\exp(-e^{-t})}{e}
+\end{equation}
+for fixed $t$. The two terms correspond to having no independent $(k+1)$-set and having just one, respectively. With uniform edge marks, $Dw_0=o(\sqrt{m_0})$, so the fluctuation in the edge count obscures these steps. At $Np=m_0+x\sqrt{m_0}$, the failure probability tends to $\Phi_{\mathrm{N}}(x)$ by~\eqref{eq:law}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.79cm,y=2.8cm,font=\footnotesize]
+  \begin{scope}[xshift=0cm]
+    \node[above, text=threshold] at (0,1.04) {\small\bfseries Fixed number of edges};
+    \foreach \y in {0,0.5,1} {
+      \draw[black!30] (-4,\y) -- (4,\y);
+      \node[left] at (-4,\y) {$\y$};
+    }
+    \draw[black!35,densely dotted] (0,0) -- (0,1);
+    \foreach \x in {-4,-2,0,2,4}
+      \node[below] at (\x,0) {$\x$};
+    \draw[threshold,dashed,thin] (-4,.367879) -- (4,.367879);
+    \draw[threshold,dashed,thin] (-4,.735759) -- (4,.735759);
+    \node[threshold,below left] at (3.95,.367879) {$1/e$};
+    \node[threshold,above right] at (-3.95,.735759) {$2/e$};
+    \draw[line width=1.15pt,threshold,line join=round] plot coordinates {
+      (-4.000,0.367879) (-3.900,0.367879) (-3.800,0.367879) (-3.700,0.367879)
+      (-3.600,0.367879) (-3.500,0.367879) (-3.400,0.367879) (-3.300,0.367879)
+      (-3.200,0.367879) (-3.100,0.367879) (-3.000,0.367879) (-2.900,0.367879)
+      (-2.800,0.367879) (-2.700,0.367880) (-2.600,0.367880) (-2.500,0.367881)
+      (-2.400,0.367885) (-2.300,0.367897) (-2.200,0.367924) (-2.100,0.367984)
+      (-2.000,0.368107) (-1.900,0.368339) (-1.800,0.368747) (-1.700,0.369423)
+      (-1.600,0.370477) (-1.500,0.372042) (-1.400,0.374256) (-1.300,0.377258)
+      (-1.200,0.381178) (-1.100,0.386119) (-1.000,0.392155) (-0.900,0.399322)
+      (-0.800,0.407614) (-0.700,0.416986) (-0.600,0.427359) (-0.500,0.438621)
+      (-0.400,0.450638) (-0.300,0.463262) (-0.200,0.476336) (-0.100,0.489704)
+      (0.000,0.503215) (0.100,0.516726) (0.200,0.530111) (0.300,0.543256)
+      (0.400,0.556066) (0.500,0.568462) (0.600,0.580380) (0.700,0.591773)
+      (0.800,0.602607) (0.900,0.612862) (1.000,0.622526) (1.100,0.631598)
+      (1.200,0.640086) (1.300,0.648001) (1.400,0.655361) (1.500,0.662187)
+      (1.600,0.668503) (1.700,0.674335) (1.800,0.679709) (1.900,0.684653)
+      (2.000,0.689194) (2.100,0.693359) (2.200,0.697174) (2.300,0.700664)
+      (2.400,0.703855) (2.500,0.706768) (2.600,0.709425) (2.700,0.711848)
+      (2.800,0.714055) (2.900,0.716064) (3.000,0.717892) (3.100,0.719554)
+      (3.200,0.721065) (3.300,0.722438) (3.400,0.723684) (3.500,0.724816)
+      (3.600,0.725843) (3.700,0.726775) (3.800,0.727621) (3.900,0.728387)
+      (4.000,0.729082)
+    };
+    \node[below] at (0,-.165) {$t \quad (m=m_0+D(w_0+t))$};
+  \end{scope}
+  \begin{scope}[xshift=7.9cm]
+    \node[above, text=fluctuation] at (0,1.04) {\small\bfseries Independent edges};
+    \foreach \y in {0,0.5,1} {
+      \draw[black!30] (-4,\y) -- (4,\y);
+      \node[left] at (-4,\y) {$\y$};
+    }
+    \draw[black!35,densely dotted] (0,0) -- (0,1);
+    \foreach \x in {-4,-2,0,2,4}
+      \node[below] at (\x,0) {$\x$};
+    \draw[line width=1.15pt,fluctuation,line join=round] plot coordinates {
+      (-4.000,0.000032) (-3.900,0.000048) (-3.800,0.000072) (-3.700,0.000108)
+      (-3.600,0.000159) (-3.500,0.000233) (-3.400,0.000337) (-3.300,0.000483)
+      (-3.200,0.000687) (-3.100,0.000968) (-3.000,0.001350) (-2.900,0.001866)
+      (-2.800,0.002555) (-2.700,0.003467) (-2.600,0.004661) (-2.500,0.006210)
+      (-2.400,0.008198) (-2.300,0.010724) (-2.200,0.013903) (-2.100,0.017864)
+      (-2.000,0.022750) (-1.900,0.028717) (-1.800,0.035930) (-1.700,0.044565)
+      (-1.600,0.054799) (-1.500,0.066807) (-1.400,0.080757) (-1.300,0.096800)
+      (-1.200,0.115070) (-1.100,0.135666) (-1.000,0.158655) (-0.900,0.184060)
+      (-0.800,0.211855) (-0.700,0.241964) (-0.600,0.274253) (-0.500,0.308538)
+      (-0.400,0.344578) (-0.300,0.382089) (-0.200,0.420740) (-0.100,0.460172)
+      (0.000,0.500000) (0.100,0.539828) (0.200,0.579260) (0.300,0.617911)
+      (0.400,0.655422) (0.500,0.691462) (0.600,0.725747) (0.700,0.758036)
+      (0.800,0.788145) (0.900,0.815940) (1.000,0.841345) (1.100,0.864334)
+      (1.200,0.884930) (1.300,0.903200) (1.400,0.919243) (1.500,0.933193)
+      (1.600,0.945201) (1.700,0.955435) (1.800,0.964070) (1.900,0.971283)
+      (2.000,0.977250) (2.100,0.982136) (2.200,0.986097) (2.300,0.989276)
+      (2.400,0.991802) (2.500,0.993790) (2.600,0.995339) (2.700,0.996533)
+      (2.800,0.997445) (2.900,0.998134) (3.000,0.998650) (3.100,0.999032)
+      (3.200,0.999313) (3.300,0.999517) (3.400,0.999663) (3.500,0.999767)
+      (3.600,0.999841) (3.700,0.999892) (3.800,0.999928) (3.900,0.999952)
+      (4.000,0.999968)
+    };
+    \node[below] at (0,-.165) {$x \quad (Np=m_0+x \sqrt{m_0})$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Failure probabilities for $1/2<c=\theta<1$ and $\nu_0\to1$. On the left the second step rises from $1/e$ to $2/e$, with $D$ edges per unit of $t$, as in~\eqref{eq:second}. On the right the normal curve has $\sqrt{m_0}$ edges in expectation per unit of $x$.}\label{fig:step}
+\end{figure}
+
+\begin{corollary}\label{cor:phases}
+At the other boundary, with $1/2<c<1$ and $\theta=1-c$, we have $\nu_0=o(1)$. In either graph, we may therefore use the distribution of $-a_0/2+\sqrt{a_0+b_0^2} Z+G_0$ in~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}. The $a_0$ term may vanish, remain finite or diverge.
+
+At $c=\theta=1/2$, neither count can in general be dropped. If $\nu_0 \to \lambda \in(0,\infty)$ and $a_0 \to a_\infty \in(0,\infty)$, the fixed-edge step formula of Corollary~\ref{cor:fixed-step} holds on replacing $\exp(-e^{-t})$ by the distribution function of $G_0+\sqrt{a_\infty}Z-a_\infty/2$ at $t$.
+
+More generally, when $\nu_0 \to \infty$ and $D_0^2=w_0^2 \nu_0+a_0+b_0^2 \to \infty$, the first failure quantile is
+\[
+    d_0+\{w_0 \nu_0-a_0/2+D_0(\Phi_{\mathrm{N}}^{-1}(\alpha)+o(1))\}/\kappa_0 .
+\]
+
+For finite $c>1$, $a_0=o(1)$ and $w_0 \nu_0=o(1)$. The fixed-edge failure curve at fixed $y$ is $\exp(-e^{-y})+o(1)$. The binomial curve at $y=b_{p,0}t$ is $\Phi_{\mathrm{N}}(t)+o(1)$. These imply the same Gumbel and normal quantile inversions, respectively.
+\end{corollary}
+
+\begin{proof}
+When $\theta=1-c$ and $1/2<c<1$, we have $\P(P_{\nu_0}\ne0)\le \nu_0=o(1)$. At $c=\theta=1/2$, with $\nu_0 \to \lambda$ and $a_0\to a_\infty$ as stated, the conditional limit given $P_{\nu_0}=j$ in the proof of Corollary~\ref{cor:fixed-step} is now $\E G(t+a_\infty/2-\sqrt{a_\infty} Z)=\P(G_0+\sqrt{a_\infty} Z-a_\infty/2\le t)$.
+
+For $\nu_0,D_0\to \infty$, take subsequences on which the variance fractions converge. By independence,
+\[
+    \frac{T_{b,0}-w_0\nu_0+a_0/2}{D_0}
+    =\frac{w_0\sqrt{\nu_0}}{D_0}\frac{P_{\nu_0}-\nu_0}{\sqrt{\nu_0}}
+      +\frac{\sqrt{a_0+b_0^2}}{D_0}Z+\frac{G_0}{D_0}
+    \ \dto\ \mathcal{N}(0,1),
+\]
+since the standardised Poisson variable is asymptotically normal and the first two squared coefficients sum to one.
+
+For $c>1$, Lemma~\ref{lem:marked-sizes} gives $a_0=q^{1-c-\theta+o(1)}=o(1)$ and $w_0 \nu_0 \le \zeta_0 \nu_0=q^{1-c+o(1)}=o(1)$. Thus $T_{b,0}=G_0+o_{\P}(1)$ in the uniform graph and $T_{b,0}/b_{p,0}=Z+o_{\P}(1)$ in the binomial graph. The failure curves follow from~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}. In each quantile inversion, graph failure is monotone and the limit is continuous and strictly increasing near the level in question.
+\end{proof}
+
+At $c=1,\theta=1$, keep $\log(1+\zeta_0)$ in~\eqref{sec:04-Zigzag-15-jumps:eq5-J6}.
+
+\begin{remark}\label{rem:integer-choices}
+We can realise the examples at $c=\theta=1/2$ and at the two boundaries for $1/2<c<1$ with integer $n,q,k$.
+\end{remark}
+
+\begin{proof}
+Prescribe positive sequences $\alpha_q,\lambda_q$ with $|\log \alpha_q|+|\log \lambda_q|=o(\log q)$. For $|X|+|Z'|=o(\log q)$, take $k$ nearest to $(1+1/\log q)(c(\log q)^2+X \log q)-\theta-Z'/\log q$ and $n$ nearest to $q(k+\theta+Z'/\log q)/(1+1/\log q)$. Rounding $k$ changes $s$ by $O(1)$ and rounding $n$ by $O(1/q)$, so $s=c(\log q)^2+X \log q+O(1)$ and $\theta_q=(1+1/\log q)s-k=\theta+Z'/\log q+O(1/q)$. Thus $(c_q-c)\log q=X+o(1)$ and $(\theta_q-\theta)\log q=Z'+o(1)$. By Lemma~\ref{lem:marked-sizes},
+\[
+    \begin{aligned}
+    \log a_0&=-X-Z'+2 \theta-c/2-\tfrac{1}{2} \log(\pi c \log q)+o(1)
+       &&(\theta=1-c),\\
+    \log \nu_0&=-X+Z'+2 \theta-2-c/2-\tfrac{1}{2} \log(\pi c \log q)+o(1)
+       &&(\theta=c).
+    \end{aligned}
+\]
+At $c=\theta=1/2$ both estimates apply. Solve
+\[
+    -X-Z'=\log \alpha_q-3/4+\tfrac{1}{2} \log(\pi (\log q)/2),\qquad
+    -X+Z'=\log \lambda_q+5/4+\tfrac{1}{2} \log(\pi (\log q)/2)
+\]
+to obtain $a_0 \sim \alpha_q$ and $\nu_0 \sim \lambda_q$.
+
+For $1/2<c<1$, take $X=0$ and
+\[
+    Z'=\begin{cases}
+        -\log \alpha_q+2 \theta-c/2-\tfrac{1}{2} \log(\pi c \log q),&\theta=1-c,\\
+        \log \lambda_q-(2 \theta-2-c/2)+\tfrac{1}{2} \log(\pi c \log q),&\theta=c.
+    \end{cases}
+\]
+This gives $a_0 \sim \alpha_q$ or $\nu_0 \sim \lambda_q$, respectively. Taking $\theta=c$ and $\lambda_q=1$ and applying Corollary~\ref{cor:fixed-step} with $j=1$ gives~\eqref{eq:second}.
+\end{proof}

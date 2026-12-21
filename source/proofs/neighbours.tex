@@ -1,0 +1,296 @@
+\section{The centre and the mark in (A)}\label{sec:marked}
+
+\subsection{A truncated size law}\label{sec:03-Colourability-windows-16-neighbour-statement}
+
+Suppose that (A) holds and fix an integer $h \ge 0$. We compare successive palettes, deferring the proofs of the estimates for a single palette. We keep the same integer $k$ for every $Q=q+i$, $0 \le i \le h$. An independent $(k+1)$-set may occur as a class in many colourings. We first restrict the sizes to at most $k$. Both $k$-sets and $(k+1)$-sets affect the count.
+
+Set $A=k+1$. Let $p=m/N$, $\beta=-\log(1-p)$ and suppose $|\beta s-2(\log q)|=O((\log \log q)/s)$. Put $\mu(t)=\binom{n}{t}e^{-\beta \binom{t}{2}}$, $\mu=\mu(k)$ and $\nu=\mu(A)$. For $f(x)=\sum_{j=1}^k x^j e^{-\beta \binom{j}{2}}/j!$, choose $x>0$ so that $\E B=n/Q$, where
+\[
+    \P(B=j)=\frac{x^j e^{-\beta \binom{j}{2}}}{j! f(x)},\qquad 1 \le j \le k.
+\]
+The quantities $\mu$ and $\nu$ are the expected numbers of independent $k$-sets and $(k+1)$-sets in $\cG(n,p)$. The parameter $r$ is the expected number of classes of size $k$ in $Q$ independent draws from the truncated size law. The ratio $u$ measures this demand relative to the supply $\mu$. Write $v=\Var B$ and put
+\[
+    \begin{aligned}
+    U&=Q \E \binom{B}{2},\quad r=Q \P(B=k),\quad
+    u=r/\mu,\quad a=u^2 \mu,\\
+    \zeta&=Q(x/n)^A/f(x),\quad w=\log(1+\zeta),\\
+    H&=\log(n!/Q!)+Q \log f(x)-n \log x,\\
+    S&=H-\frac{pU^2}{2(1-p)N}-\tfrac{1}{2} \log(2 \pi Qv)
+    -\tfrac{1}{2} n(Q-1) \E e^{-\beta B}.
+    \end{aligned}
+\]
+For $Q=q$, the equation $S=0$ has a unique real root $m_0=Np_0$ in $|-\log(1-p_0)s-2(\log q)|\le 4 (\log \log q)/s$. A subscript $0$ on a parameter denotes evaluation at $Q=q$, $m=m_0$. Throughout the band, at $Q=q$ we have
+\[
+    v \sim \frac{s}{2 \log q},\qquad
+    \frac{n(q-1)}{2} \E e^{-\beta B} \sim \frac{s}{2},\qquad
+    U=q \frac{s(s-1)+v}{2}.
+\]
+In particular, $m_0 \sim q^2s \log q$. The size estimate and Stirling's formula give
+\[
+    D=\frac{N-m_0}{U_0} \sim q,\qquad
+    H_*=\log f_0(x_0)-\log q \sim s \log q
+\]
+and hence $DH_* \sim n \log q$. In (A), our choice of centre is
+\[
+    A_i=m_0+iDH_*,\qquad \Delta_i=DH_* \quad (i\ge 1),\qquad A_0=m_0.
+\]
+
+\subsection{Changing the number of edges or colours}\label{sec:marked-slope}
+
+Put $d=2m/n$ and $\kappa=U/((n-1)(1-p))$. To describe the distribution of $\chi$ we need negative as well as positive increments in the number of colours.
+
+We need the following estimates at fixed $Q=q$. For $d,d'$ in the band $|\beta s-2(\log q)|=O((\log \log q)/s)$ with $|d'-d|\le q^{o(1)}$, write primes for the values at $d'$. Then
+\[
+    S'-S=-\kappa(d'-d)+o(1),\qquad |U'-U|\le q^{o(1)}.
+\]
+The relative changes in $\mu,\nu,r,u,a,\zeta,\kappa$ are at most $q^{-1+o(1)}$.
+
+\begin{lemma}\label{lem:markedshift}
+Suppose that \textup{(A)} holds and keep $n,k$ fixed as we vary $Q$ and $m$. For any integer $i$, positive, negative or zero, let $Q=q+i$ and $m=m_0+yD$ with $|i|+|y|\le q^{o(1)}$. Then
+\begin{equation}\label{eq:markedshift}
+    S=iH_*-y+o(1),\qquad |U-U_0|\le q^{o(1)} .
+\end{equation}
+Also, each of $\mu,\nu,r,u,a,\zeta,\kappa$ differs from its value at $q,m_0$ by a relative $O(q^{-1+o(1)})$.
+\end{lemma}
+
+\begin{proof}
+For $Q=q$, the estimate at fixed palette size gives
+\[
+    d-d_0=\frac{2yD}{n}=\frac{y}{\kappa_0},\qquad
+    S=-\kappa_0(d-d_0)+o(1)=-y+o(1),
+\]
+where $d_0=2m_0/n$. Now hold $n,p,k$ fixed. The phase in (A) has the same limit. The change from $\beta s-2 \log q$ to $\beta n/Q-2 \log Q$ is $-i\beta s/Q-2 \log(1+i/q)=O(|i|(\log q)/q)$. Thus the same estimates apply with $Q$ colours.
+
+For real $Q$ between $q$ and $q+i$, let $x_Q$ give mean $n/Q$ in the distribution above, with variance $v_Q$. Then
+\[
+    \frac{d}{dQ} \log x_Q=-\frac{n}{Q^2v_Q},\qquad
+    \frac{d}{dQ} \big(Q \log f(x_Q)-n \log x_Q \big)=\log f(x_Q).
+\]
+Here $v_Q \sim s/(2 \log q)$ by the same finite sum estimate. Thus the second derivative of $Q \log f(x_Q)-n \log x_Q$ is $-n^2/(Q^3v_Q)=O((\log q)^{O(1)}/q)$. At the integer endpoints, $\log((q+i)!/q!)=i \log q+O((|i|+i^2)/q)$. For any fixed function $g$ on $\{1,\ldots,k\}$, differentiation of the finite sum gives $\tfrac{d}{dQ} \E g(B)=-n \Cov(g(B),B)/(Q^2v_Q)$. Since $B\le k$, we have $dU/dQ=O((\log q)^{O(1)})$ and $\E e^{-\beta B}=O(q^{-2})$ has relative derivative $O((\log q)^{O(1)}/q)$. Thus the three terms subtracted from $H$ in $S$ have derivatives $O((\log q)^{O(1)}/q)$.
+
+At fixed mean $s$, we have
+\[
+    \frac{d \log x_q}{d\beta}=\frac{\Cov(B,\binom{B}{2})}{v_q},\qquad
+    \frac{d \log f(x_q)}{d\beta}=s \frac{d \log x_q}{d\beta}-\E \binom{B}{2}.
+\]
+Both derivatives are bounded by powers of $\log q$. Since $|\beta-\beta_0|\le q^{-1+o(1)}$, we have $\log f(x_q)=\log f_0(x_0)+O(q^{-1+o(1)})$. Thus at fixed $m$, the change in $S$ is $i(\log f(x_q)-\log q)+o(1)=iH_*+o(1)$. Together with the estimates at $Q=q$ and the bound on $dU/dQ$, this gives~\eqref{eq:markedshift}.
+
+At fixed $m$, $\mu,\nu$ do not change and
+\[
+    \frac{d \log r}{dQ}=\frac{1}{Q}+\left(k-\frac{n}{Q} \right) \frac{d \log x_Q}{dQ},\qquad
+    \frac{d \log \zeta}{dQ}=\frac{1}{Q}+\left(A-\frac{n}{Q} \right) \frac{d \log x_Q}{dQ}.
+\]
+These derivatives and $U^{-1}dU/dQ$ are $O((\log q)^{O(1)}/q)$. The remaining assertions follow from the relative bounds at fixed $Q$.
+\end{proof}
+
+In particular, for $Q,m$ as in Lemma~\ref{lem:markedshift}, we have
+\[
+    \begin{gathered}
+    \mu=q^{1+\theta-c+o(1)},\qquad \nu=q^{\theta-c+o(1)},\qquad
+    u=q^{-\theta+o(1)},\\
+    a=q^{1-c-\theta+o(1)},\qquad
+    \zeta=q^{1-\theta+o(1)},\qquad v \sim s/(2 \log q).
+    \end{gathered}
+\]
+This explains the restrictions in~\eqref{eq:A}. Since $\theta>c-1$, $\mu$ diverges as a positive power of $q$. The inequalities $\theta \ge 1-c$ and $\theta \le c$ keep $a$ and $\nu$, respectively, at most $q^{o(1)}$. Neither need converge.
+
+\subsection{The number of available classes}\label{sec:available}
+
+At a deterministic integer rank $m$ as in Lemma~\ref{lem:markedshift}, let $K_m,J_m$ count independent sets of sizes $k,A$, respectively. Our estimates apply with $q$ replaced by $Q$ and $k$ unchanged. With high probability there is no larger independent set and the independent $A$-sets are pairwise disjoint. Their number satisfies $d_{\mathrm{TV}}(\mathcal{L}(J_m),\Poi(\nu))=o(1)$. Let $\mathcal{F}_m$ be the entire family of independent $A$-sets. For any deterministic cutoff $1 \le j_{\max} \le q^{o(1)}$, uniformly over disjoint families $\mathcal{F}$ of at most $j_{\max}$ such sets,
+\[
+    \mathcal{L} \left(\frac{K_m-\mu}{\sqrt{\mu}}  \,\middle|\,  \mathcal{F}_m=\mathcal{F}\right)
+        \ \dto\ \mathcal{N}(0,1).
+\]
+The conditioning specifies which sets occur and excludes all other $A$-sets. For $j_{\max}=\lceil (1+\nu) \log q \rceil$, the Poisson approximation and Markov's inequality give $\P(J_m>j_{\max})\le \nu/j_{\max}+o(1)=o(1)$. Thus $K_m=\mu+O_{\P}(\sqrt{\mu})$ without conditioning.
+
+Independently of the graph, assign independent standard normal weights to the pairs. Call the sum of the weights on internal pairs the \textbf{cost} of a partition. A proper partition into $Q$ nonempty classes is a \textbf{local minimum} if no move of a single vertex preserving properness and nonemptiness decreases its cost. We call the partition \textbf{capped} if each class has size at most $A$. Let $Y$ count the unordered capped local minima. We test moves even if the new size exceeds $A$.
+
+To see the choice of weight, condition on $\mathcal{F}_m=\mathcal{F}$ with $j=|\mathcal{F}|\le \lceil(1+\nu) \log Q \rceil$ and $\mathcal{F}$ disjoint. A minimum may use any subfamily $F \subseteq \mathcal{F}$ as its classes of size $A$. In the first moment calculation we restrict the profile, require each remaining class to meet the union of $\mathcal{F}$ in at most one vertex and impose a separate restriction on intersections with other independent sets. For these minima the conditional mean count with weight $(1-u)^{K_m}$ has main term $e^{S-u\mu-a}\zeta^{|F|}$ for each choice of $F$. With the additional weight $e^{-wJ_m}$, the main terms sum to
+\[
+    e^{-wj} \sum_{F \subseteq \mathcal{F}} e^{S-u\mu-a} \zeta^{|F|}
+      =e^{S-r-a} e^{-wj}(1+\zeta)^j=e^{S-r-a}.
+\]
+For a sum over disjoint subfamilies at $p=1/2$, see Howe, Huffman, Kohlmeyer and Kruer~\cite[(1.3)]{HH}.
+
+The weight for the $k$-sets serves a different purpose. In the normalised second moment it gives a factor $e^{-a+o(1)}$ for pairs of partitions with at most $Q/2$ residual intersections of size at least $s-40s/\log q$. Identical classes of size $k$ can use up this entire saving. Their total weight for one match is $a+o(1)$, and summing over the number of matches gives a factor of up to $e^{a+o(1)}$.
+
+Let $Y_*$ be the largest number of minima counted by $Y$ such that each profile $(a_i)$ satisfies $\bigl|\sum_i \binom{a_i}{2}-U\bigr|\le Q^{2/3}$ and any two minima share at most $Q^{1/4}$ internal pairs. Put
+\[
+    M=(1-u)^{K_m} e^{-wJ_m},\qquad \mathcal{B}=e^{S-r-a}.
+\]
+At deterministic ranks as in Lemma~\ref{lem:markedshift}, we have $\E [MY]\le(1+o(1))\mathcal{B}$ and
+\[
+    \E |M Y_*/\mathcal{B}-1|=o(1) \quad \text{if }S/(1+a) \to+\infty,\quad |S|\le q^{o(1)}.
+\]
+We use the second estimate at an earlier deterministic rank where the extra conditions on $S$ hold. Neither estimate requires conditioning on the common shift.
+
+\section{The common displacement}\label{app:neighbours}\label{sec:03-Colourability-windows-16-neighbours}
+
+Continue to assume (A). We first condition on a graph early enough to have many colourings of each kind. Its independent sets will determine a single shift for all the centres. To separate the remaining fluctuations, we shall condition a second time, halfway between consecutive centres.
+
+\subsection{Looking ahead from an earlier graph}
+
+Choose $t=q^{o(1)}$ diverging fast enough that $1+H_*+a_0+w_0 \nu_0+\nu_0=o(t)$. Let $l=\lfloor m_0-tD \rfloor$ and $r_*=\lceil m_0+tD \rceil$. Write $\mathcal{A}_j$ for the edge history through rank $j$ and the independent pair weights. Put
+\[
+    V=-a_0/2+w_0J_l+u_0(K_l-\mu_0),\qquad C_i=m_0+D(iH_*+V).
+\]
+Let $\mu_l$ be the binomial mean for independent $k$-sets at $p=l/N$. Since $u_0|\mu_l-\mu_0|\le r_0 q^{-1+o(1)}=o(1)$ by Lemma~\ref{lem:markedshift}, the count estimates give
+\[
+    u_0(K_l-\mu_0)=O_{\P}(\sqrt{a_0})+o(1),\qquad w_0J_l=o_{\P}(t).
+\]
+The second estimate uses the Poisson approximation and the choice of $t$. Thus $V=o_{\P}(t)$. Since $h$ is fixed, each $C_i$ is at distance $(1+o_{\P}(1))tD$ from both ends of the interval. Our aim is to show that, conditionally on $\mathcal{A}_l$, the losses centred at the $C_i$ and divided by $D$ have asymptotically independent Gumbel fluctuations.
+
+For each $Q=q+i$, choose a largest collection as in Section~\ref{sec:available} at $l$, breaking ties in a fixed order. Write $Y_i^*$ for its size. Use the same pair weights at every rank. A member \textbf{survives} to a given rank if it is still proper there. A rank subscript on a parameter denotes evaluation for this $Q$. The subscript $0$ still refers to $q,m_0$.
+
+\begin{lemma}\label{lem:early}
+We have
+\begin{equation}
+    \log Y_i^*=(m_0-l)/D+iH_*+V+o_{\P}(1), \label{sec:03-Colourability-windows-16-neighbours:eq3-N.1}
+\end{equation}
+on an event of probability tending to one.
+
+Let $l \le b \le d \le r_*$ be ranks known at $l$. Given $\mathcal{A}_b$, any fixed $j$ distinct survivors from the collection have joint probability
+\begin{equation}
+    \exp\{-j(d-b)/D+o(1)\} \label{sec:03-Colourability-windows-16-neighbours:eq4-N.2}
+\end{equation}
+of surviving to $d$. For any one proper partition at $b$ with at most $U_0+q^{3/4}$ internal pairs, the probability of remaining proper to $d$ is at least $(1-o(1)) \exp(-(d-b)/D)$.
+With high probability, all capped proper partitions at all these ranks have at most $U_0+q^{3/4}$ internal pairs.
+\end{lemma}
+
+\begin{proof}
+We have $S_l=(m_0-l)/D+iH_*+o(1)$ by~\eqref{eq:markedshift}. Thus $|S_l|\le q^{o(1)}$ and $S_l/(1+a_l) \to \infty$. The concentration estimate in Section~\ref{sec:available} gives
+\[
+    \begin{aligned}
+    \log Y_i^*&=\log(\mathcal{B}_l/M_l)+o_{\P}(1)\\
+    &=S_l-r_l-a_l-K_l \log(1-u_l)+w_lJ_l+o_{\P}(1)\\
+    &=S_l-a_l/2+u_l(K_l-\mu_l)+w_lJ_l+o_{\P}(1).
+    \end{aligned}
+\]
+Indeed, $K_l=\mu_l+O_{\P}(\sqrt{\mu_l})$, so
+\[
+    -K_l \log(1-u_l)
+      =r_l+u_l(K_l-\mu_l)+\frac{a_l}{2}
+         +O_{\P}(\mu_l u_l^3+u_l^2 \sqrt{\mu_l}).
+\]
+Here $r_l=u_l \mu_l$, $a_l=u_l^2 \mu_l \le q^{o(1)}$ and $u_l=q^{-\theta+o(1)}$ with $\theta>0$, so the error is $o_{\P}(1)$. By Lemma~\ref{lem:markedshift}, $|r_l-r_0|+|u_l-u_0|K_l=O_{\P}(q^{-1+o(1)}r_l)=o_{\P}(1)$ even though $r_l=q^{1-c+o(1)}$ may diverge. Also $|a_l-a_0|+|w_l-w_0|J_l=o_{\P}(1)$. This gives~\eqref{sec:03-Colourability-windows-16-neighbours:eq3-N.1}.
+
+A member stays a minimum while it remains proper, since the set of allowed moves can only shrink. For the $j$ survivors, the union of their internal pairs has size $F=jU_0+O_j(q^{2/3}+q^{1/4}+q^{o(1)})$, all still available. The log probability of avoiding these pairs is
+\[
+    \log \frac{(N-b-F)_{d-b}}{(N-b)_{d-b}}
+    =\sum_{a=b}^{d-1} \log \left(1-\frac{F}{N-a} \right)
+    =-\frac{jU_0(d-b)}{N-m_0}+o(1).
+\]
+Indeed, on expanding the logarithm, the error is bounded by a constant times
+\[
+    (r_*-l)q^{2/3}/N+(r_*-l)U_0(r_*-l+U_0)/N^2=o(1).
+\]
+Since $D=(N-m_0)/U_0$, this gives~\eqref{sec:03-Colourability-windows-16-neighbours:eq4-N.2}. For the single-partition lower bound, use $F \le U_0+q^{3/4}$ and replace $q^{2/3}$ by $q^{3/4}$ in the error bound.
+
+At $l$, we have $J_l \le (1+\nu_l) \log q$ and no independent set larger than $A$ whp by Section~\ref{sec:available}. For each $z \le (1+\nu_l) \log q$, consider the unconditional expected number of capped proper partitions with $z$ classes of size $A$ and more than $U_0+q^{3/4}$ internal pairs. For a partition with $F$ internal pairs, the probability of properness is at most $(1-l/N)^F=e^{-\beta F}$ by sampling without replacement. Dropping the constraint on the sum of the class sizes bounds the expectation by
+\[
+    e^{H_l} \binom{Q}{z}
+    \left(\frac{x^A e^{-\beta \binom{A}{2}}}{A! f(x)} \right)^z
+    \P \left(\sum_{d=1}^{Q-z} \binom{B_d}{2}+z \binom{A}{2}>U_0+q^{3/4} \right)
+\]
+where the $B_d$ are independent copies of $B$ at $l$. The prefactor is at most $\exp(q^{o(1)})$, since $H_l=S_l+O((\log q)^{O(1)})$ by Section~\ref{sec:03-Colourability-windows-16-neighbour-statement} and
+\[
+    Q \frac{x^A e^{-\beta \binom{A}{2}}}{A! f(x)}
+       =\zeta_l \nu_l \frac{n^A}{(n)_A}=(1+o(1)) \zeta_l \nu_l.
+\]
+Including the $z$ prescribed classes, the sum has mean $U_l+z(\binom{A}{2}-U_l/Q)=U_0+O(q^{o(1)})$. The tail bound for bounded independent summands gives probability at most $\exp(-\Omega(q^{1/2}/(\log q)^8))$. Even after multiplication by the prefactor and summation over $z$, the bound is $o(1)$. Every partition proper at a later rank was already proper at $l$.
+\end{proof}
+
+\subsection{Extra minima at a random rank}
+
+At rank $d$, let $Y(d)$ count all capped local minima and $Y_s(d)$ the survivors of the chosen collection. We call the other $Y(d)-Y_s(d)$ minima \textbf{extra minima}. The test rank is chosen from the history at $l$, whereas the moment bounds are for deterministic ranks. We therefore apply the first moment bound in Section~\ref{sec:available} at $r_*$.
+
+\begin{lemma}\label{lem:extras}
+At the last rank,
+\begin{equation}
+    \E [M_{r_*}(Y(r_*)-Y_s(r_*))]/\mathcal{B}_{r_*}=o(1). \label{sec:03-Colourability-windows-16-neighbours:eq7-N.3}
+\end{equation}
+For fixed $x$, clip $d=\lfloor C_i+xD \rfloor$ to $[l,r_*]$. Then whp $\tau_Q \le d$ if and only if $Y_s(d)=0$.
+\end{lemma}
+\begin{proof}
+Let $\widetilde{M}_l=(1-u_{r_*})^{K_l} e^{-w_{r_*}J_l}$. Since sets can only disappear, $M_{r_*} \ge \widetilde{M}_l$. On the event $E=\{K_l \le 2 \mu_l,\ J_l \le (1+\nu_l) \log q\}$ of probability $1-o(1)$, Lemma~\ref{lem:markedshift} gives uniformly
+\[
+    \log \frac{\widetilde{M}_l}{M_l}
+       =K_l \log \frac{1-u_{r_*}}{1-u_l}-(w_{r_*}-w_l)J_l
+       =O \left(q^{-1+o(1)}(r_l+J_l)\right)=o(1).
+\]
+Also $\log(\mathcal{B}_{r_*}/\mathcal{B}_l)=S_{r_*}-S_l+o(1)=-(r_*-l)/D+o(1)$ since $|r_{r_*}-r_l|+|a_{r_*}-a_l|=o(1)$. Conditioning at $l$ gives
+\[
+    \begin{aligned}
+    \E [M_{r_*}Y_s(r_*)]
+      &\ge \E \big[\ind_E \widetilde{M}_l \E [Y_s(r_*)\mid \mathcal{A}_l]\big]\\
+      &\ge (1-o(1)) e^{-(r_*-l)/D} \E [\ind_E M_l Y_i^*]
+        =(1-o(1))\mathcal{B}_{r_*}
+    \end{aligned}
+\]
+by the $L^1$ estimate in Section~\ref{sec:available} and the survival probability in~\eqref{sec:03-Colourability-windows-16-neighbours:eq4-N.2}. The first moment bound in Section~\ref{sec:available} gives $\E [M_{r_*}Y(r_*)]\le(1+o(1)) \mathcal{B}_{r_*}$, proving~\eqref{sec:03-Colourability-windows-16-neighbours:eq7-N.3}.
+
+At $d$, let $E_d$ count extra minima with at most $U_0+q^{3/4}$ internal pairs. Each that survives to $r_*$ is still a minimum, since adding edges can only remove legal moves. It is still extra, since a member of the chosen collection surviving to $r_*$ would already be counted by $Y_s(d)$. Since $d$ is known at $l$, conditioning on $\mathcal{A}_d$ and applying the single-partition lower bound in Lemma~\ref{lem:early} gives
+\[
+    o(1)\ \ge\ (1-o(1))
+    \E \left[\frac{\widetilde{M}_l}{\mathcal{B}_{r_*}}
+    e^{-(r_*-d)/D}E_d \right].
+\]
+On $E$, we have $\widetilde{M}_l=(1+o(1))M_l$. Also $\log(\mathcal{B}_l/M_l)=(C_i-l)/D+o_{\P}(1)$ by the proof of~\eqref{sec:03-Colourability-windows-16-neighbours:eq3-N.1}. Write $L_d$ for the coefficient of $E_d$ inside the expectation. With probability $1-o(1)$, no clipping is necessary and
+\[
+    \log L_d=\log \frac{\widetilde{M}_l}{\mathcal{B}_l}+\frac{d-l}{D}+o(1)
+         =\frac{d-C_i}{D}+o_{\P}(1)=x+o_{\P}(1).
+\]
+Hence $\P(E_d\ge 1)\le \P(L_d<e^x/2)+2e^{-x} \E [L_d E_d]=o(1)$. By the size bound in Lemma~\ref{lem:early}, whp there are no extra minima at $d$. If $\cG_d$ is $Q$-colourable, we can split classes to obtain $Q$ nonempty classes and then minimise the cost over all such proper partitions without the cap. With high probability, no independent set larger than $A$ exists, so the minimiser is capped. Thus, except with probability $o(1)$, $\tau_Q>d$ if and only if $Y_s(d)>0$.
+\end{proof}
+
+\subsection{Separating the residual fluctuations}
+
+Set $b_i=\lfloor C_i-D H_*/2 \rfloor$ clipped to $[l,r_*]$. Write $\mathcal{H}=\mathcal{A}_l$.
+
+\begin{lemma}\label{lem:conditional-marked}
+For fixed $x$ and each $i$, we have
+\begin{equation}
+    \P(\tau_{q+i} \le \lfloor C_i+xD \rfloor \mid \mathcal{A}_{b_i})
+    =G(x)+o_{L^1}(1). \label{sec:03-Colourability-windows-16-neighbours:eq10-N.4}
+\end{equation}
+For fixed $x_0,\ldots,x_h$, we have
+\begin{equation}\label{eq:cond}
+ \P \big(\tau_{q+i} \le C_i+D x_i,\ 0 \le i \le h \mid \mathcal{H} \big)
+       =\prod_{i=0}^h G(x_i)+o_{L^1}(1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j=1,2$, we have
+\[
+    \begin{aligned}
+    \E [(Y_s(b_i))_j \mid \mathcal{A}_l]
+       &=(Y_i^*)_j \exp \left(-\frac{j(b_i-l)}{D}+o(1)\right)\\
+       &=(1+o_{\P}(1)) \exp \left(\frac{j(C_i-b_i)}{D} \right)
+    \end{aligned}
+\]
+by~\eqref{sec:03-Colourability-windows-16-neighbours:eq3-N.1} and~\eqref{sec:03-Colourability-windows-16-neighbours:eq4-N.2}. With high probability there is no clipping and $(C_i-b_i)/D=H_*/2+O(1/D) \to \infty$. Thus Chebyshev's inequality conditional on $\mathcal{A}_l$ gives $Y_s(b_i)=(1+o_{\P}(1)) \exp((C_i-b_i)/D)$.
+For fixed $x$, we have $b_i\le d=\lfloor C_i+xD \rfloor \le r_*$ whp. On these histories, for each fixed $j$,
+\[
+    \E [(Y_s(d))_j \mid \mathcal{A}_{b_i}]
+       =(Y_s(b_i))_j \exp \left(-\frac{j(d-b_i)}{D}+o(1)\right)
+       =e^{-jx}+o_{\P}(1)
+\]
+by~\eqref{sec:03-Colourability-windows-16-neighbours:eq4-N.2}. For each fixed integer $a\ge 0$, inclusion-exclusion gives
+\[
+    \sum_{j=0}^{2a+1} \frac{(-e^{-x})^j}{j!}+o_{\P}(1)
+       \le \P(Y_s(d)=0 \mid \mathcal{A}_{b_i})
+       \le \sum_{j=0}^{2a} \frac{(-e^{-x})^j}{j!}+o_{\P}(1).
+\]
+Letting $a$ tend to infinity gives convergence to $G(x)$ in probability and in $L^1$. By Lemma~\ref{lem:extras}, replacing $\{Y_s(d)=0\}$ by $\{\tau_{q+i} \le d\}$ changes the conditional probability by $o_{L^1}(1)$. This proves~\eqref{sec:03-Colourability-windows-16-neighbours:eq10-N.4}.
+
+Let $E_i=\{\tau_{q+i} \le C_i+D x_i\}$. Since $C_i-C_{i-1}=DH_*$ and $H_* \to \infty$, each earlier test rank lies below $b_i$ except on an $\mathcal{H}$-measurable event of probability $o(1)$ where clipping is necessary. Thus
+\[
+    \begin{aligned}
+    \P \left(\bigcap_{j=0}^i E_j \mid \mathcal{H} \right)
+       &=\E \left[\left(\prod_{j<i} \ind_{E_j} \right) \P(E_i\mid \mathcal{A}_{b_i}) \mid \mathcal{H} \right]+o_{L^1}(1)\\
+       &=G(x_i) \P \left(\bigcap_{j<i} E_j \mid \mathcal{H} \right)+o_{L^1}(1)
+    \end{aligned}
+\]
+by~\eqref{sec:03-Colourability-windows-16-neighbours:eq10-N.4}. Conditioning at $l$ cannot increase the mean absolute error. Iterating from $i=h$ down to $0$ gives~\eqref{eq:cond}. The initial collections can depend on each other.
+\end{proof}

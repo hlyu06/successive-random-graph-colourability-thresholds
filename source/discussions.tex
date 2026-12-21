@@ -1,0 +1,32 @@
+\section{Discussions}\label{sec:discussions}
+
+\subsection{Sums of consecutive gaps}\label{sec:consecutive-gaps}
+
+The number of graphs in the process with chromatic number in $\{q+1,\ldots,q+h\}$ is $\tau_{q+h}-\tau_q$. Under \textup{(A)} or \textup{(B)}, for each fixed integer $h \ge 1$, summing the coordinates in Theorem~\ref{thm:gaps} gives
+\[
+    \frac{\tau_{q+h}-\tau_q-(A_h-A_0)}{q}
+       \ \dto\ \sum_{i=1}^h (G_i-G_{i-1})=G_h-G_0.
+\]
+Each intermediate Gumbel occurs twice with opposite signs. Since $G_0$ and $G_h$ are independent, the limit is standard logistic for every fixed $h$. In \textup{(B)}, we may replace $A_h-A_0$ by $a_{q+h}-a_q$.
+
+In the range $q(\log q)^2 \le n \le q^{11/5}$ of Theorem~\ref{thm:logistic}, how fast can $h=h(q)$ grow if
+\[
+    \P\big(\tau_{q+h}-\tau_q \le a_{q+h}-a_q+xq\big)
+        \longrightarrow \frac{1}{1+e^{-x}}
+\]
+is to hold for every real $x$?
+
+\subsection{Differences of medians in the marked range}\label{sec:marked-medians}
+
+In \textup{(A)}, the question of centring arises even for $h=1$. The common displacement cancels in $\tau_{q+1}-\tau_q$, leaving the deterministic centre $A_1-A_0=DH_*$. The difficulty in locating the two medians separately is that the level $1/2$ may fall between two steps.
+
+Take $1/2<c<1$, $\theta=c$ and $\nu_0 \to \log 2$. Corollary~\ref{cor:fixed-step} with $j=0,1$ gives, for each fixed $t$,
+\[
+    \begin{aligned}
+    \P(\tau_q \le m_0+Dt)&\longrightarrow \tfrac{1}{2} G(t),\\
+    \P(\tau_q \le m_0+D(w_0+t))&\longrightarrow \tfrac{1}{2}+\tfrac{\log 2}{2} G(t).
+    \end{aligned}
+\]
+The first step ends at $1/2$ and the second starts there. The two steps are $Dw_0 \sim (1-c)q \log q$ edges apart. For a level strictly inside either step, the corollary locates the corresponding quantile to within $o(q)$ edges. At level $1/2$, an absolute error of $o(1)$ in the failure probability leaves the position of $a_q$ undetermined on the scale $q$.
+
+Does $a_{q+1}-a_q=DH_*+o(q)$ nevertheless hold throughout \textup{(A)}?

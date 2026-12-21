@@ -1,0 +1,359 @@
+\section{Pairs of minima on two residual sets}\label{app:pairs}\label{sec:01-Colourability-threshold-15-jumps-pairs}
+
+To prove Lemma~\ref{lem:J4}, suppose $S/(1+a) \to \infty$ and $|S|\le q^{o(1)}$. Condition on the family of all independent $A$-sets being a specified disjoint family $\mathcal{F}$ of size $j \le j_{\max}=\lceil (1+\nu) \log q \rceil$. We remove from $X$ both members of each pair of distinct partitions sharing more than $q^{1/4}$ internal pairs. We need the removed partitions to contribute a negligible fraction of the first moment with weight $(1-u)^K$. For the second moment, we need only the remaining pairs and the diagonal.
+
+\subsection{Intersections of residual classes}
+
+For $i=1,2$, fix $F_i \subseteq \mathcal{F}$ with $t_i=|F_i|$. Fix a candidate partition for $X_{F_i}$ in Lemma~\ref{lem:family-mean}, with the prescribed profile and union restrictions. It has $Q_{t_i}=q-t_i$ residual classes on $V_i=[n] \setminus \bigcup F_i$. Let $T_i$ count their internal pairs. The two residual sets may coincide.
+
+Form the table of intersections of the residual classes, with rows from the first partition and columns from the second. Let $C_{12}$ be the sum of $\binom{d}{2}$ over all cells, where $d$ is the size of the cell. For pairs satisfying the separation requirement, each cell is \textbf{small} (size at most $40s/\log q$) or \textbf{matched} (size at least $s-40s/\log q$). Matches occupy distinct rows and columns. Write $h$ for their number and $h_k$ for the number of cells of size $k$. Since each residual class meets $\bigcup \mathcal{F}$ in at most one vertex, the full partitions have $C_{12}+|F_1 \cap F_2| \binom{A}{2}$ common internal pairs.
+\begin{lemma}\label{lem:pair-proper}
+Given only that all members of $\mathcal{F}$ are independent sets, the joint properness probability of two fixed partitions divided by the product of the two individual properness probabilities has logarithm at most
+\begin{equation}
+    t C_{12}-(e^t-1)e_0+o(1),\qquad
+    t=\beta+O(p/q),\qquad e_0=T_1T_2/N . \label{sec:01-Colourability-threshold-15-jumps-pairs:eq1-J.12}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Removing $j \binom{A}{2}$ pairs changes the logarithm by $o(1)$. Put $t=\beta+p(T_1+T_2)/((1-p)N)$. The logarithm of the ratio is
+\[
+    \begin{aligned}
+    &\beta C_{12}-\frac{p}{2(1-p)N}
+       \left((T_1+T_2-C_{12})_2-(T_1)_2-(T_2)_2\right)+o(1)\\
+    &\quad=tC_{12}-\frac{p e_0}{1-p}-\frac{p C_{12}^2}{2(1-p)N}
+       +O(p C_{12}/N)+o(1)\\
+    &\quad \le tC_{12}-(e^t-1)e_0+o(1)
+    \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq4-J.9}. Here $p C_{12}/N=o(1)$ and $(e^t-e^\beta)e_0=o(1)$, since $t-\beta=O(p/q)$.
+\end{proof}
+
+We now condition on the exact family $\mathcal{F}$.
+
+For $i=1,2$, recall that $\mathcal{B}_{F_i}=\mathcal{B} \zeta^{t_i}$ and put $D_i'=\exp(S) \zeta^{t_i}$. Let $E$ be a table event invariant under separate permutations of the rows and columns and requiring $h \le q/2$. Write $N_{12}(E)$ for the number of ordered pairs from $X_{F_1},X_{F_2}$ satisfying $E$. Consider
+\[
+    \frac{\E_{\mathcal{F}}[(1-u)^{bK}N_{12}(E)]}{\mathcal{B}_{F_1}(D_2')^{2-b} \mathcal{B}_{F_2}^{b-1}},
+                   \qquad b=1,2 .
+\]
+For $b=1$, we use the divisor $\mathcal{B}_{F_1}D_2'$ to bound the contribution of the deleted partitions to the first moment. For $b=2$, we use $\mathcal{B}_{F_1} \mathcal{B}_{F_2}$ for the second moment of the remaining count.
+
+\begin{lemma}\label{lem:pair-weight}
+To bound the displayed ratio from above, sum over the two profiles with masses $\pi_{F_1},\pi_{F_2}$, averaging over independent uniform assignments at these profiles. Give weight zero to tables outside $E$ or having any cell which is neither small nor matched. Give every other table weight
+\begin{equation}
+    \exp\{o(1)-a+O(hs/q)+t C_{12}-(e^t-1)e_0\}(1-u)^{-2h_k}. \label{sec:01-Colourability-threshold-15-jumps-pairs:eq2-J.13}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $h \le q/2$, keep both systems of hit tests, omitting those targeting a matched class or a chosen $A$-class. The omitted vacancy probabilities sum to at most $O(n(h+j)q^{-2})=O((h+j)s/q)$. The remaining targets are residual classes. The other partition may shorten a hit block by at most $40s/\log q$ edges (at most one from an $A$-class), and the family by at most one more. Shortening increases vacancy. Across systems, two hit blocks with the same source share at most $40s/\log q$ pairs and those with different sources at most one. Thus we may take $z'=0$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. For the two full profiles $\mathbf{d}_1,\mathbf{d}_2$, we have $C(\mathbf{d}_i)=R+o(1)$, so the hit factor averaged over the costs is at most $\exp\{-2R+O(hs/q)+o(1)\}$ by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}. Conditioning on no further $A$-sets removes the factor $e^{-\nu+o(1)}$ once for the pair. If $R_{k,i}$ counts residual classes of size $k$ in partition $i$, there are at least $R_{k,1}+R_{k,2}-h_k$ distinct forced $k$-sets.
+
+Take $y=1-(1-u)^b$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. The factor for $(1-u)^{bK}$ is at most
+\[
+    (1-u)^{b(R_{k,1}+R_{k,2}-h_k)} \exp\{-y \mu+o(1)\}
+    =\exp\{-y \mu-2ba+o(1)\}(1-u)^{-b h_k}.
+\]
+Here we used $\mu u^3=o(1)$ and~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. As $a=u^2 \mu$, division by the corresponding factor in the denominator gives
+\[
+    \frac{\exp\{-y \mu-2ba\}}{\exp\{-b(u \mu+a)\}}
+    =\exp\{-[1-(1-u)^b] \mu+bu \mu-ba\}=e^{-a},\qquad b=1,2.
+\]
+Use $(1-u)^{-b h_k}\le (1-u)^{-2h_k}$ and Lemma~\ref{lem:pair-proper} for joint properness.
+
+We may now drop the restriction on intersections with $\bigcup \mathcal{F}$, retaining $E$ and the requirement that each cell be small or matched. In particular, if $E$ tests whether $C_{12}+|F_1 \cap F_2|\binom{A}{2}>q^{1/4}$, we keep this test on the enlarged set of assignments. We use its interpretation as a count of common internal pairs only on the original assignments.
+\end{proof}
+
+\subsection{The contribution of small cells}
+
+Given the profiles, the two assignments before restrictions are independent and uniform on their respective domains. Make an array of slots for each partition, one slot per vertex, grouped by class. Assign the vertices of $V_i$ to the slots of array $i$ in uniform random order. Each vertex of $V_1 \cap V_2$ pairs its slot in the first array with its slot in the second. We call these $|V_1 \cap V_2|$ images \textbf{real}. Pad the shorter array with singleton rows or columns to size $v_0=\max(|V_1|,|V_2|)$ and complete this partial bijection uniformly.
+
+\begin{lemma}\label{lem:real-cells}
+The completion is a uniform bijection. The probability that all $D$ images of a prescribed injection are real is at most $1/(v_0)_D$. For any such prescription of positive probability, the completion on the remaining slots is uniform given these real images.
+
+For arrays of padded size $v_1 \le n$ with margins at most $2s$, let $A_l$ and $B_l$ be the sums of $(a)_l$ over the row sizes $a$ and of $(b)_l$ over the column sizes $b$, respectively. Count only real images when forming the cells. Write $C'$ for the number of within-cell pairs and let the \textbf{cap} be the event that every cell has size at most $40s/\log q$. For $0 \le t' \le 4(\log q)/s$, we have
+\begin{equation}
+    \begin{aligned}
+    \E [e^{t'C'} \ind_{\mathrm{cap}}] &\le \exp(O(s \log q)) \quad \text{for all } v_1,\\
+    \E [e^{t'C'} \ind_{\mathrm{cap}}] &\le \exp\{(e^{t'}-1)A_2 B_2/(2(v_1)_2)+o(1)\} \quad (v_1 \ge n/3).
+    \end{aligned} \label{sec:01-Colourability-threshold-15-jumps-pairs:eq4-J.14}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The real slots on each side form independent uniform subsets of the original slots, and the bijection between these subsets is uniform. Permuting the slots on the unpadded side preserves the law, so the completed bijection is uniform. A prescribed injection of $D$ slots thus occurs in the completion with probability $1/(v_0)_D$. For a prescription using only original slots and $D\le |V_1\cap V_2|$, choose an ordered list of $D$ distinct common vertices to occupy the prescribed pairs of slots. Thus
+\[
+    \P(\text{all prescribed images are real})
+    =\frac{(|V_1\cap V_2|)_D}{(|V_1|)_D(|V_2|)_D}
+    \le \frac{1}{(v_0)_D}.
+\]
+The probability is zero if a padded slot is prescribed or $D>|V_1\cap V_2|$. Given a possible prescription of real images, the remaining original slots carry a uniform partial bijection with $|V_1\cap V_2|-D$ real images. The same permutation argument gives a uniform completion on the remaining slots.
+
+For the moment bounds, the cases $v_1=0,1$ are immediate. With $u'=e^{t'}-1$, we have
+\[
+    e^{t'C'}=\prod_{\{x,y\}}
+    \left(1+u' \ind_{\{x,y\ \text{have real images in a common column}\}}\right).
+\]
+Here the product is over pairs of slots in the same row. In the expansion, join the two slots of each selected pair. Each component containing an edge lies in one cell. Retain the bound on component sizes before relaxing any constraints on the table. Only now bound injection probabilities by those of the completion. Thus no cap is imposed on artificial cells.
+
+The sum for one component of order $2 \le l \le 40s/\log q$ at injection weight $v_1^{-l}$ is bounded by
+\[
+    H_l=\frac{A_l B_l}{l!v_1^l}
+    \sum_{G\ {\rm connected\ on}\ [l]} (u')^{e(G)} .
+\]
+The graph sum is $u'$ at $l=2$. Summing over spanning trees bounds it by $l^{l-2}(u')^{l-1}(1+u')^{\binom{l}{2}-l+1}\le l^{l-2}(u')^{l-1}e^{t'\binom{l}{2}}$. Since $A_l,B_l\le v_1(2s)^{l-1}$ and $t'l=O(1)$, for fixed $\gamma$ we have
+\[
+    e^{\gamma l}H_l
+    \le \frac{e^{\gamma l+t' \binom{l}{2}}l^{l-2}}{l!}
+       \frac{(4s^2u')^{l-1}}{v_1^{l-2}}
+    \le v_1 \left(\frac{C_\gamma s \log q}{v_1} \right)^{l-1}.
+\]
+
+For total component order $D$, the correction to the injection weight is $v_1^D/(v_1)_D\le e^D$, since $\sum_{i=0}^{D-1}-\log(1-i/v_1)\le v_1\int_0^{D/v_1}-\log(1-x) dx\le D$. For $v_1 \ge 2C_1s \log q$, we drop disjointness and sum the exponential series to obtain $\E[e^{t'C'} \ind_{\mathrm{cap}}] \le \exp(\sum_l e^l H_l) \le \exp(O(s \log q))$. For smaller $v_1$, use $t'C'=O(v_1)$ on the cap.
+
+When $v_1 \ge n/3$, the terms with $D>C s \log q$ contribute at most $\exp(-C s \log q+\sum_l e^{2l}H_l)=o(1)$ for large fixed $C$. For $D\le C s \log q$, the correction is $1+o(1)$ since $D^2/v_1=o(1)$. Also $\sum_{l\ge3}H_l=O((s \log q)^2/v_1)=o(1)$. Thus only $H_2=u'A_2B_2/(2v_1^2)$ remains in the exponent, giving~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq4-J.14}.
+\end{proof}
+
+\subsection{Matched cells, deletion and the second moment}
+
+\begin{lemma}\label{lem:few-matches}
+In Lemma~\ref{lem:pair-weight}, take $E=\{h \le q/2\}$. With the stated restrictions, the mean weight is at most $1+o(1)$ in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq2-J.13}. Its part with $C_{12}+|F_1 \cap F_2| \binom{A}{2}>q^{1/4}$ is at most $\exp(-q^{1/12})$. For $b=1$, the conditional expected number of ordered pairs with $h\le q/2$ sharing more than $q^{1/4}$ internal pairs, weighted by $(1-u)^K$ and summed over $F_1,F_2$, is $o(\mathcal{B} z^{-j})$.
+\end{lemma}
+
+\begin{proof}
+Specify the $h$ matched positions with their exact sizes $d_i$, and put $D=\sum_i d_i$. At position $i$ with margins $a_i,b_i$, choose $d_i$ slots on each side and pair them by a bijection. Discard prescriptions of probability zero. Summing over the remaining prescriptions of real images gives a factor at most
+\[
+    \frac{1}{(v_0)_D}\prod_i \binom{a_i}{d_i}\binom{b_i}{d_i}d_i!
+    =\frac{1}{(v_0)_D} \prod_i \frac{(a_i)_{d_i}(b_i)_{d_i}}{d_i!}
+\]
+by Lemma~\ref{lem:real-cells}. On the event of these exact matches, write $C_{12}=\sum_i \binom{d_i}{2}+C'$. Here $C'$ counts pairs in the remaining table, in which the matched positions are empty. For an upper bound, condition only on the prescribed images being real. Keep $\sum_i \binom{d_i}{2}$ fixed and allow further real images at these positions, retaining the cap of $40s/\log q$ on every remaining cell. The weight agrees with the original one on the event of exact matches and is nonnegative elsewhere. The remaining arrays have padded size $v_1=v_0-D\ge n/3$. Since the factorial sums only decrease, we may use the bound
+\[
+    \frac{A_2 B_2}{2(v_1)_2}
+    \le \frac{2T_1 T_2}{(v_1)_2}
+    =e_0 \frac{(n)_2}{(v_1)_2}
+    =e_0+O((h+j)s^2/q)
+\]
+in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq4-J.14}. Set aside the common factor $e^{-a+o(1)}$ in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq2-J.13}. The contribution of these positions and sizes is then at most
+\begin{equation}
+    e^{O(hs(\log q)/q)} \frac{v_0^D}{(v_0)_D}
+    \prod_i \left(F_{M_i}(d_i)(1-u)^{-2 \ind_{\{d_i=k\}}}\right),
+    \quad F_M(d)=\frac{(M)_d^2e^{t \binom{d}{2}}}{d! v_0^d} \label{sec:01-Colourability-threshold-15-jumps-pairs:eq7-J.15}
+\end{equation}
+for any upper bound $M_i \le k$ on the two margins there.
+
+For $s-40s/\log q \le d \le M \le k$,
+\[
+    F_M(d-1)/F_M(d)=\frac{v_0d e^{-t(d-1)}}{(M-d+1)^2} \le q^{-1+o(1)},
+    \qquad \mu F_k(k)=\frac{(n)_k}{v_0^k}e^{(t-\beta) \binom{k}{2}}=1+O(q^{-1+o(1)}).
+\]
+The last error uses $n-v_0 \le jA$, $t-\beta=O(p/q)$. For $d=k$, both margins must equal $k$. Since $au=o(1)$, the sum of the position weights for $d=k$ is
+\[
+    R_{k,1}R_{k,2} F_k(k)(1-u)^{-2}
+    =\frac{R_{k,1}R_{k,2}}{\mu} \left(1+O(u+q^{-1+o(1)})\right)=a+o(1)
+\]
+by the estimate for the two profiles following~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Recall that $2 \rho \le \lambda$ by Section~\ref{sec:01-Colourability-threshold-15-jumps-inputs}. For $k-6 \le d<k$, there are at most $q^{2\rho+2\eps}$ positions, so the total weight is at most $q^{2\rho+2\eps-1-\lambda+o(1)}=o(1)$. For smaller matched sizes, the $q^2$ bound on the number of positions gives a total of at most $q^{2-7-\lambda+o(1)}$.
+
+For $h \le q/(\log q)^2$, the factor preceding the product has logarithm $O(h^2s/q+hs(\log q)/q)$ in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq7-J.15}. This is $o(1)$ for $h\le q^{1/10}$ and $O(h)$ afterwards. We sum over ordered lists of positions with repetitions and divide by $h!$. The two ranges contribute at most
+\[
+    \begin{aligned}
+    &e^{o(1)}\sum_{h\le q^{1/10}}\frac{(a+o(1))^h}{h!}
+       \le \exp(a+o(1)),\\
+    &\sum_{q^{1/10}<h\le q/(\log q)^2} e^{O(h)}\frac{(a+o(1))^h}{h!}
+       \le \sum_{h>q^{1/10}}\left(\frac{q^{o(1)}}{h}\right)^h
+       \le \exp(-\Omega(q^{1/10} \log q)).
+    \end{aligned}
+\]
+
+For $q/(\log q)^2<h \le q/2$, take $M=\lfloor s+s/(4 \log q) \rfloor$ in all but at most $2q/(\log q)^4$ matched cells. Use $F_k$ on the others. By Stirling,
+\[
+    \log F_M(M)=M \left(\log(M/v_0)-1+\frac{t(M-1)}{2} \right)+O(\log M)
+    \le -(3/4-o(1))s.
+\]
+Since $D/v_0\le 1/2+o(1)$ and the average of $-\log(1-x)$ over $[0,D/v_0]$ increases with $D/v_0$,
+\[
+    \log \frac{v_0^D}{(v_0)_D}
+    \le v_0 \int_0^{D/v_0}-\log(1-x) dx
+    \le (1-\log 2+o(1))hs.
+\]
+As $1-\log 2<3/4$, the contribution for each such $h$ is at most $\exp(-\Omega(hs))$, even after including the $e^{O(h \log q)}$ choices of cells and sizes. Restoring the common factor gives $e^{-a+o(1)}(\exp(a+o(1))+o(1))=1+o(1)$.
+
+For the second assertion, suppose $C_{12}+|F_1 \cap F_2| \binom{A}{2}>q^{1/4}$. For $h \le q^{1/10}$, the matched cells and the family together contribute at most $(h+j)\binom{A}{2}=o(q^{1/4})$, so $C'>q^{1/4}/2$. Given the prescribed real images, take $t'=t+(\log q)/s$. Then
+\[
+    \begin{aligned}
+    \E[e^{tC'} \ind_{\mathrm{cap}} \ind_{\{C'>q^{1/4}/2\}}]
+    &\le e^{-q^{1/4}(\log q)/(2s)}\E[e^{t'C'} \ind_{\mathrm{cap}}]\\
+    &\le \exp\{O(s \log q)-q^{1/4}(\log q)/(2s)\}
+    \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq4-J.14}. For larger $h$, use the tails just proved.
+
+For $b=1$, apply Lemma~\ref{lem:pair-weight} and the second bound to pairs of partitions with $h \le q/2$ sharing more than $q^{1/4}$ internal pairs. We have
+\begin{equation}
+    \sum_{F_2} D_2'=e^S(1+\zeta)^j=\exp(S+wj) \le \exp(q^{o(1)}). \label{sec:01-Colourability-threshold-15-jumps-pairs:eq9-J.16}
+\end{equation}
+Since $\sum_{F_1} \mathcal{B}_{F_1}=\mathcal{B} z^{-j}$, the conditional expected count with weight $(1-u)^K$ is at most
+\[
+    e^{-q^{1/12}} \sum_{F_1} \mathcal{B}_{F_1} \sum_{F_2} D_2'
+      =\mathcal{B} z^{-j}\exp\{-q^{1/12}+S+wj\}
+      =o(\mathcal{B} z^{-j}). \qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:many-matches}
+The conditional expected number of ordered pairs of distinct partitions in $X$ with $h>q/2$, counted with weight $(1-u)^K$ and summed over all $F_1,F_2$, is $o(\mathcal{B} z^{-j})$.
+\end{lemma}
+
+\begin{proof}
+It suffices to orient pairs so $t_2 \ge t_1$ and double the upper bound. Given properness of both partitions, retain only $R_{k,1}$ forced $k$-sets. To exclude any further $A$-set, take $y=u$ and $z'=0$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. The factor $e^{-\nu+o(1)}$ for this exclusion cancels once. Relative to a single first partition, omitting all the hits gives a factor of at most
+\[
+    \frac{\exp\{-u \mu+o(1)\}(1-u)^{R_{k,1}}}
+         {\exp\{-R-u \mu-a+o(1)\}}=\exp(R+o(1)).
+\]
+For pairs differing by few moves, we keep some of the hits. Given only that all members of $\mathcal{F}$ are independent sets and the first partition is proper, any further $H$ distinct required free absences have probability at most $(1-p)^H$ by uniform sampling. These estimates are applied to each fixed pair before summing.
+
+Let $b_+=|F_2 \setminus F_1|$, $b_-=|F_1 \setminus F_2|$ and $D_\pm=A b_\pm$. Then $b_+ \ge b_-$, $|V_1 \setminus V_2|=D_+$ and $|V_2 \setminus V_1|=D_-$. Call the vertices in $V_1 \setminus V_2$ \textbf{missing} and those in $V_2 \setminus V_1$ \textbf{added}. Put $l_i=Q_{t_i}-h$, so $l_1=l_2+b_+-b_-$. Write $l=l_2$. We first treat $l+b_+>0$, where we obtain exponential decay even after dropping all the hits.
+
+Fix the first partition, including the vertices in each class. Choose the $l_1$ unmatched rows in at most $q^{l_1}$ ways. Name matched columns by their rows and allow the $l$ remaining columns to be ordered. Write $m_i=sl_i-G_i$ for the two totals in unmatched rows and columns. The deviations satisfy
+\begin{equation}
+    |G_i|\le \min(3s l_i/\log q,\sqrt{2l_i n/\sqrt{\log q}}) \label{sec:01-Colourability-threshold-15-jumps-pairs:eq10-J.17}
+\end{equation}
+by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Let $\delta$ count the missing vertices in matched rows. We must place the $m_1-(D_+-\delta)$ vertices left in unmatched rows and the $D_-$ added vertices. Each remaining vertex of $V_2$ may stay in the column matched to its row or move.
+
+The vertices that stay in the column matched to their row form the \textbf{core} of that column. For each newcomer to that column, at least $s-40s/\log q-1$ free pairs to the core must be absent, since the matched row meets $\bigcup \mathcal{F}$ in at most one vertex. These pairs are distinct for distinct newcomers. Summing over matched destinations gives a factor per newcomer of at most $h(1-p)^{s-40s/\log q-1}\le q\exp\{-2\log q+O(1)\}\le C/q$ for fixed $C$. Apply this on valid assignments, specifying the vertices that stay before choosing the destinations of the others. Giving a factor $\xi$ to each vertex placed in an unmatched column, we obtain the upper bound
+\[
+    [\xi^{m_2}](\xi+C/q)^{m_1-D_++\delta+D_-}(1+\xi+C/q)^n .
+\]
+In the last factor, the term $1$ allows a vertex to stay, and $n$ bounds the number of vertices with this option. The coefficient bounds the sum over choices of the $m_2$ vertices for the unmatched columns before assigning them to the $l$ labels. At $\xi_*=\sqrt{l \vee 1}/q$, put $u_*=\xi_*+C/q$. The coefficient is at most
+\[
+    \frac{u_*^{m_1-D_++\delta+D_-}(1+u_*)^n}{\xi_*^{m_2}}
+    =u_*^\delta u_*^{m_1-D_++D_--m_2}(u_*/\xi_*)^{m_2}(1+u_*)^n.
+\]
+Since $m_1-D_++D_--m_2=G_2-G_1-(A-s)(l_1-l)$, this is at most
+\begin{equation}
+    u_*^{\delta} \exp \left\{
+    O \left((|G_1|+|G_2|) \log q+s b_+
+    +\frac{s l_1}{\sqrt{l \vee1}}+s \sqrt{l \vee1} \right) \right\}. \label{sec:01-Colourability-threshold-15-jumps-pairs:eq12-J.18}
+\end{equation}
+Here $A-s=O(s/\log q)$ and $\log(u_*/\xi_*)=O(1/\sqrt{l \vee 1})$. Each residual row of the first partition meets the union of $\mathcal{F}$ in at most one vertex. Thus at most $l_1$ of the $A b_+$ missing vertices lie in unmatched rows. In particular, if $l<q^{1/4}$, then $u_* \le q^{-3/4}$ for large $q$ and
+\[
+    u_*^{\delta} \le \exp\{-3A b_+(\log q)/4+O((l+b_+) \log q)\},
+\]
+since $\delta \ge A b_+-l_1$ and $l_1 \le l+b_+$. This bound holds before averaging over the first partition. The factor tends to zero even when $l=0$ and $b_+>0$. For $l \ge q^{1/4}$, use $u_*^{\delta} \le 1$.
+
+When $l>0$, fix the $m_2$ vertices selected for the unmatched columns. Give them independent uniform labels in $[l]$ and write $\mathbf{B}$ for the vector of column sizes. Given $\mathbf{B}=\mathbf{b}$, we obtain the table by a uniform bijection of slots, with rows from the original classes and singleton rows for added vertices. Let $C'$ count pairs in the same cell. No valid residual column contains two vertices of a member of $\mathcal{F}$. Thus the number of further absences needed is $\sum_{i=1}^l \binom{b_i}{2}-C'$. By separation, every cell in these unmatched columns is small.
+
+Summing the absence probability bounds over valid assignments therefore gives at most
+\[
+    l^{m_2}\sum_{\mathbf{b}}\P(\mathbf{B}=\mathbf{b})
+    \exp\left\{-\beta\sum_{i=1}^l\binom{b_i}{2}\right\}
+    \E[e^{\beta C'}\ind_{\mathrm{cap}}\mid\mathbf{B}=\mathbf{b}],
+\]
+where the sum is over allowed column sizes. We retain the cap in the expectation after dropping the other restrictions on the assignments. This expectation is at most $\exp(O(s \log q))$ by the first bound in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq4-J.14}. On the cap, $C'\le 20sm_2/\log q$, giving also $\beta C'=O(m_2)=O(sl)$. By convexity,
+\[
+    \sum_{i=1}^l \binom{b_i}{2}
+    \ge \frac{m_2(m_2/l-1)}{2}
+    \ge ls(s-1)/2-O(s|G_2|).
+\]
+Since $\beta s=2 \log q+O((\log \log q)/s)$ and the probabilities of the allowed size vectors sum to at most one, the logarithm of the sum of the absence probability bounds is at most
+\[
+    \begin{aligned}
+    &m_2 \log l-\beta ls(s-1)/2+O(\beta s|G_2|+s \min(l,\log q))\\
+    &\quad=-sl \log(q/l)+O \left(|G_2| \log q+l \log q+s \min(l,\log q)\right).
+    \end{aligned}
+\]
+If $l=0$, use the factor one. Summing over the possible $m_2$ adds at most $O(\log q)$ to the logarithm.
+
+For $0 \le l<q^{1/4}$, all positive terms, including the choices of rows and $R=O(s)$, are $O(s(l+b_++1))$ by~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq10-J.17}. The two negative terms give $-sl\log(q/l)-3A b_+(\log q)/4\le -\Omega(s(l+b_+)\log q)$, with $l\log(q/l)=0$ at $l=0$.
+
+For $l \ge q^{1/4}$, we have $l_1=l+O(j_{\max})$. Up to $l=q/(\log q)^{1/4}$, we have $\log(q/l)\to \infty$ and $|G_i|\log q=O(sl)$ by the first bound in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq10-J.17}. For larger $l$, we have $\log(q/l)\ge \log 2$ and the second bound gives $|G_i|(\log q)/(sl)=O((\log q)^{-1/4}\sqrt{q/l})=o(1)$. Thus in both ranges all positive terms, including $R$, are $o(sl\log(q/l))$.
+
+For fixed $b_+$, we have $b_-\le b_+$, so there are at most $\binom{j-t_1}{b_+} \sum_{b_-=0}^{b_+} \binom{t_1}{b_-} \le(1+j)^{2b_++1}$ choices of $F_2$. For $l\ge q^{1/4}$, we may count all $2^j$ choices. Thus for each $F_1$, the contribution with $l+b_+>0$ is at most
+\[
+    \begin{aligned}
+    &\mathcal{B}_{F_1}
+    \sum_{\substack{0\le l<q^{1/4},\ 0\le b_+\le j\\ l+b_+>0}}
+       (1+j)^{2b_++1}\exp\{-\Omega(s(l+b_+) \log q)\}\\
+    &\quad+\mathcal{B}_{F_1} 2^j\sum_{q^{1/4}\le l\le q/2}\exp\{-(1-o(1))sl \log(q/l)\}
+    =o(\mathcal{B}_{F_1})
+    \end{aligned}
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq9-J.11}.
+
+It remains to consider the case where $F_1=F_2$ and all residual labels match. In unlabelled partitions, the matching names the second classes uniquely. Let $d'$ vertices move. For $d'>(\log q)^5$, the total relative contribution is at most
+\[
+    e^{R+o(1)} \sum_{d'>(\log q)^5} \binom{n}{d'}(C/q)^{d'}=o(1),
+\]
+by the same core estimate.
+
+For $1 \le d' \le (\log q)^5$, keep the cost-decreasing hit tests in the first partition whose sources do not move. Each target retains a core, so each retained length is at least $s-40s/\log q-1$. Different tests meet in at most one pair. Omitting the other sources removes at most $O(d'/q)$ from the original vacancy sum. Thus we recover the first hit factor $\exp(-R+o(1))$ as an upper bound by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}--\eqref{sec:01-Colourability-threshold-15-jumps-means:eq2-J.8}. We average over the costs without conditioning on them.
+
+Draw one directed edge between class labels for each mover, from source to destination. Ignoring directions gives a multigraph without loops. We use only that no component can consist of one edge, a necessary condition for all costs outside the null tie event. Such a move would be legal in both directions, with exactly opposite changes in cost, since the two classes undergo no other changes. They have sizes greater than one in both partitions. A component with $e\ge2$ edges uses at most $e+1\le3e/2$ labels, so there are at most $3d'/2$ nonisolated labels in all. Even ordering the moves, we may choose the labels, the endpoints and the movers from their source classes in at most
+\[
+    \sum_{1\le i\le 3d'/2} \binom{q}{i}i^{2d'}(2s)^{d'}
+    \le q^{3d'/2}(2d')^{2d'+1}(2s)^{d'}
+\]
+ways. Each mover needs at least $s-40s/\log q-1$ free absences into the core. Thus the relative contribution is at most
+\[
+    \sum_{1\le d'\le(\log q)^5}q^{3d'/2}(2d')^{2d'+1}(2s)^{d'}(C/q^2)^{d'}
+    =o(1).
+\]
+We need no permutation factor or choice of a cluster representative. Summing over $F_1$ and allowing both orientations gives $2\sum_{F_1}o(\mathcal{B}_{F_1})=o(\mathcal{B} z^{-j})$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:J4}]
+Let $X^\circ$ count the partitions left after removing from $X$ every partition with a distinct partner in $X$ sharing more than $q^{1/4}$ internal pairs. Each removed partition is the first member of at least one such ordered pair. By Lemma~\ref{lem:many-matches} for $h>q/2$ and the last assertion of Lemma~\ref{lem:few-matches} for $h\le q/2$, $\E_{\mathcal{F}}[M(X-X^\circ)]\le z^j o(\mathcal{B} z^{-j})=o(\mathcal{B})$. Hence $\E_{\mathcal{F}}[MX^\circ]=(1+o(1))\mathcal{B}$ uniformly over the stated families by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq9-J.11}.
+
+Any two distinct remaining partitions have $h \le q/2$, since each matched cell contributes $\binom{d}{2}$ common pairs for some $d \ge s-40s/\log q$. For the off-diagonal terms, Lemmas~\ref{lem:pair-weight} and~\ref{lem:few-matches} with $b=2$ give
+\[
+    \begin{aligned}
+    \E_{\mathcal{F}}[M^2 X^\circ(X^\circ-1)]
+    &\le (1+o(1)) z^{2j}\sum_{F_1,F_2 \subseteq \mathcal{F}}
+             \mathcal{B}_{F_1} \mathcal{B}_{F_2}\\
+    &=(1+o(1)) z^{2j}(\mathcal{B} z^{-j})^2
+      =(1+o(1))\mathcal{B}^2.
+    \end{aligned}
+\]
+
+For the diagonal, take $y=2u-u^2$, $z'=0$ in~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq7-J.7}. We argue as for~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq9-J.11}. For each $F$, the logarithm of the factor for $(1-u)^{2K}$ is at most
+\[
+    -(2u-u^2) \mu+2R_k \log(1-u)=-2u \mu-a+o(1).
+\]
+Summing over $F$ with the factor $z^{2j}$ gives
+\[
+    \E_{\mathcal{F}}[M^2 X^\circ]
+    \le z^{2j}\sum_{F\subseteq \mathcal{F}} \zeta^{|F|} \exp\{S-2u \mu-a+o(1)\}
+    =\exp\{S-wj-2u \mu-a+o(1)\}.
+\]
+Dividing by $\mathcal{B}^2$, we obtain
+\begin{equation}
+    \frac{\E_{\mathcal{F}}[M^2 X^\circ]}{\mathcal{B}^2}
+    \le \frac{\exp\{S-wj-2u \mu-a+o(1)\}}{\exp\{2S-2u \mu-2a\}}
+    =\exp\{-S-wj+a+o(1)\}=o(1). \label{sec:01-Colourability-threshold-15-jumps-pairs:eq19-J.19}
+\end{equation}
+Here we use $S/(1+a) \to \infty$, even at $j=0$.
+
+If members of the family of independent $A$-sets intersect or the family has more than $j_{\max}$ members, take the empty collection. By Lemma~\ref{lem:J2}, these exceptions have probability $o(1)$. The first and second moment bounds therefore give $MX^\circ/\mathcal{B} \to 1$ in $L^2$.
+
+For each retained partition, restoring the $t$ classes adds $t\binom{A}{2} \le q^{o(1)}$ internal pairs. We have $|T-U|\le q^{2/3}/2$ by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq6-J.6}. Thus the new total is within $q^{2/3}$ of $U$, so $X^\circ \le Y_* \le Y$. The difference of the weighted first moments satisfies
+\[
+    \E [M(Y_*-X^\circ)] \le \E [M(Y-X^\circ)]=o(\mathcal{B})
+\]
+by~\eqref{sec:01-Colourability-threshold-15-jumps-means:eq6-J3}. As $\E |MX^\circ/\mathcal{B}-1|=o(1)$, the triangle inequality gives
+\begin{equation}
+    \E |MY_*/\mathcal{B}-1|\longrightarrow0 . \label{sec:01-Colourability-threshold-15-jumps-pairs:eq20-J4}
+\end{equation}
+One can take the first maximising subcollection in any fixed enumeration. Every selection here is measurable on the finite graph and the finite family of cost comparisons.
+\end{proof}
+
+\begin{remark}
+The condition $S/(1+a) \to+\infty$ alone would not suffice in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq20-J4}.
+\end{remark}
+
+\begin{proof}
+For example, take $\beta s=2 \log q-3 (\log \log q)/s$ rounded to an edge count. Then $S \sim q \log \log q$, by~\eqref{sec:01-Colourability-threshold-15-jumps-inputs:eq2-J.4}. Each partition has at least $\lfloor q^{1/4} \rfloor+1$ internal pairs. In a qualifying collection, no two members can share a subset of that many internal pairs, so $Y_* \le \binom{N}{\lfloor q^{1/4} \rfloor+1}$. Since $M \le 1$ and $r \le q^{1/2+o(1)}$, we have deterministically
+\[
+    \frac{MY_*}{\mathcal{B}}
+    \le \binom{N}{\lfloor q^{1/4} \rfloor+1}e^{-S+r+a}
+    \le \exp\{-S+r+a+O(q^{1/4} \log q)\}\longrightarrow0.
+\]
+This explains the size restriction in~\eqref{sec:01-Colourability-threshold-15-jumps-pairs:eq9-J.16}. The early rank $l$ in Section~\ref{app:neighbours} satisfies this restriction by~\eqref{eq:markedshift}.
+\end{proof}

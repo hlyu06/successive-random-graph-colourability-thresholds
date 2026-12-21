@@ -1,0 +1,270 @@
+\section{Local optima of unlabelled partitions}\label{app:optimal}
+We return to (B). In this range $k$ counts partitions. We use $Q,a_0,\theta$ for different quantities from those in (A). To count the groups of Section~\ref{sec:unmarked}, we first estimate the probability that $k$ given partitions are all local optima. Tuples with small pairwise intersections give an upper bound on the factorial moments of the number of isolated optima. For the lower bound, we must exclude further optima with large intersections with any member of the tuple. A first moment estimate then suffices to pass from isolated optima to all optima. At $m=A_0+O(q)$, this gives one optimum in each group whp.
+
+Suppose first that $s/q$ is bounded away from zero. This is the mean size of the $q^2$ intersections between two partitions. The same absent edge can enter several tests, and we retain terms of orders $s(\log q)/q$ and $s/q$ in the logarithm of the probability of optimality. The term of order $s/q$ is negligible when $s=o(q)$.
+
+\subsection{The two graph experiments and the optimality tests}\label{sec:03-Colourability-windows-16-optimality}
+
+We first fix the random order on partitions and estimate the probability that every improving move of one or two vertices is blocked. Comparisons at the same vertex share the marks of its old class. Their covariance contributes to the last term in~\eqref{eq:psi}.
+
+Write $Q=q^{1/3}$, $P=Q/(\log q)^2$, $s=n/q$, $a_0=s/q$, $\theta=a_0 \log q$. Suppose
+\[
+    \begin{gathered}
+    q \to \infty,\qquad 0<\eps \le a_0=o(P),\qquad
+    N=\binom{n}{2},\\ \alpha=m/N,\quad \beta=-\log(1-\alpha),\quad
+    \beta s=2 \log q+O((\log q)/s+(\log q)/q).
+    \end{gathered}
+\]
+Take a fixed number $k$ of partitions of $[n]$ into $q$ nonempty classes. We call them the \textbf{parents} and write $a_1,\ldots,a_q$ for the class sizes in any one of them. Suppose $|a_i-s|\le \omega=\sqrt{s} P$, every intersection across different parents has size at most $D_*=\lceil P^2 \rceil$, and for each parent
+\[
+    D(a)=\tfrac{1}{2} \sum_{i \ne j}a_i e^{-\beta a_j}=\Lambda+O(1/\log q)
+\]
+with the same $\Lambda$. We impose no further bound on $\sum_i(a_i-s)^2$. A pair is \textbf{eligible} if its endpoints are in different classes in every parent. All other pairs are \textbf{forbidden}. Write $N'$ for the number of eligible pairs and $h=\sqrt{m} \log q$. In the \textbf{product experiment}, each eligible edge is present independently with probability $p=(m+O(h))/N'$. Other pairs are absent. The \textbf{uniform experiment} chooses a uniform $m$-subset of the eligible pairs. This is the law of $\cG_m$ given that all the parents are proper.
+
+Independently of the graph, give \emph{all} unordered pairs independent uniform priorities on $[0,1]$ and independent fair signs. Use the same marks $W$ for all parents. Compare partitions lexicographically by their signed indicators of internal pairs, in decreasing priority order, preferring the larger signed indicator at the first difference. Ignore the null set of ties. A change is \textbf{improving} if it gives a larger partition in this order. As in Section~\ref{sec:unmarked}, legality requires that the new partition be proper and still have $q$ nonempty classes. A proper partition is a \textbf{local optimum} if it admits no legal improving move of one or two vertices. Let $\mathcal{O}$ be the event that all parents are local optima. All classes here have more than two members.
+
+Call a pair \textbf{high} if its priority exceeds $1-Q/s$. The \textbf{priority restriction} requires at least three high pairs from each vertex to its own class in each parent, and at most $5Q$ to each class.
+
+Write $\P_p$ for probability in the product experiment and use the subscript $W$ for averaging over the marks. Fix the marks. Let $M_1,M_2,M_3$ be the sums over all parents of the probabilities of the following events in the product experiment. For $M_1$, count legal improving singles, and for $M_2$, count chains as in Section~\ref{sec:unmarked}. For $M_3$, count pairs of legal singles with a common target and distinct sources, or with moves $i \to j,j \to l$ for distinct $i,j,l$. In both cases, we require that neither single improves and the joint move is legal and improves. We exclude from $M_3$ the two cases involving only two labels, namely swaps and moves with the same source and the same target.
+
+\begin{lemma}\label{lem:A1}
+We have
+\[
+    \E_W(M_1,M_2,M_3)
+    =(k \Lambda-k \theta,\ k \theta/4,\ ka_0/32)+o(1).
+\]
+On the priority restriction, uniformly in the marks,
+\[
+    \log \P_p(\mathcal{O} \mid W)=-M_1-M_2-M_3+o(1).
+\]
+\end{lemma}
+
+\begin{lemma}\label{lem:A2}
+In either experiment,
+\begin{equation}
+    \P(\mathcal{O})=
+    \exp\{-k \Lambda+3k \theta/4+ka_0/24+o(1)\}.
+    \label{sec:03-Colourability-windows-16-optimality:eq5-A}
+\end{equation}
+\end{lemma}
+
+When two optima differ on a set of $r$ vertices, we omit tests moving any of these vertices and retain certain comparisons of pair priorities. Since we use bounds as small as $(2/s)^r$ for the probability of these comparisons, the additive error in the estimate for the priorities must be $o((2/s)^r)$.
+
+\begin{lemma}\label{lem:A3}
+Let $0 \le R=o(Q/\log q)$ and omit every test moving at least one vertex from a specified set of $r \le R$ vertices. Let $F(W)$ be the probability of passing the remaining tests at fixed marks in the product experiment. For every event $H$ on the priorities alone,
+\begin{equation}
+    \E_W[\ind _H F(W)] \le
+    \P_p(\mathcal{O}) \big((1+o(1)) \P_W(H)+e^{-b_q} \big),
+    \qquad b_q/((1+R) \log q) \to \infty. \label{sec:03-Colourability-windows-16-optimality:eq6-B}
+\end{equation}
+For $R=P$, we may take $b_q=c_k P(\log q)^{3/2}$.
+\end{lemma}
+
+All bounds are uniform for fixed $\eps,k$ and bounded constants in the hypotheses.
+
+\subsection{Moves that improve a partition}\label{sec:single-moves}
+
+A \textbf{block} is indexed by a parent, a centre $v$ and a target class other than its own. It consists of the eligible pairs from $v$ to that class. Its size is $a-d$, where $a$ is the target size and $0 \le d \le(k-1)D_*$. Distinct blocks meet in at most $D_*$ pairs. Call a block \textbf{vacant} if none of its pairs is present. The \textbf{weight} of a graph event is its probability in the product experiment at fixed marks.
+
+\begin{proof}[Proof of the mean estimates in Lemma~\ref{lem:A1}]
+For $M_1$, a single move is legal if and only if its block is vacant. Its comparison uses \emph{all} pairs from $v$ to the old and target classes, including ineligible pairs. Let $e_v$ be the pair of highest priority from $v$ to the other members of its old class, with priority $U_v$ and sign $\varepsilon_{e_v}$. Given the marks on these old-class pairs, the target wins with probability $1-U_v^a$ and has a fresh fair sign. If the old class wins, improvement requires $\varepsilon_{e_v}=-1$. Thus the conditional probability of improvement is $(1-\varepsilon_{e_v}U_v^a)/2$. Target lists at this centre in this parent are disjoint.
+
+For $M_2$, consider a chain with distinct labels $i,j,l$. Take $v:i \to j$, $w:j \to l$, with $vw$ present and both blocks vacant apart from this pair. We must have $vw$ eligible. Require that the move at $w$ does not improve and the joint move improves. The first single is illegal. Write $d_v,d_w$ for the lengths of the two disjoint lists of pairs compared in the single moves with $vw$ removed. Both are $2s+O(\omega)$. The joint winner must be at $v$, with a favourable sign there and an unfavourable one at $w$. The mark probability is $d_v/[4(d_v+d_w)]$.
+
+For $M_3$, take a pair of legal singles. Again omit $vw$ in defining $d_v,d_w$. Require $vw$ absent (possibly forced), vacancies of both blocks off $vw$, neither single improving and the joint move improving. For distinct sources and one common new target, take the pair unordered. Only the joint move adds $vw$. It must win with positive sign and both list winners must be unfavourable. The probability is $1/[8(1+d_v+d_w)] \sim 1/(32s)$. For $i \to j,j \to l$ with distinct $i,j,l$, the pair $vw$ enters only the first single. It must win overall with negative sign, and off that pair $v$ must win favourably while $w$ loses its single comparison. This gives $d_v/[8(1+d_v+d_w)(d_v+d_w)] \sim 1/(64s)$. Both relative errors are $O(\omega/s)$.
+
+If the two label pairs are disjoint, the joint winner decides a single. With a common old class and distinct new labels, the shared pair leaves in all three comparisons and again one single improves. When $vw$ is present, the only possible obstruction to a single's legality in a proper joint move is entering the other's old class. The remaining exceptions involve only two labels. They are swaps or moves with the same source and the same target. Besides the two vacancies off $vw$, we need $vw$ to be present or to outrank all pairs from at least one endpoint to the unchanged members of its old class. Indeed otherwise, the highest changed coordinate of the joint move decides a single as well. There are $O_k(n^2)$ choices.
+
+We have $\alpha s=2 \log q+O((\log q)^2/s+(\log q)/q)$, $m \sim nq \log q$. Counting internal pairs and removing duplicates gives
+\[
+    \begin{gathered}
+    \frac{N-N'}{N}=\frac{1}{N} \sum_{\text{parents}} \sum_i \binom{a_i}{2}
+       +O_k(nD_*/N)=\frac{k}{q}+O_k((\omega+D_*)/(sq)),\\
+    -\log(1-p)=\beta+k \alpha/q+
+    O_k \left(\frac{\alpha}{q} \left(\frac{\omega+D_*}{s}+\alpha+\frac{1}{q} \right)+\frac{h}{N} \right).
+    \end{gathered}
+\]
+The weight of a vacancy, even with a specified pair omitted, is $q^{-2}(1+O_k(\Delta))$, where
+\[
+    \Delta=P(\log q)/\sqrt{s}+P^2(\log q)/s+(\log q)/q+hs/N=O(P(\log q)/\sqrt{s}).
+\]
+Here $(1+\theta) \Delta=o(1)$ since $\theta P(\log q)/\sqrt{s}=\sqrt{a_0/Q}$, and $h/q^2=O((\log q)^{3/2} \sqrt{s}/q)=o(1)$.
+
+For the singles, expand $(1-p)^{a-d}$ about $e^{-\beta a}$. Over the blocks of one parent, $\sum d=(k-1)ns+O_k(n(\omega+D_*))$ by counting both orientations of pairs forbidden by other parents and removing duplicates and own-class pairs. Also $\sum a=n^2-\sum_i a_i^2=n^2(1+O(1/q))$. The relative linear terms are $-k \alpha a/q+\beta d$, with weighted sum of absolute values $O_k(\theta)$. Using their maximum for the quadratic remainder, the total error, including replacing the weights in the linear terms by $q^{-2}$, is
+\[
+    O_k \left(\theta \left(\Delta+\frac{\omega+D_*}{s}+\alpha+\frac{1}{q}+
+    (\log q)/q+D_*(\log q)/s \right)+h/q^2 \right)=o(1).
+\]
+Thus the contribution to $\E_W M_1$ per parent is
+\[
+    \frac{1}{2} \sum (1-p)^{a-d}
+    =D(a)+\frac{1}{2q^2} \left(-\frac{k \alpha}{q} \sum a+\beta \sum d\right)+o(1)
+    =D(a)-k \theta+(k-1) \theta+o(1).
+\]
+
+There are $kn^2q$ candidate chains with eligible centre pair, $kn^2q/2$ unordered pairs with a common target and $kn^2q$ pairs of moves $i \to j,j \to l$ with distinct labels, up to relative $O_k(1/q)$. The blocks off the centre pair are disjoint, so the graph probabilities are $p q^{-4}$ for chains and $q^{-4}$ for both absent-pair types, up to relative $O_k(\Delta)$. Since $p/\alpha=1+O_k(1/q+h/m)$ and $\theta(\Delta+1/q+h/m)=o(1)$,
+\[
+    \begin{aligned}
+    \E_W M_2&=kn^2q \cdot \alpha q^{-4} \cdot \frac{1}{8}+o(1)=\frac{k \theta}{4}+o(1),\\
+    \E_W M_3&=\frac{kn^2q}{2} \cdot \frac{q^{-4}}{32s}
+          +kn^2q \cdot \frac{q^{-4}}{64s}+o(1)
+          =\frac{ka_0}{64}+\frac{ka_0}{64}+o(1).
+    \end{aligned} \qedhere
+\]
+\end{proof}
+
+\subsection{Avoiding the tests at fixed marks}\label{sec:fixed-marks}
+
+\begin{proof}[Proof of the fixed-mark estimate in Lemma~\ref{lem:A1}]
+Call two events \textbf{neighbours} if both inspect the presence of the same eligible pair. Write $\delta$ for the largest sum of weights of neighbours of one event, including itself. For singles and chains alone, $\delta=O_k(s/q^2)$ for all marks. Each edge indicator, or \textbf{bit}, belongs to at most $2k$ blocks and $O_k(n)$ chains, and $n \alpha=O(q \log q)$. Each event uses $O(s)$ bits.
+
+With the third family included, unrestricted counting gives $O_k(s/q^2+sn/q^4)$. The second term can occur. In one parent, take distinct classes $A,B$ and $v \in A$. Give all pairs from $B$ to vertices outside $A \cup B$ the highest priorities and positive signs. Next come within-class pairs with positive signs, except that the highest within $A$ incident to $v$ is negative. All remaining pairs have lower priorities. The single $v \to B$ is improving. For every $x \in B$ and $y \notin A \cup B$, both singles to $A$ lose and the joint move wins on $xy$. Its graph test reads $xv$, also read by the single. These distinct neighbours have total weight $\Omega(sn/q^4)=\Omega(a_0^2/q)$. This construction uses only the width and density bounds, irrespective of $D(a)$. Thus a bound $O(s/q^2)$ for all marks and all three families would miss an unbounded factor for growing $a_0$.
+
+The probability of violating the priority restriction is $e^{-\Omega(Q)}$ by binomial tails and a union bound over polynomially many lists. Under this restriction, the centre pair of every event in the third family must be high. Given a block, there are $O_k(qQ)$ such completions. Either we may choose a high neighbour in any class and its destination is determined, or it belongs to the fixed target and has $O(q)$ destinations. There are at most $5Q$ high neighbours per class. A given bit can be the centre pair in only $O_k(q)$ events. Thus $\delta=O_k(s(q^{-2}+n \alpha q^{-4}+qQ q^{-4}))=O_k(a_0/q)$ on this restriction, and $M_3=O_k(a_0Q)$.
+
+Order the events $E_i$ arbitrarily. Write $B_S$ for avoidance of the events indexed by $S$. For an extra event $E$ of weight $u$, let $T \subseteq S$ index the events sharing bits with $E$, of total weight $d=o(1)$. Then
+\[
+    \P_p(E \mid B_S)
+    =\frac{\P_p(E \cap B_T \mid B_{S \setminus T})}{\P_p(B_T \mid B_{S \setminus T})}
+    \le \frac{u}{1-2d}.
+\]
+For a member of the family outside $S$, this follows by induction on $|S|$. The empty neighbour case is independent. Otherwise, given $B_{S \setminus T}$, the probability of any neighbour in $T$ is at most $2d \le 2 \delta$ by induction and the union bound. The avoidance probabilities are positive. The same division now proves the extra-event assertion.
+
+For $E_i$ of weight $p_i$, take $S=\{1,\ldots,i-1\}$ and let $T_i$ index its preceding neighbours. Applying the extra-event bound to $E_i \cap E_j$ given $B_{S \setminus T_i}$ gives
+\[
+    p_i-2 \sum_{j \in T_i} \P_p(E_i \cap E_j)
+    \le \P_p(E_i \mid B_S) \le \frac{p_i}{1-2 \delta}.
+\]
+For an appended subfamily of total weight $M'$, expanding the successive logarithms gives the change in the log avoidance probability
+\[
+    \sum_{i \text{ appended}} \log(1-\P_p(E_i \mid B_{\{1,\ldots,i-1\}}))
+    =-M'+O \left(\delta M'+\sum_{i \text{ appended}} \sum_{j \in T_i} \P_p(E_i \cap E_j)\right).
+\]
+
+For singles alone, we need a smaller error. Forcing block $S_i$ vacant in an independent sample gives its conditional law given vacancy. Starting from avoidance of earlier singles, the change can destroy avoidance only if some earlier block $S_j$ is vacant outside $S_i$ but occupied in their intersection. By the bound for an extra event, this has conditional probability at most
+\[
+    2p_j \big((1-p)^{-|S_i \cap S_j|}-1 \big)
+    \le C_k p_j p |S_i \cap S_j|,
+\]
+where $p_j=(1-p)^{|S_j|}$. Avoidance is increasing, so forcing absence cannot create avoidance. For $S=\{1,\ldots,i-1\}$, Bayes' formula gives
+\[
+    p_i \left(1-C_k p \sum_{j<i}p_j |S_i \cap S_j|\right)
+    \le p_i \frac{\P_p(B_S \mid E_i)}{\P_p(B_S)}
+    =\P_p(E_i \mid B_S) \le p_i.
+\]
+Since $\sum_{j \ne i}|S_i \cap S_j|\le 2ks$, the log error is
+\[
+    O_k \left(\sum_i p_i^2+p \sum_i p_i \sum_{j<i} p_j |S_i \cap S_j|\right)
+    =O_k(s/q^2+s^2p/q^2)=o(1).
+\]
+This argument still works for retained targets of sizes $O(s)$ with vacancies $O_k(q^{-2})$ and pairwise block intersections $O_k(s/\log q)$.
+
+For appended events with distinct blocks and no repeated required present edge, the probability of consistent prescriptions is at most a constant times the product of their probabilities because repeated absences total $O_k(D_*+1)$ per event pair. The sum of these products is $O_k(\delta(M_2+M_3))=O_k((a_0/q)(\theta+a_0Q))=o(1)$. A repeated block with a single is inconsistent or excluded by its sign comparison. Two distinct consistent proposals on the same two vertices use at least three blocks, since two indices specify both moves, and present and absent versions are incompatible. With one common vertex, two chains can repeat only their second block, since in the first block the unique required edge identifies the other centre. The following bounds count the exceptional pairs. Constants depend on $k$.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Pair of proposals & Bound on total joint weight \\
+\midrule
+Chains, same two vertices & $O(n^2q^2 \alpha q^{-6})=O(\theta/q)$ \\
+Chains, one common vertex and a repeated block & $O(nq n^2 \alpha^2q^{-6})=O(a_0 (\log q)^2/q)$ \\
+Same two vertices, at least one from the third family & $O(nq^2Q q q^{-6})=O(a_0Q/q)$ \\
+Both from the third family, one repeated block & $O(nq(qQ)^2q^{-6})=O(a_0 Q^2/q)$ \\
+Chain and third family, one repeated block & $O(nq(qQ)n \alpha q^{-6})=O(a_0 Q(\log q)/q)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For one shared block, choose that block first and complete it twice. For the same centre pair, the second event has $O_k(q)$ choices. Each bound tends to zero. The sum of probabilities of the two-label exceptions is $O_k((nqQ+n^2 \alpha)q^{-4})=o(1)$, also after avoidance by the extra-event bound. For swaps, a present centre pair gives the term with $n^2 \alpha$. For the priority comparison, choose a high neighbour among $O(qQ)$ possibilities. For common sources, choose one of $O(Q)$ within the class and a destination. This proves the estimate at fixed marks in Lemma~\ref{lem:A1}. For arbitrary marks, the first two families still give $\P_p(\mathcal{O} \mid W) \le \exp(-M_1-M_2+o(1))$. The same upper bounds hold after deleting $r$ centres as in Lemma~\ref{lem:A3}, with an additional term in the logarithm of $O_k(r(1/q+n/q^3))=o(1)$ from $O_k(q)$ singles and $O_k(nq)$ double proposals per centre.
+\end{proof}
+
+\pagebreak[2]
+\subsection{Averaging over the marks and fixing the edge count}\label{sec:average-marks}
+
+\begin{proof}[Proof of Lemma~\ref{lem:A2} in the product experiment and Lemma~\ref{lem:A3}]
+Set
+\[
+    Z=-\frac{1}{2q} \sum_{\text{parents},v} \varepsilon_{e_v}U_v^s,\qquad
+    R_0=M_1-\E_W M_1-Z,\qquad R'_i=M_i-\E_W M_i \quad(i=2,3).
+\]
+For $|t|\le Q$ and $Y=R_0,R'_2,R'_3$, respectively, we bound $\log \E_W e^{tY}$ by
+\begin{equation}
+    C_k t^2 n(q^{-3}+\Delta^2/q^2),\qquad
+    C_k t^2 n^3 \alpha^2/q^6,\qquad C_k t^2 n q^{-3}a_0. \label{sec:03-Colourability-windows-16-optimality:eq12-C}
+\end{equation}
+Group $R_0$ by vertex. Each mark is used at most twice. Within one parent, conditional on the source list, the weighted target indicators are independent with total variance $O(q^{-3})$. By the single-move probability in Section~\ref{sec:single-moves} and $\sup_{0 \le u \le 1}|u^a-u^s|=O(\omega/s)$, their centred conditional mean differs from the summand of $Z$ by $O_k(\Delta/q)$. Thus the variance per vertex is $O_k(q^{-3}+\Delta^2/q^2)$ by Cauchy--Schwarz, even for dependent parents. Each group is centred with range $O_k(1/q)$.
+
+Group each double family by unordered centre pair. Each mark occurs in at most $2n$ groups. The group masses are at most $C_k \alpha/q^3$ and $C_k/q^3$, respectively. Write $Y_i$ for the centred groups. For chains, $\sum_i \Var Y_i\le n^2(C_k \alpha/q^3)^2$. For the third family, $\sum_i \Var Y_i\le C_k q^{-3} \E_W M_3=O_k(a_0/q^3)$. If each independent input occurs in at most $d$ groups, successive H\"older inequalities in each coordinate and Taylor's inequality give
+\[
+    \log \E_W e^{t \sum_i Y_i}
+    \le \frac{1}{d} \sum_i \log \E_W e^{dtY_i}
+    \le C_k dt^2 \sum_i \Var Y_i.
+\]
+Here $Q/q+Qn/q^3=o(1)$. Taking $d=2,2n,2n$, respectively, proves~\eqref{sec:03-Colourability-windows-16-optimality:eq12-C}.
+
+At $t=Q$, these bounds are $O_k(P)$, as $Q^2 P^2(\log q)^2/q=P$, $Q^2a_0 (\log q)^2/q^2=o(1)$ and $Q^2a_0^2/q=o(P)$. At bounded $t$, they are $o(1)$.
+
+Conditional on priorities, $Z$ is linear in independent signs, with at most $kn$ nonzero coefficients $c_e$ of size $O_k(1/q)$. Write $V_*=\sum_e c_e^2$ for its conditional variance. For bounded $t$,
+\[
+    \log \E [e^{tZ} \mid \text{priorities}]
+    =\sum_e \log \cosh(tc_e)=t^2 V_*/2+O_k(t^4 n/q^4).
+\]
+When the old class of $v$ has size $a$, we have $\E U_v^{2s}=(a-1)/(a-1+2s)$. Two different vertices in this class share a sign if and only if their common pair wins at both, giving an unscaled contribution of $\int_0^1 u^{2s+2(a-2)} du=(1+O(\omega/s))/(4s)$. There are $(1+O(\omega/s))kns$ \emph{ordered} choices. Across parents, there are at most $D_*$ common source pairs per coincident centre. At distinct centres, the only possible shared pair must be internal in both, giving $O_k(nD_*)$ choices. Each specified pair wins with probability $O(1/s)$ at most. Hence
+\[
+    \begin{aligned}
+    \E V_*&=\frac{1}{4q^2} \left(\frac{kn}{3}+\frac{kns}{4s} \right)
+              (1+O(\omega/s))+O_k \left(\frac{nD_*}{sq^2} \right)\\
+           &=\frac{ka_0}{12}+\frac{ka_0}{16}+O_k(a_0(\omega+D_*)/s)
+           =\frac{7ka_0}{48}+o(1).
+    \end{aligned}
+\]
+Changing one source priority changes at most $2k$ winners or their weights, so changes $V_*$ by $O_k(q^{-2})$. There are $O_k(ns)$ source priorities. The bounded differences inequality gives a centred log moment $O_{k,t}(ns/q^4)=O_{k,t}(a_0^2/q)=o(1)$ for bounded $t$ and a tail $2 \exp(-\Omega_k(q/(a_0^2(\log q)^2)))$ at tolerance $1/\log q$. This exponent dominates $Q$. Thus for bounded $t$, $\log \E e^{tZ}=t^2 \E V_*/2+o(1)=7kt^2a_0/96+o(1)$.
+
+After omitting centres, take $\eta=\max\{(\log q)^{-1/2},\sqrt{(1+R)(\log q)/Q}\}=o(1)$. Let $G$ be the event that the priority restriction fails, $|V_*-\E V_*|>1/\log q$ or any of $|R_0|,|R'_2|,|R'_3|$ exceeds $\eta$. For each residual $Y$, exponential Markov at $\pm Q$ gives $\P_W(|Y|>\eta)\le 2 \exp(-\eta Q+O_k(P))$ by~\eqref{sec:03-Colourability-windows-16-optimality:eq12-C}. Since $P=o(\eta Q)$, we have $\P_W(G)\le \exp(-c_k \eta Q)$.
+
+Put $M^\circ=\E_W(M_1+M_2+M_3)$. Even using only the first two families, Cauchy--Schwarz and H\"older at bounded arguments give, with the omissions in Lemma~\ref{lem:A3},
+\[
+    \begin{aligned}
+    \E_W[\ind_G F(W)]
+    &\le e^{-M^\circ+\E_W M_3+o(1)}
+       \P_W(G)^{1/2} \left(\E_W e^{-2(Z+R_0+R'_2)}\right)^{1/2}\\
+    &\le \exp\{-M^\circ+O_k(a_0)-c_k \eta Q/2\}
+    \end{aligned}
+\]
+since $\E_W M_3=O_k(a_0)$. The same bound holds for $\E_W[\ind_G e^{-M^\circ-Z}]$. On the remaining marks, apply Lemma~\ref{lem:A1}. Thus
+\[
+    \begin{aligned}
+    \log \P_p(\mathcal{O})&=-M^\circ+\log \E_W e^{-Z}+o(1)
+           =-M^\circ+7ka_0/96+o(1)\\
+    &=-k \Lambda+k \theta-k \theta/4+ka_0(7/96-1/32)+o(1)\\
+    &=-k \Lambda+3k \theta/4+ka_0/24+o(1).
+    \end{aligned}
+\]
+For the upper bound with $H$, keep the variance restriction and integrate over \emph{all} signs at each remaining priority configuration. Thus
+\[
+    \begin{aligned}
+    \E_W[\ind_{H \setminus G}F(W)]
+    &\le e^{-M^\circ+o(1)}
+    \E_W \left[\ind_H \ind_{\{|V_*-\E V_*|\le 1/\log q\}}
+          \E[e^{-Z} \mid \text{priorities}]\right]\\
+    &\le e^{-M^\circ+7ka_0/96+o(1)} \P_W(H).
+    \end{aligned}
+\]
+There is no conditioning on an event involving signs here. Since $\eta Q/((1+R) \log q) \to \infty$, decreasing the constant allows us to take $b_q=c'_k \eta Q$ in~\eqref{sec:03-Colourability-windows-16-optimality:eq6-B}. This includes the choice of $b_q$ in Lemma~\ref{lem:A3} for $R=P$.
+\end{proof}
+
+\phantomsection\label{sec:uniform-comparison}
+\begin{proof}[Proof of Lemma~\ref{lem:A2} in the uniform experiment]
+Passing all the tests is increasing in the eligible edges, even though the event for an individual chain specifies a present edge. Order the eligible pairs uniformly. Independently of the order, take three independent binomial prefix lengths with means $m+h,m,m-h$, respectively. Write $\P_+,\P_0,\P_-$ for the corresponding laws and $T$ for the length in each case. By monotonicity, the probability in the uniform experiment satisfies
+\[
+    \P_-(\mathcal{O})-\P_-(\mathcal{O},T>m)
+    \le \P(\mathcal{O}) \le \frac{\P_+(\mathcal{O})}{\P_+(T \ge m)}.
+\]
+Here $\P_+(T \ge m)=1-o(1)$. The likelihood ratio of $\P_-$ to $\P_0$ decreases in $T$ and at $m$ has logarithm
+\[
+    m \log(1-h/m)+(N'-m) \log(1+h/(N'-m)) \le-h^2/(2m).
+\]
+The subtracted term is at most $e^{-(\log q)^2/2} \P_0(\mathcal{O})$. Since the three product probabilities agree up to a factor $1+o(1)$, the same estimate holds for exactly $m$ eligible edges.
+\end{proof}
+
+Lemma~\ref{lem:A3} concerns only the product experiment. Prescribing the presence of edges between omitted centres requires a separate upper comparison in the uniform experiment.

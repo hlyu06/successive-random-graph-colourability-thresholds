@@ -1,0 +1,348 @@
+\section{Isolated optima for \texorpdfstring{$s/q$}{s/q} bounded away from zero}\label{app:below}
+
+\subsection{Compatibility, isolation and the first moment}\label{sec:03-Colourability-windows-16-window}
+
+We first count tuples of optima having small intersections. To restrict this count to isolated optima, we exclude an additional optimum having a large intersection with any member of the tuple. Taking tuples of size one then suffices to bound the expected number of discarded optima. We do not need higher factorial moments of the full count.
+
+Keep the order, tests and notation of Section~\ref{sec:03-Colourability-windows-16-optimality}. Assume
+\begin{equation}
+    \eps \le a_0=n/q^2=o(P),\qquad
+    P=Q/(\log q)^2,\quad Q=q^{1/3},\quad q \to \infty .
+    \label{sec:03-Colourability-windows-16-window:eq1-B.1}
+\end{equation}
+We call an intersection of a class from each of two partitions a \textbf{cell}. The mean cell size $a_0$ is bounded away from zero. We use Lemmas~\ref{lem:A2} and~\ref{lem:A3} for optimality and for priority comparisons with omitted centres.
+
+Use the size law and $\Phi,\Lambda,\Psi_3$ of Section~\ref{sec:unmarked}, with $g(v)=\log(v)_m$, $\lambda=g'(A_*)$, $b=b_*$ and $\theta=s(\log q)/q$. Thus $3 \theta/4+a_0/24$ is the sum of the last two terms in~\eqref{eq:psi}.
+
+For $\beta s=2 \log q+O((\log q)/s+(\log q)/q)$ and $\Psi_3 \to-x$ with $x$ fixed, let $X$ count the unlabelled proper local optima in $\cG_m$ with $q$ nonempty classes. The tests must preserve all $q$ classes, but the new profile need not be admissible. We call a profile \textbf{admissible} if
+\[
+    \max_i|a_i-s|\le \omega,\qquad |D(a)-\Lambda|\le 1/\log q,\qquad U=\sum_i(a_i-s)^2 \le nP .
+\]
+Let $X_0$ count the optima with admissible profiles. Two partitions are \textbf{compatible} if any class of one meets any class of the other in at most $D_*$ vertices. An optimum counted by $X_0$ is \textbf{isolated} if it is compatible with every other optimum counted by $X_0$. Write $I$ for the number of isolated optima.
+
+For an ordered $k$-tuple of parents, select $q/2<h' \le q$ of their classes and put $t=q-h'$. Choose a parent contributing the most classes and call it the \textbf{main parent}. Let $g$ count the selected classes from other parents. Let $c$ be the excess of the sum of the sizes over the size of the union of all $h'$ selected classes. Fix a sufficiently small $\delta_k>0$. We call the tuple \textbf{expanding} if $c \ge \delta_k gs$ for every such selection with $g \ge t$. This bounds the overlap among the selected classes from below when more than half the classes of an additional partition have large intersections with the parents and $g \ge t$.
+
+\begin{lemma}\label{lem:B1}
+$\E X \sim \E X_0 \sim e^{-x}$.
+\end{lemma}
+\begin{lemma}\label{lem:B2}
+The expected number of ordered pairwise compatible $k$-tuples of optima counted by $X_0$ tends to $e^{-kx}$ for every fixed $k$, with or without the expansion condition.
+\end{lemma}
+\begin{lemma}\label{lem:B3}
+We have $\E (X-I)=o(1)$ and $\E [(I)_k] \to e^{-kx}$ for every fixed $k$. Thus $X$ tends in law to $\Poi (e^{-x})$ and $\P(\tau_q \le m) \to \exp(-e^{-x})$.
+\end{lemma}
+
+For atypical profiles and for an additional partition, it suffices to test some of the singles to obtain an upper bound.
+
+In the product experiment, retain improving singles with target sizes $O(s)$, block vacancy probabilities $O_k(q^{-2})$ and intersections between blocks of size $O_k(s/\log q)$. By the forcing estimate in Section~\ref{sec:fixed-marks}, their log avoidance probability given marks is minus the sum of their vacancy probabilities up to $o(1)$. For an upper bound on the log avoidance probability, we may replace the vacancy probabilities by $e^{-\beta a}$ and add $O_k(1+\theta)$ if retained targets have $|a-s|\le 2s/\log q$ and the forbidden fraction is $O_k(1/q)$.
+
+\begin{lemma}\label{lem:retained-singles}
+Suppose the $k$ original parents are compatible and have admissible profiles. The forbidden fraction after adding a partition is still $O_k(1/q)$ for the profiles used here. In $\cG_m$, given that the parents and an additional partition are proper, prescribe $j \le n$ present eligible pairs between $r$ omitted centres. Let $H$ be an event on the priorities. Given these prescriptions as well, the probability that $H$ occurs and the parents pass all the remaining singles, divided by their probability of optimality given their properness alone, is at most
+\begin{equation}
+    \exp(O_k(1+\theta+r/q)) \P_W(H)^{1-1/\log q}. \label{sec:03-Colourability-windows-16-window:eq6-B.3}
+\end{equation}
+When we also test the additional admissible partition, omit $j'$ targets in total so that each retained target meets every class of each other partition in at most $10s/\log q$ vertices. With no prescribed pairs, omitted centres or priority event, the probability of passing the retained singles given joint properness, divided by the same denominator, is at most $\exp(-\Lambda+O_k(1+\theta+j'a_0))$.
+\end{lemma}
+
+\begin{proof}
+Removing pairs from the blocks only increases the sum of vacancy probabilities, and raising the density from $\alpha$ to $(m+h)/N'$ decreases it by at most $O_k(s((\log q)/q+hs/N))$. The \hyperref[sec:uniform-comparison]{upper comparison} at the end of Section~\ref{sec:average-marks} gives a factor $1+o(1)$ for the uniform experiment.
+
+Write $N''$ for the number of eligible pairs after both properness conditions. Use density $(m+h)/N''$ on unprescribed pairs. The mean there is $(N''-j)(m+h)/N'' \ge m-j+h$ and the variance is $O(m)$, so the upper comparison applies. Restore all extra forbidden bits independently at this density for the old tests alone. This can only help avoidance and restores the block intersection and vacancy hypotheses. No retained test uses a prescribed pair. For joint tests of old and new partitions, retain targets meeting every other system in at most $10s/\log q$ and do not restore. Each retained block loses only $O_k(s/\log q)$ bits.
+
+Let $D_W$ be the sum of the original weights $e^{-\beta a}$ over improving singles in the tested lists. Group by vertex as in Section~\ref{sec:average-marks}. Each group has range $O_k(1/q)$ and each mark occurs in at most two groups. Thus H\"older gives $\log \E_W e^{u(D_W-\E_W D_W)}=O_k(u^2 n/q^2)=O_k(u^2a_0)$ for $|u|\le \log q$. For admissible parents, $\E_W D_W=k \Lambda+O_k(1/\log q)$ before omissions. Deleting $r$ centres and $j'$ target classes removes at most $O_k(r/q+j'a_0)$ from this mean. With only the $r$ centres omitted, another application of H\"older gives
+\[
+    \begin{aligned}
+    \E_W[\ind_H e^{-D_W}]
+    &\le \P_W(H)^{1-1/\log q} \left(\E_W e^{-(\log q)D_W}\right)^{1/\log q}\\
+    &\le \P_W(H)^{1-1/\log q} \exp\{-k \Lambda+O_k(1+\theta+r/q)\}.
+    \end{aligned}
+\]
+Divide by the probability of old optimality in~\eqref{sec:03-Colourability-windows-16-optimality:eq5-A}. This proves~\eqref{sec:03-Colourability-windows-16-window:eq6-B.3}. For the joint bound, include the additional mean $\Lambda+O(1/\log q)$ before omissions.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:B1}]
+In the band in question, comparing $\lambda=\sum_{i=0}^{m-1}1/(A_*-i)$ with the integral gives $\lambda=\log(A_*/(A_*-m))+O(m/A_*^2)=\beta+O(\beta/q)$, so $b^2 \asymp s/\log q$. Try $z=(\log \Gamma)'(s+1)+y/b$ for fixed $y$. For $w=(j-s)/b$ bounded, Taylor expansion gives
+\[
+    \frac{\Gamma(s+1)}{j!} \exp\{z(j-s)-\lambda(j-s)^2/2\}
+    =\exp\{yw-w^2/2+o(1)\}.
+\]
+Convexity of $\log \Gamma$ gives an integrable Gaussian envelope. Writing $\E_z$ for expectation at this trial value of $z$, we obtain by Riemann summation $\E_z[(B-s)/b]\to y$, the mean of the density proportional to $e^{yw-w^2/2}$. Bracketing at opposite arbitrarily small $y$ gives $y=o(1)$ for the saddle. Hence $(B-s)/b$ tends in law to standard normal with bounded exponential moment of a small multiple of its square. This also gives $\E e^{-j \beta B} \sim q^{-2j}$ for fixed $j$, so $\Lambda \sim s/2$.
+
+Take independent copies $B_1,\ldots,B_q$ of $B$ and write $\varphi(t)=\E e^{\mathrm{i}t(B-s)}$. On an interval $\mathcal{I}$ of $\asymp b$ consecutive integers, the masses are at least $c/b$. For $|t|\le \pi$, using $B_1-B_2$ gives
+\[
+    1-|\varphi(t)|^2
+    \ge \frac{c^2}{b^2} \left(|\mathcal{I}|^2-\left|\sum_{j \in \mathcal{I}}e^{\mathrm{i}tj}\right|^2\right)
+    \ge c' \min(b^2t^2,1)
+\]
+by the geometric sum, or the quadratic bound when $b|t|$ is small. Here $b$ is polynomial in $q$ and the span is one. Rescaling the central integral and using the third moment bound, we obtain
+\[
+    b \sqrt{q} \P \left(\sum_{i=1}^q B_i=n\right)
+    =\frac{b \sqrt{q}}{2 \pi} \int_{-\pi}^{\pi} \varphi(t)^q dt
+    \to \frac{1}{2 \pi} \int_{\mathbb{R}} e^{-w^2/2} dw=\frac{1}{\sqrt{2 \pi}}.
+\]
+
+For each feasible ordered profile with $\sum_i a_i=n$, concavity gives
+\[
+    \frac{n!}{q! \prod_i a_i!} e^{g(A_*-U/2)-g(N)}
+    \le \frac{n!}{q! \prod_i a_i!} e^{g(A_*)-g(N)-\lambda U/2}
+    =e^\Phi \prod_i \P(B_i=a_i).
+\]
+Summing the left side gives the expected number of unlabelled proper partitions, counting infeasible profiles as zero. For $U \le nP$, the log error is $O(mP^2/n^2)=O(P^2(\log q)/s)=o(1)$. By the exponential moment bound for $(B-s)^2/b^2$, the complementary probability is at most $\exp(-\Omega(qP \log q))$, which is $o(1/(e^\Lambda b \sqrt{q}))$.
+
+For a possibly atypical profile with $U \le nP$, the forbidden fraction is $O(1/q)$. Retain singles from nonsingletons to targets with $|j-s|\le 2s/\log q$. The expected sum of the original weights over the improving singles retained is at least $T_0=\sum_i V_0(a_i)$, where
+\[
+    V(j)=\tfrac{1}{2}(n-j)e^{-\beta j} \psi(j)-Cq^{-1} \ind _{j=1},\qquad
+    V_0(j)=V(j)-V'(s)(j-s)
+\]
+and $\psi(j)$ is one for $|j-s|\le s/\log q$, zero for $|j-s|\ge 2s/\log q$ and linear in between. Omitting each singleton source decreases the mean by at most $C/q$. The centred linear terms sum to zero. Thus the probability of optimality given properness is at most $\exp(-T_0+O(1+\theta))$. Within the width bound, $T_0=D(a)$.
+
+By the second derivative bound for $|j-s|<s/\log q$ and the Lipschitz bound outside, $|V_0(j)-V(s)|\le C (\log q)^2(j-s)^2/(qs)$. By Gaussian tails for the cutoffs and Cauchy--Schwarz,
+\[
+    q \E V_0(B)=\Lambda+\frac{q}{2} \E[(s-B)e^{-\beta B}]+o(q^{-2})
+    =\Lambda+O(b/q)+o(q^{-2})=\Lambda+o(1/\log q).
+\]
+For $Y=V_0(B)-\E V_0(B)$, Taylor's inequality and the same exponential moment bound give $\log \E e^{tY}=O(t^2(\log q)^2/q^2)$ for $|t|\le cq/\log q$. Take $a_i=B_i$ before conditioning on the sum. With $t=c' q/(\log q)^3$ for $c'$ sufficiently small,
+\[
+    \P(|T_0-\Lambda|>1/\log q)
+    \le 2 \exp \left(-\frac{(1-o(1))t}{\log q}+O \left(\frac{t^2(\log q)^2}{q} \right)\right)
+    =\exp(-\Omega(q/(\log q)^4)).
+\]
+The probability of violating the width bound is $\exp(-\Omega(P^2 \log q))$. Let $G$ be the event that $|T_0-\Lambda|>1/\log q$ or the width bound fails. Since $\E e^{2(\Lambda-T_0)}=O(1)$, the contribution from $G$ with $U \le nP$ is at most
+\[
+    e^{\Phi+O(1+\theta)} \E[\ind_G e^{-T_0}]
+    \le b \sqrt{q} e^{O(1+\theta)}
+          \P(G)^{1/2} \left(\E e^{2(\Lambda-T_0)}\right)^{1/2}=o(1).
+\]
+Applying Lemma~\ref{lem:A2} to the remaining profiles gives
+\[
+    \E X_0 \sim \E X \sim
+    \frac{e^\Phi}{b \sqrt{2 \pi q}} \exp(-\Lambda+3 \theta/4+a_0/24)
+    =\exp(\Psi_3) \to e^{-x}. \qedhere
+\]
+\end{proof}
+
+\input{proofs/short}
+
+\subsection{Compatible tuples and expansion}\label{sec:compatible-expansion}
+
+\begin{proof}[Proof of Lemma~\ref{lem:B2}]
+For each new partition, let $f$ count the pairs internal to at least one earlier partition, $b'$ the pairs internal to the new one and $C$ the pairs counted in both. The mean of $C$ for a uniform new partition with prescribed sizes is $E_0=fb'/N$. We use the ratio $\mathcal{R}(C)$ of Lemma~\ref{lem:C3} and its logarithmic derivative $z=g'((N-f)(N-b')/N)$ at $E_0$. Write $\mathcal{R}_j$ for this ratio when adding partition $j$ and $\mathcal{P}_j$ for the event that this partition is proper. Then
+\[
+    \frac{\P(\mathcal{P}_1 \cap \cdots \cap \mathcal{P}_k)}{\prod_{j=1}^k \P(\mathcal{P}_j)}
+    =\prod_{j=2}^k \frac{\P(\mathcal{P}_j \mid \mathcal{P}_1 \cap \cdots \cap \mathcal{P}_{j-1})}{\P(\mathcal{P}_j)}
+    =\prod_{j=2}^k \mathcal{R}_j.
+\]
+For fixed admissible profiles, choose the partitions independently and uniformly. Write $\mathcal{K}$ for compatibility of the tuple. Integrate the last partition first. Uniformly in the preceding compatible parents, the mean of $\mathcal{R}(C)$ times the compatibility indicator is $1+o(1)$ by Lemma~\ref{lem:C3}. Using $2z$ in Lemma~\ref{lem:C1} bounds the corresponding second moment by $\exp\{(e^z-1)^2 E_0+o(1)\}\le \exp(O_k(s \log q))$ since $E_0=O_k(s^2)$. Iterating gives
+\[
+    \E \left[\ind_{\mathcal{K}} \prod_{j=2}^k \mathcal{R}_j \right]=1+o(1),
+    \qquad \E \left[\ind_{\mathcal{K}} \prod_{j=2}^k \mathcal{R}_j^2 \right] \le \exp(O_k(s \log q)).
+\]
+
+Given joint properness of compatible parents, the probability of the $k$ optimality events also factors up to relative error $o(1)$ by~\eqref{sec:03-Colourability-windows-16-optimality:eq5-A}. A repeated parent is incompatible. Sum over profiles as in the proof of Lemma~\ref{lem:B1} and divide by $(q!)^k$ since every restriction is invariant under relabelling. The expected number of compatible tuples is $(1+o(1))(\E X_0)^k \to e^{-kx}$.
+
+We now impose the expansion condition. Take $h'$ selected classes as in the definition with $g \ge t$. For $k=1$ or $g=0$, the condition is automatic. For $0<g \le s/(10D_*)$, each outside class has at most $(g+t)D_*$ vertices outside the selected classes of the main parent. For larger $g$, some other parent contributes at least $g/(k-1)$ classes. Under independence, the size of the intersection of their union with the union of the selected classes of the main parent is hypergeometric with mean $\Omega_k(gs)$. The probability of falling below half its mean is $e^{-\Omega_k(gs)}$. The number of choices is $e^{O_k(g \log q)}$ since the main parent omits $g+t \le 2g$ classes. Thus the event $G$ of compatibility and failure of expansion has probability at most $\sum_{g>s/(10D_*)} \exp\{O_k(g \log q)-\Omega_k(gs)\}\le \exp(-\Omega_k(s^2/D_*))$. Since $D_* \log q=o(s)$, Cauchy--Schwarz gives
+\[
+    \E \left[\ind_G \prod_{j=2}^k \mathcal{R}_j \right]
+    \le \P(G)^{1/2}
+    \left(\E \left[\ind_{\mathcal{K}} \prod_{j=2}^k \mathcal{R}_j^2 \right]\right)^{1/2}
+    =o(1). \qedhere
+\]
+\end{proof}
+
+\subsection{An additional incompatible optimum}\label{sec:incompatible}
+
+Fix an expanding tuple of compatible parents with admissible profiles and condition on their properness and optimality. All estimates are uniform.
+
+In the exclusion argument, we call a cell of size at least $(1-10/\log q)s$ a \textbf{match}. This condition is stronger than the one in Section~\ref{sec:unmarked}. We call the parent class the \textbf{origin} of the match.
+
+\begin{lemma}\label{lem:partial-match}
+With probability $1-o(1)$, no other admissible optimum is incompatible with any of these parents unless all its classes match classes of one parent.
+\end{lemma}
+
+\begin{proof}
+First consider independent eligible edges of density $m/N'$ with rate $\beta'=-\log(1-m/N')$, so $\beta's=2 \log q+o(1)$. A set of size $a$ with $|a-s|\le \omega$ is unlikely to be independent if it meets a parent class in strictly between $10s/\log q$ and $(1-10/\log q)s$ vertices. We call the absence of such independent sets \textbf{separation}. To count the sets violating separation, start with the $a$ vertices and repeatedly remove their largest remaining intersection with a parent class while it has size at least $s/(100k \log q)$. For removal sizes $x_i$ and remainder $a'$, we have $10s/\log q \le x_1 \le(1-8/\log q)s$ by compatibility and $\omega+D_*=o(s/\log q)$. There are $O_k(\log q)$ removals. The number of pairs in the set forbidden by the parents is at most
+\[
+    \tfrac{1}{2} \sum x_i^2+O_k(sD_*) \sum_i1+a's/(200 \log q)
+\]
+since each remaining vertex has at most $(k-1)D_*$ neighbours in a removed group via other parents. Count by $\binom{n}{a'} \prod_i kq \binom{\lfloor s+\omega \rfloor}{x_i}$. Using $\log \binom{n}{a'} \le a' \log q+s$, $a \log q-\beta' \binom{a}{2}=o(s)$ and $D_* \log q=o(s)$ gives log expectation at most
+\[
+    (1.1+o(1))s+\sum_i \left[-x_i(1-x_i/s) \log q+
+    \log \binom{\lfloor s+\omega \rfloor}{x_i}+O_k(\log q+D_* \log q) \right].
+\]
+The binomial terms are $O_k(\min(x_i,s-x_i) \log \log q)$ by the size restrictions. Every summand is negative and the first is at most $-(8-o(1))s$. There are $\exp(O_k((\log q) \log s))$ lists. Write $G$ for failure of separation. This event is decreasing in edges, whereas old optimality at fixed marks is increasing. By product correlation and averaging over the marks, $\P_p(G \cap \mathcal{O}) \le \P_p(G) \P_p(\mathcal{O})$ for $p=m/N'$. Conditioning on the count at its mean gives $\P(G \mid \mathcal{O}) \le O(\sqrt{m}) \P_p(G) \P_p(\mathcal{O})/\P(\mathcal{O})=o(1)$ by Stirling and Lemma~\ref{lem:A2}.
+
+On separation, each new class has either one match of size at least $(1-10/\log q)s$ or all intersections at most $10s/\log q$. Matched origins are distinct and unique by their sizes and compatibility. Write $h'$ for their number. With no matches, Lemmas~\ref{lem:C2} and~\ref{lem:C3} bound the mean properness ratio restricted to incompatibility by $\exp(-\Omega_k(P \log q))$. Multiply by the unconditional expected count of admissible proper partitions from the profile sum and by the joint optimality bound after~\eqref{sec:03-Colourability-windows-16-window:eq6-B.3}. The contribution is at most
+\[
+    e^{-\Omega_k(P \log q)}
+    e^{\Lambda-3 \theta/4-a_0/24+O(1)}
+    e^{-\Lambda+O_k(1+\theta)}=o(1)
+\]
+since $\theta=o(P \log q)$.
+
+Suppose now that $1 \le h' \le q/2$. For a uniform new partition with fixed class sizes, consider specified matches with intersection sizes $u_i$, origin sizes $a_i$ and destination sizes $l_i$. Then the probability of these intersections is bounded by
+\[
+    \frac{\prod_i \binom{a_i}{u_i}(l_i)_{u_i}}{(n)_{\sum u_i}}.
+\]
+Overlapping choices of retained vertices are excluded. Put $t=q-h'$ and $y=h'/q$. By Stirling's formula,
+\[
+    \begin{aligned}
+    \log \binom{a_i}{u_i}&=O(s(\log \log q)/\log q),\\
+    \log(l_i)_{u_i}&=u_i \log s-s+O(s(\log \log q)/\log q),\\
+    \log(n)_{\sum_i u_i}
+       &=\left(\sum_i u_i\right) \log n-n[y+(1-y) \log(1-y)]+O(h's/\log q).
+    \end{aligned}
+\]
+In the last line we use the bounded derivative of $y+(1-y) \log(1-y)$ for $0 \le y \le 1/2+o(1)$. Hence
+\[
+    \log \frac{\prod_i \binom{a_i}{u_i}(l_i)_{u_i}}{(n)_{\sum_i u_i}}
+    =-(\log q) \sum_i u_i-st \log(q/t)+O(h's(\log \log q)/\log q).
+\]
+
+In each matched column, at most $\binom{u_i}{2}+kD_*(l_i-u_i)+(l_i-u_i)^2/2$ internal pairs belong to the old forbidden graph. Expose those columns completely. Keep $z$ from Lemma~\ref{lem:C3} for the full pair of forbidden graphs, but in Lemma~\ref{lem:C1} compute $E_0$ from the remaining graph and class sizes. On $v \ge n/3$ remaining vertices, the cap $10ks/\log q$ applies to the internal degree, so Lemma~\ref{lem:C1} gives the exponential upper bound on the remaining uniform assignment. The change in $E_0$ is $O_k(h's^2/q)$ by deleting $O(h's)$ vertices and $O_k(h's^2)$ pairs on each side. This gives an error $O_k(h' \theta)$ after multiplication by $e^z-1$. Since $zs=2 \log q+O((\log q)/s+(\log q)/q)$, we have $zu_i^2/2-u_i \log q=(u_i-s)\log q+O(s/\log q) \le \omega \log q+O(s/\log q)=o(s)$. For fixed matches and sizes, Lemma~\ref{lem:C3} therefore bounds the log of the restricted mean properness ratio by
+\[
+    -st \log(q/t)+\sum_i \left(\frac{zu_i^2}{2}-u_i \log q\right)
+      +O_k \left(h's \frac{\log \log q}{\log q}+h' \theta \right)
+    \le -st \log(q/t)+o(h's).
+\]
+
+The estimate is uniform, so the $\exp(O_k(h' \log q))$ choices of matches and sizes add only $o(h's)$ to the log bound. Omit the matched targets in both systems, including all their origins, so retained targets have the small intersection bound. Since $t \log(q/t) \ge h'/2$, the coarse estimate for joint optimality and the sum over proper profiles give a total contribution at most
+\[
+    \sum_{1 \le h' \le q/2}
+    \exp\{-st \log(q/t)+o(h's)+O_k(1+\theta+h'a_0)\}=o(1).
+\]
+
+Suppose now that $h'>q/2$ and $g+t>0$. Recall that $t=q-h'$, $g$ counts origins outside the most represented parent and $c$ is the excess of the sum of the origin sizes over the size of their union. We give the counting details since errors of size $s$ are harmless only in this case. Let $M$ count vertices outside the union of origins and $T'$ the total size of unmatched classes. Then $M=ts+c+O((g+t)\omega)$ and $T'=ts+O(t\omega)$.
+
+Choose $d$ vertices of the union which go to none of their origins. Call a vertex assigned to a matched class whose origin did not contain it a \textbf{newcomer}. The remaining vertices have at most $k^c$ choices in total, since at most $c$ have several origins. Each newcomer in a matched class requires at least $(1-10/\log q)s-(k-1)D_*$ previously eligible absences to retained vertices in its destination. These pairs are distinct. Given old properness, any $b_1$ extra absences have probability at most $e^{-\beta b_1}$ by sampling without replacement. Summing over destinations gives each newcomer weight at most $q \exp\{-\beta((1-10/\log q)s-(k-1)D_*)\} \le C_k/q$. Give weight one to a vertex staying with an origin and weight $x$ to each of the $T'$ vertices reserved for unmatched classes. We sum over their assignments separately. Only the $n-M$ vertices in the union may stay. Summing over $d$ by the binomial theorem and increasing the exponent $n-M$ to $n$ gives the upper bound
+\[
+    k^c[x^{T'}](x+C_k/q)^M(1+x+C_k/q)^n.
+\]
+
+Take $x=\sqrt{t \vee 1}/q$ and $u=x+C_k/q$. Evaluating the polynomial and dividing by $x^{T'}$ bounds the logarithm of the coefficient by
+\[
+    \begin{aligned}
+    &c \log k+(M-T') \log x+M \log(u/x)+n \log(1+u)\\
+    &\qquad \le -c(\log q)/2+O_k(c+s \sqrt{t \vee 1}+(g+t) \omega \log q).
+    \end{aligned}
+\]
+Here $M-T'=c+O((g+t) \omega)$, $\log x \le -(\log q)/2$, $\log(u/x) \le C_k/\sqrt{t \vee 1}$ and $nu=O_k(s \sqrt{t \vee 1})$.
+
+For $t>0$, the unmatched classes have $t \binom{s}{2}+O(ts \omega)$ internal pairs before subtracting old forbidden pairs. To include this subtraction, assign the $T'$ vertices successively to labelled unmatched classes. For any prefix extendible to such an assignment, let $z_j$ count earlier neighbours in the old forbidden graph in class $j$. Then $z_j \le 10ks/\log q$ and $\sum_j z_j \le 2ks$, so $\sum_{j=1}^t e^{\beta z_j}\le \min(t e^{O_k(1)},t+C_k \log q)$. Multiplying over the $T'$ vertices gives total weight at most
+\[
+    \begin{aligned}
+    &\exp \left\{-\beta \left(t \binom{s}{2}+O(ts \omega)\right)\right\}
+    \left(\min \left(t e^{O_k(1)},t+C_k \log q\right)\right)^{T'}\\
+    &\qquad \le \exp\{-st \log(q/t)+O_k(t \omega \log q+t \log q+t \theta+s \min(t,\log q))\}.
+    \end{aligned}
+\]
+These pairs are disjoint from those counted in matched classes.
+
+There are $\exp(O_k((g+t) \log q))$ choices of origins and total sizes. Omit the tests and divide by the probability of old optimality, which adds $O_k(s)$ to the log bound. When $g \ge t$, the term $-c(\log q)/2$ dominates since $c \ge \delta_k gs$. For $g<t$, the $c$ terms together are nonpositive, and the negative term $-st \log(q/t)$ dominates. Indeed $\omega \log q=o(s)$ and $\sqrt{t}+\min(t,\log q)=o(t \log(q/t))$ uniformly by splitting at $t=(\log q)^2$. Both cases give a summable bound.
+\end{proof}
+
+\subsection{All classes matched to one parent}\label{sec:full-match}
+
+\begin{lemma}\label{lem:full-match}
+Under the conditioning of Section~\ref{sec:incompatible}, the probability of another admissible optimum with all its classes matched to classes of one parent is $o(1)$, uniformly for expanding tuples.
+\end{lemma}
+
+\begin{proof}
+Align the labels with that parent. Call a vertex $v$ a \textbf{mover} if its old and new labels $i_v,j_v$ differ and \textbf{stationary} otherwise. There are $r \ge 1$ movers. Every stationary class portion has size at least $(1-10/\log q)s$. Given old properness, the probability of new properness is at most $(C_k/q^2)^r$, as for the newcomers above. Given joint properness, the probability that $a$ specified distinct eligible edges are present is at most $(C_k (\log q)/s)^a$, by sampling without replacement. Inconsistent prescriptions have probability zero.
+
+When $r$ is small, we use both singles and doubles to exclude components of size one or two in a graph on the movers. When $r$ is large, it suffices to use singles and we can avoid repeated priority comparisons at a vertex. To separate the two forest estimates, take
+\begin{equation}
+    R=\left \lceil \sqrt{(1+\theta)Q/\log q} \right \rceil .
+    \label{sec:03-Colourability-windows-16-window:eq5-B.2}
+\end{equation}
+Indeed $\theta=o(P \log q)=o(Q/\log q)$, so $1+\theta=o(R)$ and $R=o(Q/\log q)$.
+
+For $r \le R$, join movers $v,w$ if $\{i_v,j_v\} \cap \{i_w,j_w\} \ne \varnothing$ and either $vw$ is present or it has higher priority than every pair from at least one endpoint to stationary members of its old class. Every component has size at least three. Indeed switching one component in the old partition and reversing it in the new one preserves properness in both directions. An obstructing edge to another mover would join the components. On pairs within the component or between it and stationary vertices, the changes are opposite. Every toggled pair to a different component lies below a toggled stationary pair in priority, by nonadjacency. Thus one operation improves, impossible for one or two movers.
+
+Choose a rooted spanning forest with $d \le r/3$ roots. For each forest edge $vw$, prescribe an equality between one of $i_v,j_v$ and one of $i_w,j_w$ and a \textbf{witness}. This is the presence of $vw$ or the priority comparison at $v$ or at $w$. Let $H$ be the event that all the prescribed priority comparisons hold. The pairs used at distinct centres are disjoint because forest edges are distinct and stationary lists have only one moving endpoint. For $j_v'$ comparisons at $v$ with $b_v$ stationary old classmates,
+\[
+    \P_W(H)=\prod_v \binom{b_v+j_v'}{j_v'}^{-1}
+    \le \prod_v \left(j_v'! (2/s)^{j_v'}\right).
+\]
+
+To bound the probability of old optimality, omit every test in any parent which moves at least one of the $r$ movers. The retained tests read none of the prescribed present bits. There are at most $2sr$ newly forbidden pairs. In the upper comparison of Section~\ref{sec:03-Colourability-windows-16-window}, their expected occupancy is $(N'-N'')(m+h)/N''=O_k(r \log q)=o(h)$, so $(m+h)/N''=(m+O(h))/N'$. Restore these forbidden pairs independently. Since the retained \emph{full} optimality event is increasing, we can use the same $H$ in~\eqref{sec:03-Colourability-windows-16-optimality:eq6-B}. After division by old optimality, the additive error is negligible even compared with $(2/s)^r$, since $e^{-b_q}(s/2)^r\le \exp\{-b_q+O(R \log q)\}=o(1)$ by $\log s=O(\log q)$. This argument never conditions signs on the forest.
+
+For ordered movers, choose roots and parents of nonroots in at most $\binom{r}{d} r^{r-d}$ ways. Given the label equalities, there are at most $q^{r+d}$ choices of labels, two free labels at each root and at most one at each nonroot once its parent is labelled. Then the vertices have at most $(2s)^r$ choices. There are at most $12^{r-d}$ ways to specify the equalities and witnesses. Since $\prod_v j_v'! \le r^{r-d}$, the sum for fixed $r,d$, after division by $r!$ for ordering, is at most
+\[
+    \begin{aligned}
+    &\frac{\binom{r}{d} r^{r-d} q^{r+d} (2s)^r 12^{r-d}}{r!}
+        \left(\frac{C_k}{q^2} \right)^r r^{r-d}
+        \left(\frac{C_k \log q}{s} \right)^{r-d}\\
+    &\qquad \le \frac{(C'_k s)^r}{r!} \left(\frac{r^2 \log q}{sq} \right)^{r-d}
+    \le \left(\frac{C''_k s r (\log q)^2}{q^2} \right)^{r/3}.
+    \end{aligned}
+\]
+Here $R^2(\log q)/(sq)=o(1)$ and $a_0 R (\log q)^2/q=o(1)$, so the sum over $d$ and $r$ is $o(1)$.
+
+For $r>R$, draw an arc from a mover $v$ to a mover $w$ sharing a label with it if $vw$ is present or $vw$ outranks every pair from $v$ to a stationary member of its old class. Every mover has an outgoing arc. Otherwise the single forward and reverse moves are both legal and the highest toggled pair to a stationary vertex decides them oppositely. Select one outgoing arc per mover and delete one arc per directed cycle. The resulting forest has $d \le r/2$ roots. Each priority comparison is made at the tail of the corresponding arc, so all priority centres are distinct. Thus no priority factorials are needed. Omit these movers and apply~\eqref{sec:03-Colourability-windows-16-window:eq6-B.3}. The exponent $1-1/\log q$ increases the priority bound by a factor of at most $C^r$ since $s^{1/\log q}=O(1)$. Hence the corresponding sum is at most
+\[
+    \begin{aligned}
+    &e^{O_k(1+\theta)} \sum_{r>R} \frac{(C_k s)^r}{r!}
+          \sum_{1 \le d \le r/2} \left(\frac{r \log q}{sq} \right)^{r-d}\\
+    &\qquad \le e^{O_k(1+\theta)}
+    \sum_{r>R} \left[\left(\frac{C'_k \theta}{r} \right)^{r/2}
+    +\left(\frac{C'_k \log q}{q} \right)^r \right]=o(1).
+    \end{aligned}
+\]
+For each $r$, bound the power in the inner sum by the larger of its values at exponents $r/2,r$ and the number of choices of $d$ by $r \le 2^r$. Here $C'_k \theta/r$ is small for $r>R$ by~\eqref{sec:03-Colourability-windows-16-window:eq5-B.2}. This completes the exclusion uniformly for expanding tuples.
+\end{proof}
+
+\subsection{The distribution and the first crossing}\label{sec:first-crossing}
+
+\begin{proof}[Proof of Lemma~\ref{lem:B3}]
+By Lemma~\ref{lem:B2}, the expected number of compatible tuples gives the upper bound $e^{-kx}+o(1)$ for $\E [(I)_k]$. Restricting to expanding tuples and using the uniform conditional exclusion in Lemmas~\ref{lem:partial-match} and~\ref{lem:full-match} gives the matching lower bound. Thus $I$ has the asserted Poisson limit by the factorial moment criterion. Taking $k=1$ and using Lemma~\ref{lem:B1}, we have $\P(X \ne I) \le \E (X-I)=\E X-\E I=o(1)$, so $X$ has the same limit. A globally highest proper partition exists whenever a proper $q$-partition exists. Any colouring with fewer colours can be split. Thus $\{\tau_q \le m\}=\{X=0\}$ at integer $m$. Nothing in this deletion argument bounds $\E [(X)_k-(I)_k]$ for $k \ge 2$.
+\end{proof}
+
+We now locate the first crossing in~\eqref{eq:psi}.
+
+\begin{lemma}\label{lem:crossing}
+Suppose that $q$ and $n$ satisfy~\eqref{sec:03-Colourability-windows-16-window:eq1-B.1}. There is a first integer $A_0$ with $\Psi_3 \le 0$ in the band~\eqref{eq:band}. We have $\Psi_3(A_0)=o(1)$ and, for fixed $x$,
+\[
+    \Psi_3(m)=-x+o(1) \qquad \text{if }m=A_0+xq+o(q).
+\]
+Changing $m$ by one edge near the crossing changes the score by $o(1)$. The term $a_0/24$ shifts the crossing later by $(1+o(1))s/24$ edges.
+\end{lemma}
+
+\begin{proof}
+In the larger band $\log q \le \beta s \le 4 \log q$, the saddle calculation in the proof of Lemma~\ref{lem:B1} gives $H=-s \log s+s+O(\log s)$. Expanding $g$ at $N$ gives
+\[
+    \begin{aligned}
+    \Phi&=\log \frac{n!}{q!}+qH-\beta \frac{n(s-1)}{2}+O(n(\log q)/q)\\
+        &=n(\log q-\beta s/2)+O(q \log q+n(\log q)/q).
+    \end{aligned}
+\]
+Thus the rate $\beta s=2 \log q+O((\log q)/s+(\log q)/q)$ required in Sections~\ref{sec:03-Colourability-windows-16-optimality} and~\ref{sec:03-Colourability-windows-16-window} holds in the smaller band~\eqref{eq:band}. On the larger band, gamma interpolation gives
+\[
+    \begin{aligned}
+    \partial_m(g(A_*)-g(N))
+    &=(\log \Gamma)'(A_*-m+1)-(\log \Gamma)'(N-m+1)
+    =-\frac{1+o(1)}{q},\\
+    q \partial_m H &= -\frac{q}{2} \Var(B) \partial_m \lambda
+    =O(qb^2/N)=o(1/q)
+    \end{aligned}
+\]
+since $H_\lambda=-\Var(B)/2$ and $\partial_m \lambda=O(1/N)$.
+
+Differentiation is justified by Gaussian domination locally at the saddle. In the smaller band, differentiating at fixed mean gives $dz/d\lambda=\E(B-s)^3/(2\Var B)=O(b)$. By Cauchy--Schwarz and the exponential moment bound for $(B-s)^2/b^2$,
+\[
+    \begin{aligned}
+    \partial_\lambda \E e^{-\beta B}
+    &=\Cov \left(e^{-\beta B},\frac{dz}{d \lambda}(B-s)-\frac{(B-s)^2}{2} \right)
+    =O(b^2/q^2),\\
+    \partial_\beta \E e^{-\beta B}&=-\E[B e^{-\beta B}]=O(s/q^2).
+    \end{aligned}
+\]
+Since $\partial_m \beta=1/(N-m)$,
+\[
+    \partial_m \log b=-\frac{b^2}{2} \partial_m \lambda=O(b^2/N),
+    \qquad
+    \partial_m \Lambda=\frac{n(q-1)}{2} O \left(\frac{b^2+s}{Nq^2} \right)=O(q^{-2}).
+\]
+The extra score terms are independent of $m$ and $o(s)$, and $\Lambda \sim s/2$.
+
+Thus $\Psi_3$ changes sign in the smaller band and has slope $-(1+o(1))/q$ there, uniformly. This gives the estimate at $A_0$ and at distance $O(q)$ from $A_0$. Including the term $a_0/24$ therefore delays the crossing by $(1+o(1))qa_0/24+O(1)=(1+o(1))s/24$ edges, allowing for rounding.
+\end{proof}

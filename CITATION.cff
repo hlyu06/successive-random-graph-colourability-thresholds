@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation below."
+title: "Successive colourability thresholds in a random graph process"
+authors:
+  - family-names: Lyu
+    given-names: Hongyi
+preferred-citation:
+  type: unpublished
+  title: "Successive colourability thresholds in a random graph process"
+  authors:
+    - family-names: Lyu
+      given-names: Hongyi
+  year: 2026
+  notes: "Research draft dated 21 December 2026."
+  pages: 67
