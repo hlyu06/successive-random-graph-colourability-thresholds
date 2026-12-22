@@ -1,6 +1,13 @@
 # Successive colourability thresholds in a random graph process
 
-**Hongyi Lyu** · Research draft dated 21 December 2026 · [Read the paper (PDF, 67 pages)](Successive.pdf)
+**Hongyi Lyu**  
+School of Mathematics  
+Monash University  
+Clayton VIC 3800  
+Australia  
+[hongyi.lyu1@monash.edu](mailto:hongyi.lyu1@monash.edu)
+
+Research draft dated 21 December 2026 · [Read the paper (PDF, 67 pages)](Successive.pdf)
 
 ## Main results
 
