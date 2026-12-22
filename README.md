@@ -3,8 +3,7 @@
 **Hongyi Lyu**  
 School of Mathematics  
 Monash University  
-Clayton VIC 3800  
-Australia  
+Clayton, VIC, Australia  
 [hongyi.lyu1@monash.edu](mailto:hongyi.lyu1@monash.edu)
 
 Research draft dated 21 December 2026 · [Read the paper (PDF, 67 pages)](Successive.pdf)
@@ -46,6 +45,6 @@ Hongyi Lyu. *Successive colourability thresholds in a random graph process*. Res
 
 ## Author’s disclosure
 
-I used AI tools in developing the mathematics and preparing this paper. I take responsibility for the content.
+The author used AI tools in developing the mathematics and preparing this paper. The author takes responsibility for the content.
 
-I plan to formalise and verify the mathematical results of this paper in Lean after its initial public release on GitHub.
+The author plans to formalise and verify the mathematical results of this paper in Lean after its initial public release on GitHub.
