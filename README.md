@@ -1,57 +1,41 @@
-# Hamilton decompositions of random regular graphs
+# Successive colourability thresholds in a random graph process
 
-**Hongyi Lyu** · School of Mathematics, Monash University, Australia  
-Research draft dated 22 December 2026 · [Read the paper (PDF, 46 pages)](Hamilton.pdf)
+**Hongyi Lyu** · Research draft dated 21 December 2026 · [Read the paper (PDF, 67 pages)](Successive.pdf)
 
 ## Main results
 
-Let $G_{n,d}$ be a uniformly random simple $d$-regular graph on $n$ labelled vertices, where $nd$ is even. A Hamilton decomposition is a partition of the edges into $\lfloor d/2\rfloor$ Hamilton cycles and, when $d$ is odd, a perfect matching.
+Add the edges of the complete graph on $n$ vertices in a uniformly random order. Let $\tau_q$ be the first step at which the graph requires more than $q$ colours, and let $a_q$ be the lower median of $\tau_q$. The chromatic number stays equal to $q+1$ for exactly $\tau_{q+1}-\tau_q$ steps.
 
-**Theorem 1.1** proves a conjecture of Kühn and Osthus. Suppose that $d\to\infty$ and $d=o(n)$. Then with high probability $G_{n,d}$ has a Hamilton decomposition.
+**Theorem 1.1** gives a logistic limit for this gap. Suppose $q\to\infty$ and $q(\log q)^2\le n\le q^{11/5}$. Then $a_{q+1}-a_q\sim n\log q$ and, for each real $x$,
 
-The proof compares the distributions of random regular graphs at successive degrees $d$ and $d-2$ by deleting a Hamilton cycle. The relative variances of the numbers of Hamilton cycles at degrees $d$ and $n+1-d$ control the total variation error in this comparison.
+$$
+\mathbb{P}\big(\tau_{q+1}-\tau_q\le a_{q+1}-a_q+xq\big)
+\longrightarrow \frac{1}{1+e^{-x}}.
+$$
 
-**Theorem 1.2** gives a uniform bound on the relative variance. Let $H$ count the Hamilton cycles of $G_{n,r}$ and put $p=r/(n-1)$ and $q=1-p$. For some absolute constant $r_0$, uniformly for $nr$ even and $\min(r,n-1-r)\ge r_0$,
+An error of order $q$ in the centring can change the limit. We give a formula for the difference of the medians up to $o(q)$ edges. We do not require $q$ to divide $n$.
 
-```math
-\frac{\mathrm{Var}\,H}{(\mathbb{E}H)^2}
-=O\left((npq)^{-3}\right).
-```
+**Theorem 1.2** gives the joint limit for any fixed number $h\ge 1$ of successive gaps. Put $s=n/q$. As $q\to\infty$, we consider two ranges.
 
-When $r\to\infty$ and $r=o(n)$, we obtain the asymptotic formula
+- **(A)** For some integer $k=k(n)$ and finite $c\ge 1/2$, we have $s/(\log q)^2\to c$ and $s+s/\log q-k\to\theta$, where $c-1<\theta\le c$ and $\theta\ge 1-c$.
+- **(B)** We have $n(\log q)^2=o(q^{7/3})$ and $q\exp(-s/\log q)/\sqrt{\log q}=o(1)$.
 
-```math
-\frac{\mathrm{Var}\,H}{(\mathbb{E}H)^2}
-\sim \frac{2}{3r^3}.
-```
+In either range there are deterministic centres $\Delta_i\sim n\log q$ such that
 
-The resulting errors in the deletion argument are summable.
+$$
+\left(\frac{\tau_{q+i}-\tau_{q+i-1}-\Delta_i}{q}\right)_{i=1}^h
+\xrightarrow{d} (G_i-G_{i-1})_{i=1}^h,
+$$
 
-**Corollary 1.4** combines this argument with earlier results for fixed and large degrees. For every sequence $3\le d\le n-1$ with $nd$ even, $G_{n,d}$ has a Hamilton decomposition with high probability.
+where $G_0,\ldots,G_h$ are independent standard Gumbel variables. Each difference has the standard logistic law. Two consecutive differences share one Gumbel with opposite signs.
 
-**Theorem 1.5** establishes the growing sublinear case of Gao's conjecture on the asymptotic normality of the number of Hamilton cycles. Suppose that $nr$ is even, $r\to\infty$ and $r=o(n)$. Let $X$ count the triangles of $G_{n,r}$. Then
+In (B), which includes the range of Theorem 1.1, we may take $\Delta_i=a_{q+i}-a_{q+i-1}$. In (A), fluctuations in the numbers of large independent sets can displace several thresholds by much more than $q$ edges. The common displacement cancels in the gaps.
 
-```math
-\frac{H-\mathbb{E}H}{\sqrt{\mathrm{Var}\,H}} +
-\frac{X-\mathbb{E}X}{\sqrt{\mathrm{Var}\,X}}
-\longrightarrow 0
-\quad\text{in }L^2,
-```
-
-and
-
-```math
-\frac{H-\mathbb{E}H}{\sqrt{\mathrm{Var}\,H}}
-\xrightarrow{d}N(0,1).
-```
-
-Thus the correlation between the numbers of Hamilton cycles and triangles tends to $-1$.
-
-We also give a shorter proof of Theorem 1.1 for $d\to\infty$ and $d=o(n^{1/5})$, avoiding the degree integral.
+**Corollary 1.3** treats independent uniform edge arrival times on $[0,1]$. Under the hypotheses of Theorem 1.2, suppose $n\log q/q^2\to\rho$. After centring and scaling, each time gap has a logistic limit for $\rho=0$, a rescaled convolution of logistic and normal laws for $0<\rho<\infty$, and a standard normal limit for $\rho=\infty$.
 
 ## Suggested citation
 
-Hongyi Lyu. *Hamilton decompositions of random regular graphs*. Research draft, 22 December 2026.
+Hongyi Lyu. *Successive colourability thresholds in a random graph process*. Research draft, 21 December 2026.
 
 ## Author’s disclosure
 
