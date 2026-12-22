@@ -42,13 +42,26 @@
   {1.4\linespacing\@plus.5\linespacing}{.45\linespacing}%
   {\normalfont\large\bfseries\boldmath\let\@secnumfont\bfseries\centering}}
 \renewcommand{\contentsnamefont}{\normalfont\large\bfseries}
+\AddToHook{cmd/@settitle/before}{\global\topskip 16pt\relax}
+\renewcommand{\@setauthors}{%
+  \begingroup
+  \centering\vspace{5pt}
+  {\normalsize\bfseries\authors\par}
+  \vspace{2pt}
+  \footnotesize
+  \def\address##1##2{##2\par}%
+  \def\email##1##2{\href{mailto:##2}{\texttt{##2}}\par}%
+  \addresses
+  \endgroup}
+\let\@setaddresses\relax
+\AddToHook{cmd/@maketitle/after}{\vspace{-21.25pt}}
 \makeatother
 \pdfstringdefDisableCommands{\def\alpha{alpha}\def\mu{mu}\def\phi{phi}\def\chi{chi}\def\theta{theta}\def\log{log }\def\sqrt#1{sqrt(#1)}\def\ll{ << }\def\gg{ >> }\def\to{ to }\def\infty{infinity}\def\sim{ ~ }\def\cG{G}\def\eps{epsilon}\def\le{ <= }\def\ge{ >= }}
 
 \title[Successive colourability thresholds]{Successive colourability thresholds\\ in a random graph process}
 \author{Hongyi Lyu}
-\address{School of Mathematics, Monash University, Clayton VIC 3800, Australia}
-\email{\href{mailto:hongyi.lyu1@monash.edu}{hongyi.lyu1@monash.edu}}
+\address{School of Mathematics\\Monash University\\Clayton VIC 3800\\Australia}
+\email{hongyi.lyu1@monash.edu}
 \date{21 December 2026}
 \thanks{I made extensive use of AI tools, including ChatGPT and OpenAI Codex, in this research. They contributed to mathematical exploration, the development of ideas and proofs, and the preparation and revision of the manuscript. I take responsibility for the content of this paper.}
 \hypersetup{pdfauthor={Hongyi Lyu},pdftitle={Successive colourability thresholds in a random graph process},pdfsubject={Research draft}}
